@@ -6,6 +6,7 @@ import { INTAKE_QUESTIONS } from "../src/game/night5.js";
 import { loadCompendium, recordStoryProgress } from "../src/game/storage.js";
 import {
   N1_MEDIA_BASE_URL,
+  N2_4_MEDIA_BASE_URL,
   PROLOGUE_NODE_IDS,
   STORY_EDGES,
   STORY_NODES,
@@ -136,6 +137,31 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     );
     expect(n1LeoArrivalCues).toContain("姜茶");
     expect(n1LeoArrivalCues).toContain("转正");
+
+    // Stage 2 Nights 2-4 MiniMax-H3 master (12 reels = 592s): 6 nodes x 2-clip (flashback isLipSync:false + gate speech isLipSync:true)
+    const n24MovieNodeIds = [
+      "n2_arthur_standoff",
+      "n2_marcus_clash",
+      "n3_ana_betrayal",
+      "n3_storm_blackout",
+      "n4_linmei_conspiracy",
+      "n4_hannah_whistle"
+    ] as const;
+    const n24Clips = n24MovieNodeIds.flatMap((nid) => {
+      const node = getStoryNode(nid)!;
+      expect(node.clips?.length).toBe(2);
+      expect(node.clips![0]!.isLipSync).toBe(false);
+      expect(node.clips![1]!.isLipSync).toBe(true);
+      return node.clips!;
+    });
+    expect(n24Clips.length).toBe(12);
+    expect(n24Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(592);
+    for (const seg of n24Clips) {
+      expect(seg.videoSrc.startsWith(`${N2_4_MEDIA_BASE_URL}/`)).toBe(true);
+      expect(seg.posterSrc).toBe(`./portraits/story/n2-4/posters/${seg.id}.jpg`);
+      expect(seg.hasAudio).toBe(true);
+      expect(seg.subtitleCues?.length ?? 0).toBeGreaterThan(0);
+    }
 
     // Every native-SFX Hollywood clip must be unmuted with isLipSync: false
     const nativeSfxClipIds = [

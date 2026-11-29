@@ -1,9 +1,11 @@
 import { EP0_SUBTITLE_CUES } from "./ep0-cues.generated.js";
 import { N1_SUBTITLE_CUES } from "./n1-cues.generated.js";
+import { N2_4_SUBTITLE_CUES } from "./n2-4-cues.generated.js";
 import type { EndingId, LocalizedText } from "./types.js";
 
 export const EP0_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/ep0-h3-v2";
 export const N1_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n1-h3-v1";
+export const N2_4_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n2-4-h3-v1";
 
 export type StoryChapterId =
   | "prologue"
@@ -1804,13 +1806,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-03 // アーサー・スターリング監査官"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "arthur", file: "opening" },
     visitorId: "V-03",
-    videoSrc: "./videos/arthur/lean_in.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_arthur_standoff.mp4`,
     fallbackVideoSrc: "./videos/arthur/lean_in.mp4",
-    posterSrc: "./portraits/reactions/arthur_lean_in.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n2_arthur_standoff.jpg",
     fallbackPosterSrc: "./portraits/arthur.jpg",
+    clips: [
+      {
+        id: "fb_n2_arthur_snowcat",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n2_arthur_snowcat.mp4`,
+        fallbackVideoSrc: "./videos/arthur/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n2_arthur_snowcat.jpg",
+        fallbackPosterSrc: "./portraits/arthur.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n2_arthur_snowcat,
+        badge: { zh: "往事卷宗 · 冰原雪车", en: "FLASHBACK · SNOWCAT", ja: "過去記録 · 雪上車" },
+        speaker: {
+          zh: "伦敦内审底稿 // 卷宗 o-01",
+          en: "LONDON AUDIT FILE // o-01",
+          ja: "内部監査記録 // o-01"
+        },
+        subtitle: {
+          zh: "伦敦审计底稿 o-01：亚瑟曾亲手起草 C 区废液超排红牌停工令——直到伦敦董事打来越洋电话。",
+          en: "Audit log o-01: Sterling drafted a red stop-work order on Sector C dumping—until a London director phoned.",
+          ja: "監査記録o-01：アーサーはC区画の停止命令を起草したが、ロンドン役員から電話が入った。"
+        }
+      },
+      {
+        id: "n2_arthur_standoff",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_arthur_standoff.mp4`,
+        fallbackVideoSrc: "./videos/arthur/lean_in.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n2_arthur_standoff.jpg",
+        fallbackPosterSrc: "./portraits/arthur.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 56,
+        subtitleCues: N2_4_SUBTITLE_CUES.n2_arthur_standoff,
+        badge: { zh: "原声口型 · 附则第4条", en: "LIP-SYNC · CLAUSE 4", ja: "口型音声 · 付則第4条" },
+        speaker: {
+          zh: "V-03 // Arthur Sterling · 伦敦总部审计官",
+          en: "V-03 // AUDITOR ARTHUR STERLING",
+          ja: "V-03 // アーサー・スターリング監査官"
+        },
+        subtitle: {
+          zh: "“操作员 #09，我是总部审计官斯特林。按应急附则第 4 条，请立即为机密档案持有人开锁。”",
+          en: "\"Operator #09, Arthur Sterling, London Audit. Under Contingency Clause 4, unseal this lock for classified custodian transit.\"",
+          ja: "「検疫官 #09、本社監査官のスターリングだ。緊急付則第4条に基づき、機密保持者の通過を許可したまえ。」"
+        }
+      }
+    ],
     row: 1,
     col: 13,
     choices: [
@@ -1883,13 +1932,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-04 // マーカス・チェン隊長"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "marcus", file: "opening" },
     visitorId: "V-04",
-    videoSrc: "./videos/marcus/idle.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_marcus_clash.mp4`,
     fallbackVideoSrc: "./videos/marcus/idle.mp4",
-    posterSrc: "./portraits/reactions/marcus_lean_in.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n2_marcus_clash.jpg",
     fallbackPosterSrc: "./portraits/marcus.jpg",
+    clips: [
+      {
+        id: "fb_n2_marcus_rescue",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n2_marcus_rescue.mp4`,
+        fallbackVideoSrc: "./videos/marcus/flinch.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n2_marcus_rescue.jpg",
+        fallbackPosterSrc: "./portraits/marcus.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n2_marcus_rescue,
+        badge: { zh: "往事卷宗 · 冰暴抗命救援", en: "FLASHBACK · RESCUE", ja: "過去記録 · 吹雪救出" },
+        speaker: {
+          zh: "安保禁闭记录 // 卷宗 o-01",
+          en: "BRIG LOG // o-01",
+          ja: "懲罰記録 // o-01"
+        },
+        subtitle: {
+          zh: "安保记录 o-01：晨会上马库斯刚吼完「谁逾越宵禁就冻死在外面」，当晚却抗命冲进零下四十六度冰暴——",
+          en: "Brig log o-01: That morning Marcus roared 'curfew breakers freeze outside'—that night he broke lockdown into -46C—",
+          ja: "懲罰記録o-01：朝礼で「門限破りは凍死しろ」と吼えたその夜、彼は独断で吹雪へ飛び出した——"
+        }
+      },
+      {
+        id: "n2_marcus_clash",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_marcus_clash.mp4`,
+        fallbackVideoSrc: "./videos/marcus/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n2_marcus_clash.jpg",
+        fallbackPosterSrc: "./portraits/marcus.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 56,
+        subtitleCues: N2_4_SUBTITLE_CUES.n2_marcus_clash,
+        badge: { zh: "原声口型 · 外风口危机", en: "LIP-SYNC · BULKHEAD", ja: "口型音声 · 隔壁危機" },
+        speaker: {
+          zh: "V-04 // Capt. Marcus Chen · 安保队长",
+          en: "V-04 // CAPT. MARCUS CHEN",
+          ja: "V-04 // マーカス・チェン隊長"
+        },
+        subtitle: {
+          zh: "“#09，是我，陈队长！别磨蹭，外头风口撑不住两分钟了！”",
+          en: "\"#09, it's Captain Chen! Stop staring at the monitor and cycle the bolts!\"",
+          ja: "「#09、俺だ、チェン隊長だ！モタモタするな、外の隔壁はもう保たんぞ！」"
+        }
+      }
+    ],
     row: 1,
     col: 14,
     choices: [
@@ -1991,13 +2087,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-05 // アナ・リベイロ"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "ana", file: "opening" },
     visitorId: "V-05",
-    videoSrc: "./videos/ana/flinch.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_ana_betrayal.mp4`,
     fallbackVideoSrc: "./videos/ana/flinch.mp4",
-    posterSrc: "./portraits/reactions/ana_flinch.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n3_ana_betrayal.jpg",
     fallbackPosterSrc: "./portraits/ana.jpg",
+    clips: [
+      {
+        id: "fb_n3_ana_subsea",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n3_ana_subsea.mp4`,
+        fallbackVideoSrc: "./videos/ana/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n3_ana_subsea.jpg",
+        fallbackPosterSrc: "./portraits/ana.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n3_ana_subsea,
+        badge: { zh: "往事卷宗 · 北海潜钟", en: "FLASHBACK · SUBSEA", ja: "過去記録 · 深海潜鐘" },
+        speaker: {
+          zh: "北海与冰下抢修档 // 卷宗 o-01",
+          en: "SUBSEA LOG // o-01",
+          ja: "深海事故記録 // o-01"
+        },
+        subtitle: {
+          zh: "卷宗 o-01：北海潜钟失控时，恐慌的副潜水员死死拽住供气缆不放，要把两人一起拖进深海——",
+          en: "Log o-01: Inside a flooding North Sea bell, a panicking partner death-gripped the tether—dragging them both down—",
+          ja: "記録o-01：北海の潜水鐘でパニックに陥った相棒が供給索にしがみつき、共倒れの危機に陥った——"
+        }
+      },
+      {
+        id: "n3_ana_betrayal",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_ana_betrayal.mp4`,
+        fallbackVideoSrc: "./videos/ana/flinch.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n3_ana_betrayal.jpg",
+        fallbackPosterSrc: "./portraits/ana.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 56,
+        subtitleCues: N2_4_SUBTITLE_CUES.n3_ana_betrayal,
+        badge: { zh: "原声口型 · 减压舱漏气", en: "LIP-SYNC · HYPERBARIC", ja: "口型音声 · 高圧室漏洩" },
+        speaker: {
+          zh: "V-05 // Ana Ribeiro · 饱和潜水员",
+          en: "V-05 // ANA RIBEIRO",
+          ja: "V-05 // アナ・リベイロ"
+        },
+        subtitle: {
+          zh: "“#09，高压减压舱漏气了。我是安娜·里贝罗，开内门。”",
+          en: "\"#09, the hyperbaric bay lost seal. Ana Ribeiro. Open the inner lock.\"",
+          ja: "「#09、高圧チャンバーのシールが破れた。アナ・リベイロよ、内扉を開けて。」"
+        }
+      }
+    ],
     row: 1,
     col: 15,
     choices: [
@@ -2070,13 +2213,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-06 // イングリッド・ソルベルグ"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "ingrid", file: "opening" },
     visitorId: "V-06",
-    videoSrc: "./videos/ingrid/lean_in.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_storm_blackout.mp4`,
     fallbackVideoSrc: "./videos/ingrid/lean_in.mp4",
-    posterSrc: "./portraits/reactions/ingrid_lean_in.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n3_storm_blackout.jpg",
     fallbackPosterSrc: "./portraits/ingrid.jpg",
+    clips: [
+      {
+        id: "fb_n3_ingrid_clinic",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n3_ingrid_clinic.mp4`,
+        fallbackVideoSrc: "./videos/ingrid/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n3_ingrid_clinic.jpg",
+        fallbackPosterSrc: "./portraits/ingrid.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n3_ingrid_clinic,
+        badge: { zh: "往事卷宗 · 心理评估篡改", en: "FLASHBACK · CLINIC", ja: "過去記録 · 医療却下" },
+        speaker: {
+          zh: "医疗驳回档 // 卷宗 o-01",
+          en: "MED-EVAC FILE // o-01",
+          ja: "医療却下記録 // o-01"
+        },
+        subtitle: {
+          zh: "医疗驳回档 o-01：无线电员汉森出现重度极夜抑郁割腕倾向，三次恳求提前轮换返航——",
+          en: "Med-evac log o-01: Radioman Hansen showed severe polar breakdown and begged thrice for medical evacuation—",
+          ja: "医療記録o-01：通信士ハンセンは重度の抑うつを訴え、三度にわたり早期帰還を懇願した——"
+        }
+      },
+      {
+        id: "n3_storm_blackout",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_storm_blackout.mp4`,
+        fallbackVideoSrc: "./videos/ingrid/lean_in.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n3_storm_blackout.jpg",
+        fallbackPosterSrc: "./portraits/ingrid.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 64,
+        subtitleCues: N2_4_SUBTITLE_CUES.n3_storm_blackout,
+        badge: { zh: "原声口型 · 磁暴安抚", en: "LIP-SYNC · BLACKOUT", ja: "口型音声 · 磁気嵐" },
+        speaker: {
+          zh: "V-06 // Dr. Ingrid Solberg · 心理顾问",
+          en: "V-06 // DR. INGRID SOLBERG",
+          ja: "V-06 // イングリッド・ソルベルグ"
+        },
+        subtitle: {
+          zh: "“晚上好，#09。你的呼吸听起来很紧绷——我是索尔伯格医生，开门让我进来陪你稳住节奏好吗？”",
+          en: "\"Good evening, #09. Your breathing sounds tight over the static—it's Dr. Solberg. Let me in so we can steady this together.\"",
+          ja: "「こんばんは、#09。息が詰まっているわね——ソルベルグよ、中へ入れてちょうだい、一緒に落ち着きましょう。」"
+        }
+      }
+    ],
     row: 1,
     col: 16,
     choices: [
@@ -2178,13 +2368,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-07 // リン・メイ"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "linmei", file: "opening" },
     visitorId: "V-07",
-    videoSrc: "./videos/linmei/lean_in.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_linmei_conspiracy.mp4`,
     fallbackVideoSrc: "./videos/linmei/lean_in.mp4",
-    posterSrc: "./portraits/reactions/linmei_lean_in.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n4_linmei_conspiracy.jpg",
     fallbackPosterSrc: "./portraits/linmei.jpg",
+    clips: [
+      {
+        id: "fb_n4_linmei_freezer",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n4_linmei_freezer.mp4`,
+        fallbackVideoSrc: "./videos/linmei/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n4_linmei_freezer.jpg",
+        fallbackPosterSrc: "./portraits/linmei.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n4_linmei_freezer,
+        badge: { zh: "往事卷宗 · 4号冷库温控", en: "FLASHBACK · VAULT 4", ja: "過去記録 · 第4冷凍庫" },
+        speaker: {
+          zh: "4号冷库纪律卷宗 // 卷宗 o-01",
+          en: "VAULT 4 LOG // o-01",
+          ja: "第4冷凍庫記録 // o-01"
+        },
+        subtitle: {
+          zh: "纪律卷宗 o-01：4 号冷库实习生误触阀门导致泄漏，原始温控曲线眼看就要把全组拖进审讯——",
+          en: "Vault 4 log o-01: An intern tripped a valve, leaving 72 hours of raw curves that would indict the junior team—",
+          ja: "第4冷凍庫記録o-01：実習生がバルブを誤操作し、生温度曲線が班員全員を処罰の危機に晒した——"
+        }
+      },
+      {
+        id: "n4_linmei_conspiracy",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_linmei_conspiracy.mp4`,
+        fallbackVideoSrc: "./videos/linmei/lean_in.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n4_linmei_conspiracy.jpg",
+        fallbackPosterSrc: "./portraits/linmei.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 56,
+        subtitleCues: N2_4_SUBTITLE_CUES.n4_linmei_conspiracy,
+        badge: { zh: "原声口型 · 样本库封条", en: "LIP-SYNC · CRYO VAULT", ja: "口型音声 · 低温保管庫" },
+        speaker: {
+          zh: "V-07 // Dr. Lin Mei · 低温生物学家",
+          en: "V-07 // DR. LIN MEI",
+          ja: "V-07 // リン・メイ"
+        },
+        subtitle: {
+          zh: "“#09，低温样本库封条破了。我是林梅，开门让我进内舱锁死母本。”",
+          en: "\"#09, the cryo-vault seal broke. It's Lin Mei—cycle the lock so I can secure the master cultures.\"",
+          ja: "「#09、低温保管庫の封が破れたわ。リン・メイよ、母株を封じるから開けて。」"
+        }
+      }
+    ],
     row: 1,
     col: 17,
     choices: [
@@ -2257,13 +2494,60 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "V-08 // ハンナ・ヴァイス"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "hannah", file: "opening" },
     visitorId: "V-08",
-    videoSrc: "./videos/hannah/flinch.mp4",
+    videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_hannah_whistle.mp4`,
     fallbackVideoSrc: "./videos/hannah/flinch.mp4",
-    posterSrc: "./portraits/reactions/hannah_flinch.jpg",
+    posterSrc: "./portraits/story/n2-4/posters/n4_hannah_whistle.jpg",
     fallbackPosterSrc: "./portraits/hannah.jpg",
+    clips: [
+      {
+        id: "fb_n4_hannah_vent",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n4_hannah_vent.mp4`,
+        fallbackVideoSrc: "./videos/hannah/idle.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/fb_n4_hannah_vent.jpg",
+        fallbackPosterSrc: "./portraits/hannah.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N2_4_SUBTITLE_CUES.fb_n4_hannah_vent,
+        badge: { zh: "往事卷宗 · 实名检举", en: "FLASHBACK · WHISTLEBLOWER", ja: "過去記録 · 実名告発" },
+        speaker: {
+          zh: "特罗姆瑟监察回执 // 卷宗 o-01",
+          en: "OVERSIGHT RECEIPT // o-01",
+          ja: "監察受理票 // o-01"
+        },
+        subtitle: {
+          zh: "卷宗 o-01：发现同寝室密友克莱尔伪造滤毒罐读数骗补贴，汉娜当晚连同原始串口一并实名检举——",
+          en: "Log o-01: Catching her own bunkmate Claire faking scrubber logs, Hannah filed signed raw serial proof that night—",
+          ja: "記録o-01：同室の親友クレアの改ざんを見つけたハンナは、その夜のうちに実名で生データを告発した——"
+        }
+      },
+      {
+        id: "n4_hannah_whistle",
+        videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_hannah_whistle.mp4`,
+        fallbackVideoSrc: "./videos/hannah/flinch.mp4",
+        posterSrc: "./portraits/story/n2-4/posters/n4_hannah_whistle.jpg",
+        fallbackPosterSrc: "./portraits/hannah.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 64,
+        subtitleCues: N2_4_SUBTITLE_CUES.n4_hannah_whistle,
+        badge: { zh: "原声口型 · 黑匣子证物", en: "LIP-SYNC · BLACK-BOX", ja: "口型音声 · ブラックボックス" },
+        speaker: {
+          zh: "V-08 // Hannah Weiss · 维生技术员",
+          en: "V-08 // HANNAH WEISS",
+          ja: "V-08 // ハンナ・ヴァイス"
+        },
+        subtitle: {
+          zh: "“#09，我是汉娜·魏斯。我怀里是外风井违规排气的黑匣子，立刻放我进内舱封存证物！”",
+          en: "\"#09, Hannah Weiss. I'm holding the outer-shaft vent tamper recorder—open the lock so I can seal the evidence!\"",
+          ja: "「#09、ハンナ・ヴァイスよ。不正排気のブラックボックスを持っているわ、証拠保全のため開けて！」"
+        }
+      }
+    ],
     row: 1,
     col: 18,
     choices: [
