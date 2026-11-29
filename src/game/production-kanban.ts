@@ -505,6 +505,25 @@ export const DEFAULT_KANBAN_ISSUES: readonly KanbanIssue[] = [
     linkedShotId: "shot_n3_ana_truth",
     linkedAssetTags: ["@ana", "@set_booth", "@set_vestibule"],
     updatedAt: "2026-11-28"
+  },
+  {
+    id: "G0-17",
+    title: {
+      zh: "R2 媒体桶绑定自定义域名并开启 Cloudflare CDN 边缘缓存",
+      en: "Bind Custom Domain & Cloudflare CDN Cache to R2 Media Bucket",
+      ja: "R2メディアバケットへの独自ドメイン設定＆Cloudflare CDNキャッシュ有効化"
+    },
+    description: {
+      zh: "正式对外推广前，为 quarantine-gate-0-media 绑定自定义域名（如 media.yourdomain.com）替换 pub-*.r2.dev 开发域名，解除官方速率限制，并配合 Cache-Control: public, max-age=31536000, immutable 通过 Cloudflare 边缘缓存将 R2 Class B 读操作费压至接近 $0。",
+      en: "Before public launch traffic, bind a custom domain (e.g. media.yourdomain.com) to quarantine-gate-0-media replacing pub-*.r2.dev to remove dev rate limits and leverage Cloudflare CDN edge caching (max-age=31536000, immutable) to drive R2 Class B read costs near $0.",
+      ja: "本格公開前に quarantine-gate-0-media へ独自ドメインを割り当て pub-*.r2.dev を置換。開発ドメインのレート制限を解除し、Cloudflare CDNキャッシュでR2読み取りコストをほぼ$0に抑える。"
+    },
+    status: "backlog",
+    priority: "high",
+    chapter: "INFRA",
+    owner: "Director",
+    sourceRef: "src/game/media.ts",
+    updatedAt: "2026-11-29"
   }
 ];
 
