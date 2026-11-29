@@ -94,10 +94,9 @@ IMAGES = {
 }
 
 STYLE = (
-    "r34l1sm, Facial Realism, unretouched 35mm anamorphic cinema still, ARRI Alexa Mini LF, "
+    "r34l1sm, Facial Realism, unretouched 35mm anamorphic live-action cinema film frame, "
     "gritty tungsten cinema grain look, natural matte skin texture with fine pores, zero oily shine, "
-    "no harsh specular highlights, grounded Hollywood Arctic sci-fi realism. "
-    "Zero burnt-in subtitles, zero Chinese or English captions, clean unobstructed bottom frame, no text overlays anywhere."
+    "grounded Arctic sci-fi realism, clean unobstructed frame."
 )
 
 
@@ -488,8 +487,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ebs_01",
     ),
     make_shot(
-        "n5_ebs_03", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62403,
-        "Seamless continuation: drifting snow sweeps cleanly over the buried Gate 0 roof hatch until no door seam remains visible above the white ridge.",
+        "n5_ebs_03", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62423,
+        "Unmanned exterior Arctic architectural shot matching the snow-buried concrete and steel station dome: thick drifting powder snow sweeps steadily across the frozen steel roof hatch and buried communication mast under pale blue polar night air.",
         "Steady rushing spindrift snow hiss, hollow polar cold.",
         "档案归档 // 零瑕疵日志", "ARCHIVE // FLAWLESS LOG", "記録閉鎖 // 完璧な日誌",
         "明早的自动化电传将准时发出——全站无异常、全员无违纪、零号岗亭完美履职。",
@@ -498,8 +497,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ebs_02",
     ),
     make_shot(
-        "n5_ebs_04", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62414,
-        "Strictly empty unoccupied exterior Arctic wasteland—ZERO humans, NO skiers, NO faces, NO people anywhere: wide shot of the snow-buried steel Outpost 0 dome as thickening -46C blowing snow dims the last faint orange window pinpoint into solid ice-blue darkness.",
+        "n5_ebs_04", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62424,
+        "Seamless wide architectural continuation of the snow-entombed concrete and riveted steel outpost dome: mounting wind-blown snowdrifts slowly cover the lower steel siding as the distant tiny orange indicator bulb on the bunker wall flickers out in cold blue darkness.",
         "Wind dying slightly into vast dead Polar Night stillness.",
         "极夜档案 // 结局 B · 替身", "ARCHIVE CLOSED // ENDING B", "記録閉鎖 // 結末 B",
         "当一个替身比你更像「你口中的自己」，谁还需要那个会犯错的真人？",
@@ -508,8 +507,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ebs_03",
     ),
     make_shot(
-        "n5_ebs_05", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62415,
-        "Strictly empty unoccupied exterior Arctic ridge—ZERO humans, NO people, NO faces: final wide static shot of the completely snow-entombed Svalbard steel outpost under cold polar starlight as wind sweeps smooth undisturbed snow across the empty ridge.",
+        "n5_ebs_05", "end_b_frozen_station", "ending_b_entombed_station.jpg", 192, 0.0, 62425,
+        "Final wide static landscape shot of the silent snow-covered Svalbard concrete bunker and frozen steel antenna ridge under pale polar starlight as endless Arctic wind sweeps smooth untouched snowdrifts across the horizon.",
         "Cold desolate wind fading to quiet void.",
         "剧终 · 结局 B // 替身 · 极夜永封", "FINALE · ENDING B // REPLACED", "終幕 · 結末 B // 入れ替わり",
         "剧终 · 结局 B 《替身 // 极夜永封》",
@@ -539,8 +538,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ec_01",
     ),
     make_shot(
-        "n5_ec_03", "end_c_shadow", "ending_c_mirror_door.jpg", 192, 0.0, 62513,
-        "Locked framing on the open riveted steel airlock doorway from the opening image (preserve exact dark frosted hooded grey-black winter parka with yellow 'OP-09' chest patch, shadowed face beneath hood, and white freezing mist; NO bearded hikers, NO backpacks, NO books): the hooded OP-09 double steps slowly one pace forward across the misty steel threshold toward the foreground console.",
+        "n5_ec_03", "end_c_shadow", "ending_c_mirror_door.jpg", 192, 0.0, 62523,
+        "Locked framing matching the open riveted steel airlock doorway and plain bare smooth brushed-steel foreground console: dressed in the exact frosted dark grey-black hooded parka with yellow 'OP-09' chest patch and shadowed face beneath the hood, the figure steps one quiet pace forward through drifting white mist toward the bare steel console.",
         "Calm slow measured boot steps crossing steel threshold, quiet frost crunch.",
         "0号岗亭 // 另一个 #09 步入", "GATE 0 // DOUBLE ENTERS", "第0関門 // 影の侵入",
         "穿着 #09 防寒服、挂着一模一样微笑的自己正迈步走进岗亭，站在你身旁。",
@@ -549,8 +548,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ec_02",
     ),
     make_shot(
-        "n5_ec_04", "end_c_shadow", "ending_c_mirror_door.jpg", 192, 0.0, 62514,
-        "Seamless continuation inside the dim amber-and-cyan Gate 0 booth (keep exact hooded OP-09 parka figure; NO books, NO open pages, NO extra strangers): the hooded OP-09 double stands motionless behind the brushed steel console in swirling white cold mist, resting one dark gloved hand silently on the cold steel panel.",
+        "n5_ec_04", "end_c_shadow", "ending_c_mirror_door.jpg", 192, 0.0, 62524,
+        "Seamless continuation inside the dim amber-and-slate misty Gate 0 booth: the hooded grey-black OP-09 parka figure stands completely still behind the plain bare smooth unmarked brushed-steel console in swirling white cold mist, resting one dark gloved hand silently on the smooth empty steel metal.",
         "Soft gloved tap on steel console, eerie quiet 60Hz CRT drone.",
         "零言行差 // 双生并立", "0% GAP // SIDE BY SIDE", "言行差0% // 二人の#09",
         "没有冲突，没有尖叫——就像照进镜子里的那一刻，门内外终于合为一体。",
@@ -582,8 +581,8 @@ SHOTS: list[dict] = [
         dialogue_window=("00:00.40", "00:06.20"),
     ),
     make_shot(
-        "n5_ecm_02", "end_c_mirror_face", "operator09.jpg", 192, 0.45, 62612,
-        "Seamless continuation (natural realistic dark human eyes, ZERO glowing eyes, NO neon green or cyan pupils): tilting his head slightly in exact symmetry, the calm hooded OP-09 double whispers evenly through the frosted glass in dim realistic lighting.",
+        "n5_ecm_02", "end_c_mirror_face", "operator09.jpg", 192, 0.45, 62622,
+        "Seamless continuation on the same natural human face behind the frosted glass: with ordinary dark brown human eyes in soft realistic shadow and unretouched pale matte skin, the calm hooded OP-09 double tilts his head slightly in quiet symmetry and whispers evenly.",
         "60Hz CRT hum, soft chilling identical male whisper.",
         "镜像 // ORD-OS 无法分辨", "MIRROR // INDISTINGUISHABLE", "鏡像 // 判別不能",
         "「ORD-OS 已经无法分辨，屋里坐着的是你，还是我了。」",
@@ -605,8 +604,8 @@ SHOTS: list[dict] = [
         dialogue_window=("00:00.40", "00:06.60"),
     ),
     make_shot(
-        "n5_ecm_04", "end_c_mirror_face", "n5_mirror_closeup.jpg", 192, 0.45, 62614,
-        "Seamless continuation (natural realistic dark human eyes, ZERO glowing eyes, NO neon cyan or green eye light): keeping his steady unretouched human gaze behind the frosted glass as distant booth lamps dim softly around the edges.",
+        "n5_ecm_04", "end_c_mirror_face", "n5_mirror_closeup.jpg", 192, 0.45, 62624,
+        "Seamless continuation on the same realistic unretouched male face behind the frosted divider glass: ordinary dark brown human eyes in soft natural dim lighting hold steady without blinking as ambient booth warmth fades quietly around the edges.",
         "Power relays clicking off one by one, hollow silence.",
         "闸门落下 // 谁被烧掉", "SHUTTER DOWN // WHO BURNED", "シャッター降下 // 残った者",
         "当最后一道闸门落下时，连你自己也分不清究竟哪一个才是真正留下来的那个人。",
@@ -615,8 +614,8 @@ SHOTS: list[dict] = [
         chain_prev="n5_ecm_03",
     ),
     make_shot(
-        "n5_ecm_05", "end_c_mirror_face", "n5_mirror_closeup.jpg", 192, 0.40, 62615,
-        "Final haunting realistic shot (natural dark human eyes, ZERO glowing pupils, NO sci-fi eye effects): the #09 silhouette holds motionless behind dim frosted glass as the booth lights fade smoothly into blackness.",
+        "n5_ecm_05", "end_c_mirror_face", "n5_mirror_closeup.jpg", 192, 0.40, 62625,
+        "Final quiet live-action frame of the same realistic hooded #09 figure with ordinary dark brown human eyes behind dim frosted glass as natural booth shadow deepens smoothly into blackness.",
         "Single final analog tape click, total silence.",
         "无名结局 · 镜像 // MIRROR", "UNNAMED ENDING // MIRROR", "無題の結末 // 鏡像",
         "无名结局 · 《镜像 // MIRROR》",
