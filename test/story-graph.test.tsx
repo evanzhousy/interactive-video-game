@@ -427,11 +427,35 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     await clickChoice("leo_toolbox_admit");
     await clickChoice("n1_aftermath_continue");
     await clickChoice("n2_arthur_trust");
+    expect(
+      document.querySelector("#fmv-booth-overlay [data-story-node='n2_marcus_clash']")?.getAttribute("data-clip-id")
+    ).toBe("fb_n2_marcus_rescue");
+    await act(async () => {
+      (document.getElementById("btn-fmv-next-clip") as HTMLButtonElement).click();
+    });
+    expect(
+      document.querySelector("#fmv-booth-overlay [data-story-node='n2_marcus_clash']")?.getAttribute("data-clip-id")
+    ).toBe("n2_marcus_clash");
     await clickChoice("n2_marcus_purge");
     await clickChoice("n3_ana_admit");
     await clickChoice("n3_ingrid_admit");
     await clickChoice("n4_linmei_purge");
     await clickChoice("n4_hannah_admit");
+    expect(
+      document.querySelector("#fmv-booth-overlay [data-story-node='n5_final_mirror']")?.getAttribute("data-clip-id")
+    ).toBe("n5_blackout_approach");
+    await act(async () => {
+      (document.getElementById("btn-fmv-next-clip") as HTMLButtonElement).click();
+    });
+    expect(
+      document.querySelector("#fmv-booth-overlay [data-story-node='n5_final_mirror']")?.getAttribute("data-clip-id")
+    ).toBe("n5_mirror_interrogation");
+    await act(async () => {
+      (document.getElementById("btn-fmv-next-clip") as HTMLButtonElement).click();
+    });
+    expect(
+      document.querySelector("#fmv-booth-overlay [data-story-node='n5_final_mirror']")?.getAttribute("data-clip-id")
+    ).toBe("n5_four_doors_ultimatum");
     await clickChoice("n5_choose_dawn");
 
     // Verify new bespoke reshoot assets and corrected Night 3-5 / Ending D invariants

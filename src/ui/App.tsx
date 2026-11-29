@@ -44,7 +44,7 @@ import {
   type IntakeOption,
   type PlayerCompactProfile
 } from "../game/night5.js";
-import type { StoryClipSegment } from "../game/story-graph.js";
+import type { StoryClipSegment, StorySubtitleCue } from "../game/story-graph.js";
 import {
   DEFAULT_FLASH_CONFIG,
   requestFlashRephrase
@@ -2483,6 +2483,24 @@ export function App() {
                         }
                       };
 
+                      const prependFirstCue = (
+                        cues: readonly StorySubtitleCue[] | undefined,
+                        prefixText: { zh: string; en: string; ja: string }
+                      ): readonly StorySubtitleCue[] | undefined =>
+                        cues && cues.length > 0
+                          ? [
+                              {
+                                ...cues[0]!,
+                                text: {
+                                  zh: `${prefixText.zh} ${cues[0]!.text.zh}`.trim(),
+                                  en: `${prefixText.en} ${cues[0]!.text.en}`.trim(),
+                                  ja: `${prefixText.ja} ${cues[0]!.text.ja}`.trim()
+                                }
+                              },
+                              ...cues.slice(1)
+                            ]
+                          : cues;
+
                       const reactiveCfg = activeStoryNodeId ? reactivePrevMap[activeStoryNodeId] : undefined;
                       if (reactiveCfg) {
                         const prevEntry = history.find((h) => h.visitorId === reactiveCfg.prevId);
@@ -2504,6 +2522,26 @@ export function App() {
                               ? reactiveCfg.purgePrefix
                               : reactiveCfg.admitPrefix
                             : { zh: "", en: "", ja: "" };
+                          const combinedPrefix = {
+                            zh: `${prefix.zh}${extraVentZh}`.trim(),
+                            en: `${prefix.en}${extraVentEn}`.trim(),
+                            ja: `${prefix.ja}${extraVentJa}`.trim()
+                          };
+                          if (curNode.clips && curNode.clips.length > 0) {
+                            return curNode.clips.map((clip, idx) =>
+                              idx === 0
+                                ? {
+                                    ...clip,
+                                    subtitle: {
+                                      zh: `${combinedPrefix.zh} ${clip.subtitle.zh}`.trim(),
+                                      en: `${combinedPrefix.en} ${clip.subtitle.en}`.trim(),
+                                      ja: `${combinedPrefix.ja} ${clip.subtitle.ja}`.trim()
+                                    },
+                                    subtitleCues: prependFirstCue(clip.subtitleCues, combinedPrefix)
+                                  }
+                                : clip
+                            ) satisfies readonly StoryClipSegment[];
+                          }
                           return [
                             {
                               id: curNode.id,
@@ -2516,9 +2554,9 @@ export function App() {
                               voiceCue: curNode.voiceCue,
                               speaker: curNode.speaker,
                               subtitle: {
-                                zh: `${prefix.zh}${extraVentZh} ${curNode.subtitle.zh}`.trim(),
-                                en: `${prefix.en}${extraVentEn} ${curNode.subtitle.en}`.trim(),
-                                ja: `${prefix.ja}${extraVentJa} ${curNode.subtitle.ja}`.trim()
+                                zh: `${combinedPrefix.zh} ${curNode.subtitle.zh}`.trim(),
+                                en: `${combinedPrefix.en} ${curNode.subtitle.en}`.trim(),
+                                ja: `${combinedPrefix.ja} ${curNode.subtitle.ja}`.trim()
                               }
                             }
                           ] satisfies readonly StoryClipSegment[];
@@ -2538,6 +2576,42 @@ export function App() {
                         const mimicHintZh = mimicAdmittedCount > 0 ? `（内舱记录有 ${mimicAdmittedCount} 例疑患未除）` : "";
                         const mimicHintEn = mimicAdmittedCount > 0 ? ` (${mimicAdmittedCount} unpurged breach logged)` : "";
                         const mimicHintJa = mimicAdmittedCount > 0 ? `（内部侵入リスク ${mimicAdmittedCount}件）` : "";
+                        const reactiveMirrorSubtitle = {
+                          zh: `窗外的「你」一字不差地敲窗复述：“${knockZh.quote}” ${NIGHT5_KNOCK_SUFFIX.zh} ${boxTagZh}${mimicHintZh}`,
+                          en: `Your double at the glass repeats verbatim: "${knockEn.quote}" ${NIGHT5_KNOCK_SUFFIX.en} ${boxTagEn}${mimicHintEn}`,
+                          ja: `窓の外の自分が復唱する：「${knockJa.quote}」${NIGHT5_KNOCK_SUFFIX.ja} ${boxTagJa}${mimicHintJa}`
+                        };
+                        const quoteEchoPrefix = {
+                          zh: `「${knockZh.quote}」`,
+                          en: `"${knockEn.quote}"`,
+                          ja: `「${knockJa.quote}」`
+                        };
+                        if (curNode.clips && curNode.clips.length > 0) {
+                          return curNode.clips.map((clip) => {
+                            if (clip.id !== "n5_mirror_interrogation") return clip;
+                            const baseCues = prependFirstCue(clip.subtitleCues, quoteEchoPrefix);
+                            const annotatedCues =
+                              baseCues && baseCues.length > 0
+                                ? [
+                                    {
+                                      ...baseCues[0]!,
+                                      text: {
+                                        zh: `${baseCues[0]!.text.zh} ${boxTagZh}${mimicHintZh}`.trim(),
+                                        en: `${baseCues[0]!.text.en} ${boxTagEn}${mimicHintEn}`.trim(),
+                                        ja: `${baseCues[0]!.text.ja} ${boxTagJa}${mimicHintJa}`.trim()
+                                      }
+                                    },
+                                    ...baseCues.slice(1)
+                                  ]
+                                : baseCues;
+                            return {
+                              ...clip,
+                              voiceCue: { slug: "operator09", file: activeKnock.voiceLineId },
+                              subtitle: reactiveMirrorSubtitle,
+                              subtitleCues: annotatedCues
+                            };
+                          }) satisfies readonly StoryClipSegment[];
+                        }
                         return [
                           {
                             id: curNode.id,
@@ -2549,11 +2623,7 @@ export function App() {
                             isLipSync: curNode.isLipSync,
                             voiceCue: { slug: "operator09", file: activeKnock.voiceLineId },
                             speaker: curNode.speaker,
-                            subtitle: {
-                              zh: `窗外的「你」一字不差地敲窗复述：“${knockZh.quote}” ${NIGHT5_KNOCK_SUFFIX.zh} ${boxTagZh}${mimicHintZh}`,
-                              en: `Your double at the glass repeats verbatim: "${knockEn.quote}" ${NIGHT5_KNOCK_SUFFIX.en} ${boxTagEn}${mimicHintEn}`,
-                              ja: `窓の外の自分が復唱する：「${knockJa.quote}」${NIGHT5_KNOCK_SUFFIX.ja} ${boxTagJa}${mimicHintJa}`
-                            }
+                            subtitle: reactiveMirrorSubtitle
                           }
                         ] satisfies readonly StoryClipSegment[];
                       }
