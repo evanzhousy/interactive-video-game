@@ -5745,6 +5745,103 @@ dialog::backdrop,
     radial-gradient(circle at 50% 42%, transparent 35%, rgba(2, 5, 8, 0.65) 100%);
 }
 
+.fmv-glass-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.fmv-glass-frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 56%,
+    rgba(168, 224, 245, 0.16) 82%,
+    rgba(214, 242, 255, 0.34) 100%
+  );
+  box-shadow: inset 0 0 42px rgba(170, 226, 246, 0.2);
+}
+
+.fmv-glass-frost.is-frost-1 {
+  opacity: 0.45;
+}
+
+.fmv-glass-frost.is-frost-2 {
+  opacity: 0.72;
+}
+
+.fmv-glass-frost.is-frost-3 {
+  opacity: 0.96;
+  box-shadow: inset 0 0 68px rgba(185, 236, 255, 0.34);
+}
+
+.fmv-glass-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(8, 18, 28, 0.85));
+}
+
+.fmv-glass-storm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(182, 232, 250, 0.14) 0px,
+    rgba(182, 232, 250, 0.14) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: fmv-storm-drift 0.38s steps(3, end) infinite;
+}
+
+.fmv-glass-red-alert {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 88px rgba(224, 70, 52, 0.42);
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(224, 70, 52, 0.18) 100%);
+  animation: fmv-red-bezel-pulse 1.8s ease-in-out infinite;
+}
+
+.fmv-glass-fx-layer[data-motion-paused="true"] .fmv-glass-storm,
+.fmv-glass-fx-layer[data-motion-paused="true"] .fmv-glass-red-alert {
+  animation: none;
+}
+
+@keyframes fmv-storm-drift {
+  0% {
+    transform: translateY(0px);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 0.32;
+  }
+  100% {
+    transform: translateY(-1px);
+    opacity: 0.22;
+  }
+}
+
+@keyframes fmv-red-bezel-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
 .fmv-hud-top {
   position: relative;
   z-index: 12;

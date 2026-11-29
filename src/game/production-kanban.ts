@@ -327,14 +327,14 @@ export const DEFAULT_KANBAN_ISSUES: readonly KanbanIssue[] = [
       en: "Extend three-whitebox-renderer.ts with helipad & mess hall sets so EP0 hero oner can be blocked in 3D.",
       ja: "EP0冒頭長回しの3D事前可視化向けにヘリポートと食堂セットを追加。"
     },
-    status: "previz",
+    status: "shipped",
     priority: "medium",
     chapter: "INFRA",
     owner: "Cinematographer",
-    linkedShotId: "shot_prequel_icecore",
-    linkedAssetTags: ["@set_icecore", "@marcus"],
+    linkedShotId: "shot_oner_ep0_helipad_canteen",
+    linkedAssetTags: ["@set_helipad", "@set_canteen", "@marcus"],
     sourceRef: "src/game/three-whitebox-renderer.ts",
-    updatedAt: "2026-11-28"
+    updatedAt: "2026-11-29"
   },
   {
     id: "G0-10",

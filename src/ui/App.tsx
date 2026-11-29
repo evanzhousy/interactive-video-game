@@ -2634,6 +2634,35 @@ export function App() {
                     operatorBadge={
                       operatorName.trim() ? `#09 · ${operatorName.trim()}` : "#09"
                     }
+                    glassFx={(() => {
+                      const curNode = activeStoryNodeId ? getStoryNode(activeStoryNodeId) : undefined;
+                      if (!curNode || curNode.chapter === "prologue") return undefined;
+                      if (
+                        curNode.id === "ending_dawn_break" ||
+                        curNode.id === "ending_eternal_seal" ||
+                        curNode.id === "ending_lone_watch"
+                      ) {
+                        return undefined;
+                      }
+                      const purgeCount = history.filter((h) => h.decision === "PURGE").length;
+                      const baseFrost =
+                        curNode.chapter === "night5_finale"
+                          ? 3
+                          : curNode.chapter === "night3_storm" || curNode.chapter === "night4_mutiny"
+                            ? 2
+                            : 1;
+                      return {
+                        thermalCracks: Math.min(3, purgeCount),
+                        frostLevel: Math.min(3, baseFrost + (storyFlags.ventSealed === false ? 1 : 0)),
+                        stormStatic: curNode.chapter === "night3_storm",
+                        redAlert:
+                          curNode.id === "n5_final_mirror" ||
+                          curNode.id === "n1_corridor_purge" ||
+                          curNode.id === "n1_elena_purge" ||
+                          curNode.id === "n1_leo_purge" ||
+                          curNode.id === "ending_mirror_assimilation"
+                      };
+                    })()}
                     onSelectChoice={handleSelectBoothStoryChoice}
                     onOpenStoryMap={() => setStoryMapOpen(true)}
                     unlockedEndingsCount={compendium.unlockedEndings.length}

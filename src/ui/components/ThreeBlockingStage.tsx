@@ -37,7 +37,7 @@ interface Props {
   onCaptureToStoryboard?: (shotId: string, frame: CapturedShotFrame) => void;
 }
 
-type ViewMode = "orbit" | "top" | "follow" | "pov";
+type ViewMode = "orbit" | "top" | "follow" | "pov" | "tour";
 
 const ALERT_COLORS: Record<"amber" | "red" | "cyan", number> = {
   amber: 0xeba834,
@@ -367,14 +367,50 @@ export function ThreeBlockingStage({
         camera.lookAt(lookTarget);
       } else if (viewModeRef.current === "top") {
         camRigGroup.visible = true;
-        const centerX = curShot.blocking.zone === "inner_corridor" ? 3.1 : 0.0;
-        const centerZ = curShot.blocking.zone === "vestibule" ? -1.4 : 0.0;
+        const zone = curShot.blocking.zone;
+        const centerX =
+          zone === "inner_corridor"
+            ? 3.1
+            : zone === "helipad"
+              ? -10.5
+              : zone === "canteen"
+                ? 11.5
+                : 0.0;
+        const centerZ =
+          zone === "vestibule"
+            ? -1.4
+            : zone === "helipad"
+              ? -5.5
+              : zone === "canteen"
+                ? 3.5
+                : 0.0;
         desiredCamPos.set(centerX, orbitRef.current.topHeight, centerZ + 0.01);
         desiredTarget.set(centerX, 0, centerZ);
         camera.position.lerp(desiredCamPos, 0.22);
         lookTarget.lerp(desiredTarget, 0.22);
         if (Math.abs(camera.fov - 46) > 0.15) {
           camera.fov += (46 - camera.fov) * 0.22;
+          camera.updateProjectionMatrix();
+        }
+        camera.lookAt(lookTarget);
+      } else if (viewModeRef.current === "tour") {
+        camRigGroup.visible = true;
+        const progress = Math.max(0, Math.min(1, playheadRef.current / Math.max(0.1, curShot.durationSec)));
+        const angle = -0.85 + progress * Math.PI * 1.15;
+        const radius = 5.4;
+        const midX = (cx + tx) * 0.5;
+        const midY = Math.max(1.2, (cy + ty) * 0.5);
+        const midZ = (cz + tz) * 0.5;
+        desiredTarget.set(midX, midY, midZ);
+        desiredCamPos.set(
+          midX + Math.sin(angle) * radius,
+          midY + 2.3 + Math.sin(progress * Math.PI) * 0.8,
+          midZ + Math.cos(angle) * radius
+        );
+        camera.position.lerp(desiredCamPos, snapAlpha);
+        lookTarget.lerp(desiredTarget, snapAlpha);
+        if (Math.abs(camera.fov - 50) > 0.15) {
+          camera.fov += (50 - camera.fov) * 0.2;
           camera.updateProjectionMatrix();
         }
         camera.lookAt(lookTarget);
@@ -402,8 +438,13 @@ export function ThreeBlockingStage({
       } else {
         camRigGroup.visible = true;
         const { yaw, pitch, distance } = orbitRef.current;
-        if (curShot.blocking.zone === "inner_corridor") {
+        const zone = curShot.blocking.zone;
+        if (zone === "inner_corridor") {
           desiredTarget.set(3.4, 1.2, 0.2);
+        } else if (zone === "helipad") {
+          desiredTarget.set(-10.5, 1.15, -5.5);
+        } else if (zone === "canteen") {
+          desiredTarget.set(11.5, 1.2, 3.25);
         } else {
           desiredTarget.set(0.1, 1.15, -0.3);
         }
@@ -728,6 +769,24 @@ export function ThreeBlockingStage({
             onClick={() => setViewMode("pov")}
           >
             {tl({ zh: "机位 Cam POV", en: "Cam POV", ja: "視点 Cam POV" }, lang)}
+          </Button>
+          <Button
+            type="button"
+            id="btn-three-tour"
+            className={`ctrl-btn ${viewMode === "tour" ? "amber" : ""}`}
+            onClick={() => {
+              setViewMode("tour");
+              if (!motionPaused) {
+                if (playheadRef.current >= shot.durationSec - 0.05) {
+                  playheadRef.current = 0;
+                  setPlayheadSec(0);
+                }
+                setIsPlaying(true);
+                isPlayingRef.current = true;
+              }
+            }}
+          >
+            {tl({ zh: "导演巡航 Tour", en: "Director Tour", ja: "巡回 Tour" }, lang)}
           </Button>
           <Button
             type="button"

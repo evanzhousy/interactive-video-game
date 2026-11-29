@@ -52,9 +52,11 @@ describe("Production Studio (Visual Asset Board + Storyboard + Three.js 3D Block
   it("maintains cast/prop/set asset bible, resolves @tags, and links every storyboard shot to a valid story node and 3D rig", () => {
     expect(CAST_VISUAL_ASSETS.length).toBe(9);
     expect(PROP_VISUAL_ASSETS.length).toBe(6);
-    expect(SET_VISUAL_ASSETS.length).toBe(4);
+    expect(SET_VISUAL_ASSETS.length).toBe(6);
     expect(LOOK_DEV_SWATCHES.length).toBe(4);
-    expect(STUDIO_STORYBOARD_SHOTS.length).toBe(27);
+    expect(STUDIO_STORYBOARD_SHOTS.length).toBe(29);
+    expect(resolveAssetByTag("@set_helipad")?.kind).toBe("set");
+    expect(resolveAssetByTag("@set_canteen")?.kind).toBe("set");
 
     const lipSyncShots = STUDIO_STORYBOARD_SHOTS.filter((s) => s.hasNativeAudio);
     expect(lipSyncShots.length).toBe(8);
@@ -227,13 +229,13 @@ describe("Production Studio (Visual Asset Board + Storyboard + Three.js 3D Block
     await act(async () => {
       (document.getElementById("tab-studio-storyboard") as HTMLButtonElement).click();
     });
-    expect(document.querySelectorAll("[data-storyboard-shot]").length).toBe(27);
+    expect(document.querySelectorAll("[data-storyboard-shot]").length).toBe(29);
 
     // Switch to 3D Blocking Stage tab
     await act(async () => {
       (document.getElementById("tab-studio-blocking") as HTMLButtonElement).click();
     });
-    expect(document.querySelectorAll("[data-blocking-shot]").length).toBe(27);
+    expect(document.querySelectorAll("[data-blocking-shot]").length).toBe(29);
     await act(async () => {
       (document.querySelector('[data-blocking-shot="shot_elena_arrival"]') as HTMLButtonElement).click();
     });
@@ -252,7 +254,9 @@ describe("Production Studio (Visual Asset Board + Storyboard + Three.js 3D Block
       (document.getElementById("btn-three-top") as HTMLButtonElement).click();
       (document.getElementById("btn-three-follow") as HTMLButtonElement).click();
       (document.getElementById("btn-three-pov") as HTMLButtonElement).click();
+      (document.getElementById("btn-three-tour") as HTMLButtonElement).click();
     });
+    expect(document.getElementById("btn-three-tour")?.className).toContain("amber");
 
     // Return to Lobby cleanly
     await act(async () => {

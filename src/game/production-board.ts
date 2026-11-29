@@ -80,11 +80,19 @@ export interface PropAssetSpec {
   colorTag: string;
 }
 
+export type BlockingZoneId =
+  | "outer_blizzard"
+  | "vestibule"
+  | "booth"
+  | "inner_corridor"
+  | "helipad"
+  | "canteen";
+
 export interface SetAssetSpec {
   id: string;
-  assetTag: string; // "@set_booth" | "@set_vestibule" | "@set_corridor" | "@set_icecore"
+  assetTag: string; // "@set_booth" | "@set_vestibule" | "@set_corridor" | "@set_icecore" | "@set_helipad" | "@set_canteen"
   code: string;
-  zone: "outer_blizzard" | "vestibule" | "booth" | "inner_corridor";
+  zone: BlockingZoneId;
   name: LocalizedText;
   description: LocalizedText;
   lightingRecipe: LocalizedText;
@@ -148,7 +156,7 @@ export interface StoryboardShot {
   motionPreset: CameraMotionPreset;
   pipelineRoute?: RenderPipelineRoute;
   blocking: {
-    zone: "outer_blizzard" | "vestibule" | "booth" | "inner_corridor";
+    zone: BlockingZoneId;
     alertLight: "amber" | "red" | "cyan";
     camera: CameraBlocking3D;
     endCamera?: CameraKeyframe3D;
@@ -622,6 +630,48 @@ export const SET_VISUAL_ASSETS: readonly SetAssetSpec[] = [
       "Svalbard -46C polar night whiteout blizzard outside armored ice-core outpost, horizontal blowing snow, frosted steel catwalks, cyan floodlight beams",
     previewSrc: "./portraits/reactions/chamber_whiteout.jpg",
     colorTag: "#9ec6d4"
+  },
+  {
+    id: "set_helipad",
+    assetTag: "@set_helipad",
+    code: "SET-05",
+    zone: "helipad",
+    name: { zh: "极夜停机坪与接驳风闸", en: "Polar Helipad & Entry Airlock", ja: "極夜ヘリポート＆気閘入口" },
+    description: {
+      zh: "站区西北角抬升式钢板停机坪（X=-10.5, Z=-5.5），标配琥珀边灯、抗风护栏与风雪中的运输直升机。",
+      en: "Elevated steel helipad at the northwest ridge (X=-10.5, Z=-5.5) with amber perimeter beacons, blast fencing, and parked Arctic chopper.",
+      ja: "基地北西端の高架鋼製ヘリポート（X=-10.5, Z=-5.5）。周囲誘導灯と輸送ヘリを配置。"
+    },
+    lightingRecipe: {
+      zh: "少色多阶：暴雪极夜冷青与深灰钢色为主，其余降灰，停机坪琥珀边灯柔和晕入雪雾",
+      en: "Muted polar cyan and dark slate steel with desaturated surroundings and soft amber pad beacons diffused by blowing snow",
+      ja: "極夜シアンと深灰色の減彩基調に吹雪へ滲むアンバー誘導灯"
+    },
+    promptAnchor:
+      "Authentic 35mm live-action film photography, raised frosted steel Arctic helipad in -46C polar storm, polar cyan haze and dark grey steel with all other hues muted, muted amber pad beacons diffused into spindrift snow, deep shadow detail and coarse film grain",
+    previewSrc: "./portraits/story/ep0_heli_arrival.jpg",
+    colorTag: "#5bbad5"
+  },
+  {
+    id: "set_canteen",
+    assetTag: "@set_canteen",
+    code: "SET-06",
+    zone: "canteen",
+    name: { zh: "前哨站公共食堂与圆形舷窗", en: "Outpost Mess Hall & Portholes", ja: "前哨基地 共同食堂＆丸窓" },
+    description: {
+      zh: "B 区东侧温暖聚餐长桌舱室（X=+11.5, Z=+3.5），头顶防爆暖灯照亮长桌热汤，北墙双圆舷窗透入极地雪光。",
+      en: "Warm crew mess hall east of Sector B (X=+11.5, Z=+3.5) featuring a long dining table, overhead warm lamps, and north-wall circular snow portholes.",
+      ja: "B区東側の暖かい食堂（X=+11.5, Z=+3.5）。頭上暖色灯と北側丸窓からの雪光が対比。"
+    },
+    lightingRecipe: {
+      zh: "真实自然冷暖对照：头顶暖金漫射实用灯对比北侧圆形舷窗冷青雪光，暗部微抬保留舱壁细节",
+      en: "Warm golden overhead practical lamps contrasting cool cyan polar window spill across lifted matte steel shadows and natural skin tones",
+      ja: "頭上暖金色ライトと丸窓の冷シアン雪光が自然に対比する広ダイナミックレンジ"
+    },
+    promptAnchor:
+      "Authentic 35mm live-action film photography, warm Arctic station mess hall with long steel dining table and benches, golden overhead practical fixtures contrasting cool polar cyan snowlight through two round steel portholes, wide dynamic range and natural matte skin texture",
+    previewSrc: "./portraits/story/ep0_crew_dinner.jpg",
+    colorTag: "#eba834"
   }
 ];
 
@@ -1899,6 +1949,164 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
         { id: "p_intercom", assetTag: "@intercom", label: "PTT 对讲控制台", primitive: "console", pos: [-0.42, 0.82, 1.42], color: "#eba834" },
         { id: "p_ledger", assetTag: "@ledger", label: "记录板与密钥", primitive: "ledger", pos: [0.15, 0.82, 1.45], color: "#d08770" }
       ]
+    }
+  },
+  {
+    id: "shot_oner_ep0_helipad_canteen",
+    storyNodeId: "prologue_01",
+    shotCode: "SC-ONER-EP0",
+    chapter: { zh: "高光长镜头 · 落地与食堂", en: "HERO ONER · HELIPAD TO MESS", ja: "名場面長回し · 到着から食堂へ" },
+    title: {
+      zh: "EP0 一镜到底：-46°C 停机坪 → 气闸擦除 → 暖黄食堂",
+      en: "EP0 Hero Oner: -46C Helipad -> Airlock Wipe -> Warm Mess Hall",
+      ja: "EP0 長回し：-46℃ヘリポート → 気閘ワイプ → 暖色食堂"
+    },
+    framing: "24mm->35mm Stabilized Oner (3 Beats · 28s)",
+    cameraMove: {
+      zh: "跟拍马库斯接走停机坪上的 #09，10.5s 借钢制气闸门框 Cheat Point 擦除切入温暖的公共食堂",
+      en: "Tracks Marcus greeting #09 on the freezing helipad, wipes past the 10.5s steel airlock frame Cheat Point into the warm crew mess hall",
+      ja: "吹雪のヘリポートから10.5秒気閘扉ワイプで暖かい食堂へ連続移行"
+    },
+    durationSec: 28.0,
+    frames: 672,
+    hasNativeAudio: false,
+    posterSrc: "./portraits/story/ep0_heli_arrival.jpg",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/ep0_sc00a1_arrival.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
+    boundAssetTags: ["@set_helipad", "@set_canteen", "@marcus", "@op09"],
+    motionPreset: "oner",
+    pipelineRoute: "fl2va_keyframes",
+    blocking: {
+      zone: "helipad",
+      alertLight: "amber",
+      camera: {
+        pos: [-13.8, 1.75, -1.2],
+        target: [-10.5, 1.35, -5.2],
+        fov: 70,
+        lensLabel: "24mm Anamorphic",
+        axisNote: {
+          zh: "北侧暴雪冷青压场，经 10.5s 东向气闸门框擦除切换至食堂暖金实用光。",
+          en: "Polar cyan exterior crosses the 10.5s east airlock Cheat Point into warm golden mess-hall light.",
+          ja: "極夜シアン外郭から10.5秒気閘扉ワイプで暖金色食堂へ対比転換。"
+        }
+      },
+      endCamera: {
+        pos: [8.8, 1.55, 5.1],
+        target: [11.6, 1.25, 3.3],
+        fov: 54,
+        lensLabel: "35mm Anamorphic"
+      },
+      beats: [
+        {
+          id: "beat_ep0_1",
+          label: { zh: "1. 停机坪跟拍", en: "1. Helipad Blizzard Walk", ja: "1. ヘリポート追従" },
+          startSec: 0,
+          endSec: 10,
+          color: "#5bbad5",
+          camera: { pos: [-13.8, 1.75, -1.2], target: [-10.5, 1.35, -5.2], fov: 70, lensLabel: "24mm Anamorphic" },
+          endCamera: { pos: [-4.5, 1.58, -1.8], target: [2.5, 1.4, -0.5], fov: 62, lensLabel: "28mm Anamorphic" },
+          rigNote: {
+            zh: "低机位抗风跟拍 #09 与马库斯离开停机坪走向气闸通道",
+            en: "Low handheld track following #09 and Marcus off the pad toward the airlock entry",
+            ja: "ヘリポートから気閘入口へ歩く2名をローアングル追従"
+          },
+          actorOverrides: [
+            { id: "op09", startPos: [-10.4, 0, -4.4], endPos: [4.2, 0, -0.5], startRotY: Math.PI / 2, endRotY: Math.PI / 2 },
+            { id: "marcus", startPos: [-9.2, 0, -3.9], endPos: [5.1, 0, -0.2], startRotY: Math.PI / 2, endRotY: Math.PI / 2 }
+          ]
+        },
+        {
+          id: "beat_ep0_2",
+          label: { zh: "2. 气闸框擦除入食堂", en: "2. Airlock Frame Wipe", ja: "2. 気閘扉ワイプ入室" },
+          startSec: 10,
+          endSec: 19,
+          color: "#eba834",
+          camera: { pos: [-4.5, 1.58, -1.8], target: [2.5, 1.4, -0.5], fov: 62, lensLabel: "28mm Anamorphic" },
+          endCamera: { pos: [8.4, 1.52, 2.2], target: [11.5, 1.28, 3.4], fov: 54, lensLabel: "35mm Anamorphic" },
+          rigNote: {
+            zh: "10.5s 贴气闸厚钢框前景擦除切换色温，揭开暖光食堂长桌",
+            en: "Grazes steel airlock jamb at 10.5s to wipe color balance into warm mess hall",
+            ja: "10.5秒の鋼鉄枠ワイプで暖色食堂の全貌へ接続"
+          },
+          cheatPoint: {
+            atSec: 10.5,
+            pos: [8.3, 1.5, 1.8],
+            label: { zh: "食堂气闸钢框擦除 (Cheat Point)", en: "Canteen Airlock Wipe (Cheat Point)", ja: "食堂気閘ワイプ通過点" }
+          },
+          actorOverrides: [
+            { id: "op09", startPos: [4.2, 0, -0.5], endPos: [10.4, 0, 2.9], startRotY: Math.PI / 2, endRotY: 0.4 },
+            { id: "marcus", startPos: [5.1, 0, -0.2], endPos: [11.4, 0, 2.5], startRotY: Math.PI / 2, endRotY: 0 }
+          ]
+        },
+        {
+          id: "beat_ep0_3",
+          label: { zh: "3. 食堂长桌定格", en: "3. Mess Hall Table Settle", ja: "3. 食堂テーブル定着" },
+          startSec: 19,
+          endSec: 28,
+          color: "#49b882",
+          camera: { pos: [8.4, 1.52, 2.2], target: [11.5, 1.28, 3.4], fov: 54, lensLabel: "35mm Anamorphic" },
+          endCamera: { pos: [8.8, 1.55, 5.1], target: [11.6, 1.25, 3.3], fov: 54, lensLabel: "35mm Anamorphic" },
+          rigNote: {
+            zh: "稳态横摇收框：展示封站前 9 名队员齐聚长桌、北墙圆形舷窗透出雪光",
+            en: "Smooth lateral settle framing the pre-lockdown crew along the table with frosted portholes behind",
+            ja: "9名が集う長テーブルと背後丸窓の雪光を広く収めて定着"
+          },
+          actorOverrides: [
+            { id: "op09", startPos: [10.4, 0, 2.9], endPos: [10.4, 0, 2.9], startRotY: 0.4, endRotY: 0.2 },
+            { id: "marcus", startPos: [11.4, 0, 2.5], endPos: [11.4, 0, 2.5], startRotY: 0, endRotY: 0 }
+          ]
+        }
+      ],
+      actors: [
+        { id: "op09", label: "#09 新值班员", pos: [-10.4, 0, -4.4], rotY: Math.PI / 2, color: "#49b882" },
+        { id: "marcus", label: "马库斯副队长", pos: [-9.2, 0, -3.9], rotY: Math.PI / 2, color: "#eba834", speaking: true }
+      ],
+      props: []
+    }
+  },
+  {
+    id: "shot_ep0_canteen_crew",
+    storyNodeId: "prologue_01",
+    shotCode: "SC-00A2",
+    chapter: { zh: "序章 · 食堂夜话", en: "PROLOGUE · MESS HALL", ja: "序章 · 食堂の夜" },
+    title: { zh: "公共食堂长桌横摇 · 队员群像", en: "Mess Hall Table Pan · Full Crew", ja: "食堂長テーブル横パン · 隊員群像" },
+    framing: "35mm Anamorphic Lateral Pan",
+    cameraMove: { zh: "沿食堂长桌南侧平滑横摇，串联马库斯、莱奥、艾琳娜与北墙双圆舷窗冷光", en: "Smooth lateral pan along the mess table tying Marcus, Leo, Elena, and north portholes", ja: "食堂長テーブルに沿って横パンし隊員と北側丸窓を捉える" },
+    durationSec: 8.0,
+    frames: 192,
+    hasNativeAudio: false,
+    posterSrc: "./portraits/story/ep0_crew_dinner.jpg",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/ep0_sc00a2_canteen_crew.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
+    boundAssetTags: ["@set_canteen", "@marcus", "@leo", "@elena", "@op09"],
+    motionPreset: "pan",
+    pipelineRoute: "fl2va_keyframes",
+    blocking: {
+      zone: "canteen",
+      alertLight: "amber",
+      camera: {
+        pos: [9.4, 1.48, 5.2],
+        target: [10.8, 1.24, 3.2],
+        fov: 48,
+        lensLabel: "35mm Anamorphic",
+        axisNote: {
+          zh: "保持食堂南侧机位（Z=+5.2）向右横摇至 Z=+4.8，严格守住北墙双舷窗在画面后景的 180° 轴线。",
+          en: "Stays south of the mess table (Z=+5.2) panning right, keeping north portholes consistent in background.",
+          ja: "テーブル南側を維持して右パンし、北壁の丸窓背景の180度軸線を守る。"
+        }
+      },
+      endCamera: {
+        pos: [13.2, 1.46, 4.8],
+        target: [11.8, 1.26, 3.0],
+        fov: 46,
+        lensLabel: "35mm Anamorphic"
+      },
+      actors: [
+        { id: "marcus", label: "马库斯", pos: [10.4, 0, 2.7], rotY: 0, color: "#eba834", speaking: true },
+        { id: "leo", label: "莱奥 (带姜茶)", pos: [11.5, 0, 2.7], rotY: -0.2, color: "#5bbad5" },
+        { id: "elena", label: "艾琳娜", pos: [12.5, 0, 2.8], rotY: -0.35, color: "#9ec6d4" }
+      ],
+      props: []
     }
   }
 ];

@@ -442,10 +442,17 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       document.querySelector("#fmv-booth-overlay [data-story-node='n2_marcus_clash']")?.getAttribute("data-clip-id")
     ).toBe("n2_marcus_clash");
     await clickChoice("n2_marcus_purge");
+    const n3GlassFx = document.getElementById("fmv-glass-fx-layer");
+    expect(n3GlassFx?.getAttribute("data-glass-cracks")).toBe("1");
+    expect(n3GlassFx?.getAttribute("data-glass-storm")).toBe("true");
     await clickChoice("n3_ana_admit");
     await clickChoice("n3_ingrid_admit");
     await clickChoice("n4_linmei_purge");
     await clickChoice("n4_hannah_admit");
+    const n5GlassFx = document.getElementById("fmv-glass-fx-layer");
+    expect(n5GlassFx?.getAttribute("data-glass-cracks")).toBe("2");
+    expect(n5GlassFx?.getAttribute("data-glass-frost")).toBe("3");
+    expect(n5GlassFx?.getAttribute("data-glass-alert")).toBe("true");
     expect(
       document.querySelector("#fmv-booth-overlay [data-story-node='n5_final_mirror']")?.getAttribute("data-clip-id")
     ).toBe("n5_blackout_approach");

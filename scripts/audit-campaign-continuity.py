@@ -17,9 +17,13 @@ import argparse
 import importlib.util
 import json
 import math
+import re
 import subprocess
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
+
+from flow_prompt_presets import check_prompt_flow_hygiene
 
 RAW_GH_PREFIX = "https://raw.githubusercontent.com/evanzhousy/interactive-video-game/main/public/portraits/"
 
@@ -195,18 +199,74 @@ def make_sheet(pairs: list[tuple[str, Path, Path]], dst: Path, title: str) -> No
     print(f"[SHEET] {dst}")
 
 
+def check_flow_readiness(meta: dict, strict: bool = False) -> None:
+    shots: list[dict] = meta["shots"]
+    total = len(shots)
+    lf_count = sum(1 for s in shots if s.get("last_frame_img"))
+    lf_pct = (lf_count / total * 100.0) if total else 0.0
+
+    buckets = {"<=120f": 0, "141f": 0, "192f": 0, ">=243f": 0}
+    glass_mentions = 0
+    violations: list[tuple[str, list[str]]] = []
+
+    for s in shots:
+        sid = s["id"]
+        length = int(s["length"])
+        if length <= 120:
+            buckets["<=120f"] += 1
+        elif length < 180:
+            buckets["141f"] += 1
+        elif length < 220:
+            buckets["192f"] += 1
+        else:
+            buckets[">=243f"] += 1
+
+        prompt = str(s.get("prompt", ""))
+        if re.search(r"(crack|cracked|shatter|charred|scorch|frost|frosted|static snow|glitch)", prompt, re.I):
+            glass_mentions += 1
+
+        has_dialogue = "<d>" in prompt or "Speaking clearly in natural Mandarin" in prompt
+        errs = check_prompt_flow_hygiene(prompt, has_dialogue=has_dialogue)
+        if errs:
+            violations.append((sid, errs))
+
+    print(
+        f"[FLOW SCORECARD] shots={total} | last_frame_img={lf_count}/{total} ({lf_pct:.1f}%) | "
+        f"rhythm={buckets} | glass_fx_mentions={glass_mentions} | prompt_hygiene_violations={len(violations)}"
+    )
+    if violations:
+        for sid, errs in violations[:10]:
+            print(f"  [FLOW VIOLATION] {sid}: {'; '.join(errs)}")
+        if len(violations) > 10:
+            print(f"  ... and {len(violations) - 10} more shots with Flow hygiene violations")
+    if strict:
+        assert not violations, (
+            f"Google Flow Prompt Gate failed on {len(violations)}/{total} shots; "
+            "clean hardware/LoRA/metaphor/melodrama/negative/subtitle violations first."
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--script", default="scripts/render-ep0-minimax-h3.py", help="Render script path")
-    parser.add_argument("--dir", required=True, help="Directory with stitched MP4s and *_manifest.json")
-    parser.add_argument("--out", required=True, help="Output directory for extracted continuity sheets")
+    parser.add_argument("--dir", help="Directory with stitched MP4s and *_manifest.json (required unless --graph-only)")
+    parser.add_argument("--out", help="Output directory for extracted continuity sheets (required unless --graph-only)")
     parser.add_argument("--graph-only", action="store_true", help="Only validate SHOTS, IMAGES & REEL_ORDER metadata")
+    parser.add_argument(
+        "--engine",
+        choices=["minimax", "flow"],
+        default="minimax",
+        help="Prompt audit mode: minimax (advisory Flow scorecard) or flow (strict Google Flow/Veo 3.1 gate)",
+    )
     args = parser.parse_args()
 
     meta = load_render_metadata(Path(args.script))
     check_graph_continuity(meta)
+    check_flow_readiness(meta, strict=(args.engine == "flow"))
     if args.graph_only:
         return
+    if not args.dir or not args.out:
+        parser.error("--dir and --out are required unless --graph-only is set")
 
     videos_dir = Path(args.dir)
     out_dir = Path(args.out)

@@ -26,12 +26,20 @@ function formatClock(totalSec: number): string {
 import type { Locale } from "../../game/types.js";
 import { WebGLAtmosphere } from "./WebGLAtmosphere.js";
 
+export interface StoryGlassFxState {
+  thermalCracks: number;
+  frostLevel: number;
+  stormStatic: boolean;
+  redAlert: boolean;
+}
+
 interface Props {
   node: StoryNode;
   lang: Locale;
   motionPaused: boolean;
   voiceEnabled?: boolean;
   clipsOverride?: readonly StoryClipSegment[];
+  glassFx?: StoryGlassFxState;
   operatorBadge?: string;
   progressLabel?: string;
   progressPct?: number;
@@ -54,6 +62,7 @@ export function InteractiveMoviePlayer({
   motionPaused,
   voiceEnabled = true,
   clipsOverride,
+  glassFx,
   operatorBadge,
   progressLabel,
   progressPct,
@@ -357,6 +366,65 @@ export function InteractiveMoviePlayer({
           );
         })()}
         <div className="fmv-cinema-vignette" />
+        {glassFx &&
+        (glassFx.thermalCracks > 0 ||
+          glassFx.frostLevel > 0 ||
+          glassFx.stormStatic ||
+          glassFx.redAlert) ? (
+          <div
+            className="fmv-glass-fx-layer"
+            id="fmv-glass-fx-layer"
+            aria-hidden="true"
+            data-glass-cracks={glassFx.thermalCracks}
+            data-glass-frost={glassFx.frostLevel}
+            data-glass-storm={String(glassFx.stormStatic)}
+            data-glass-alert={String(glassFx.redAlert)}
+            data-motion-paused={String(motionPaused)}
+          >
+            {glassFx.frostLevel > 0 ? (
+              <div
+                className={`fmv-glass-frost is-frost-${Math.min(3, Math.max(1, glassFx.frostLevel))}`}
+              />
+            ) : null}
+            {glassFx.thermalCracks > 0 ? (
+              <svg
+                className="fmv-glass-cracks"
+                viewBox="0 0 1280 720"
+                preserveAspectRatio="none"
+              >
+                <g
+                  fill="none"
+                  stroke="rgba(218, 240, 250, 0.42)"
+                  strokeWidth="1.35"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {/* Top-right corner spiderweb fracture (always shown when cracks >= 1) */}
+                  <polyline points="1280,18 1222,48 1178,34 1142,74 1106,68" />
+                  <polyline points="1222,48 1204,104 1168,142" />
+                  <polyline points="1256,88 1204,104 1236,158" />
+                  {glassFx.thermalCracks >= 2 ? (
+                    <>
+                      {/* Bottom-left thermal fracture */}
+                      <polyline points="0,684 62,652 104,672 154,628 192,638" />
+                      <polyline points="62,652 84,590 122,556" />
+                      <polyline points="26,612 84,590 52,538" />
+                    </>
+                  ) : null}
+                  {glassFx.thermalCracks >= 3 ? (
+                    <>
+                      {/* Top-left heavy scorch edge fracture */}
+                      <polyline points="0,42 58,68 96,46 138,94" />
+                      <polyline points="58,68 38,128 82,164" />
+                    </>
+                  ) : null}
+                </g>
+              </svg>
+            ) : null}
+            {glassFx.stormStatic ? <div className="fmv-glass-storm" /> : null}
+            {glassFx.redAlert ? <div className="fmv-glass-red-alert" /> : null}
+          </div>
+        ) : null}
       </div>
 
       {/* Hidden next-clip and branch metadata preloader */}

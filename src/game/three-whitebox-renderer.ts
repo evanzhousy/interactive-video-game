@@ -176,9 +176,9 @@ export function createOutpostWhiteboxSet(scene: THREE.Scene): OutpostSceneHandle
   const depthBg = new THREE.Color(0x000000);
   const litFog = new THREE.FogExp2(0x03070b, 0.045);
 
-  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), litFloorMat);
+  const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(42, 32), litFloorMat);
   floorMesh.rotation.x = -Math.PI / 2;
-  floorMesh.position.y = -0.005;
+  floorMesh.position.set(0.5, -0.005, -0.5);
   staticSet.add(floorMesh);
 
   // Blast Window Wall (Z = 0) with Central Viewport Cutout Frame
@@ -212,6 +212,45 @@ export function createOutpostWhiteboxSet(scene: THREE.Scene): OutpostSceneHandle
   const airlockSeal = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.52, 0.08), amberEdgeMat);
   airlockSeal.position.set(7.2, 1.26, -0.05);
 
+  // Helipad Greybox Set (Northwest Ridge: X = -10.5, Z = -5.5)
+  const helipadDeck = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 5.8), steelMat);
+  helipadDeck.position.set(-10.5, 0.07, -5.5);
+  const helipadTrimBarN = new THREE.Mesh(new THREE.BoxGeometry(5.82, 0.05, 0.12), amberEdgeMat);
+  helipadTrimBarN.position.set(-10.5, 0.16, -8.35);
+  const helipadTrimH = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.03, 0.24), amberEdgeMat);
+  helipadTrimH.position.set(-10.5, 0.155, -5.5);
+  const chopperBody = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 3.2), steelMat);
+  chopperBody.position.set(-11.2, 0.95, -6.1);
+  chopperBody.rotation.y = 0.28;
+  const chopperTail = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 2.4), steelMat);
+  chopperTail.position.set(-11.95, 1.15, -8.35);
+  chopperTail.rotation.y = 0.28;
+  const chopperRotor = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.05, 0.18), steelMat);
+  chopperRotor.position.set(-11.2, 1.72, -6.1);
+  chopperRotor.rotation.y = 0.72;
+  const helipadPostL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.1, 0.14), steelMat);
+  helipadPostL.position.set(-8.1, 0.55, -3.1);
+
+  // Public Canteen / Mess Hall Greybox Set (East Wing: X = +11.5, Z = +3.5)
+  const canteenDeck = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.04, 5.6), steelMat);
+  canteenDeck.position.set(11.5, 0.02, 3.5);
+  const canteenNorthWall = new THREE.Mesh(new THREE.BoxGeometry(6.6, 2.6, 0.18), steelMat);
+  canteenNorthWall.position.set(11.5, 1.3, 0.85);
+  const canteenPortholeL = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.24), amberEdgeMat);
+  canteenPortholeL.position.set(10.3, 1.55, 0.85);
+  const canteenPortholeR = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.24), amberEdgeMat);
+  canteenPortholeR.position.set(12.7, 1.55, 0.85);
+  const canteenTable = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.76, 1.15), steelMat);
+  canteenTable.position.set(11.5, 0.38, 3.25);
+  const canteenBenchN = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.44, 0.42), steelMat);
+  canteenBenchN.position.set(11.5, 0.22, 2.35);
+  const canteenBenchS = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.44, 0.42), steelMat);
+  canteenBenchS.position.set(11.5, 0.22, 4.15);
+  const canteenLampBar = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.08, 0.28), amberEdgeMat);
+  canteenLampBar.position.set(11.5, 2.35, 3.25);
+  const canteenEntryFrame = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.5, 1.5), steelMat);
+  canteenEntryFrame.position.set(8.3, 1.25, 2.2);
+
   const structuralMeshes: THREE.Mesh[] = [
     frameLeft,
     frameRight,
@@ -219,9 +258,29 @@ export function createOutpostWhiteboxSet(scene: THREE.Scene): OutpostSceneHandle
     frameHeader,
     consoleDesk,
     corridorDeck,
-    airlockDoor
+    airlockDoor,
+    helipadDeck,
+    chopperBody,
+    chopperTail,
+    chopperRotor,
+    helipadPostL,
+    canteenDeck,
+    canteenNorthWall,
+    canteenTable,
+    canteenBenchN,
+    canteenBenchS,
+    canteenEntryFrame
   ];
-  const trimMeshes: THREE.Mesh[] = [sillTrim, consoleTrim, airlockSeal];
+  const trimMeshes: THREE.Mesh[] = [
+    sillTrim,
+    consoleTrim,
+    airlockSeal,
+    helipadTrimBarN,
+    helipadTrimH,
+    canteenPortholeL,
+    canteenPortholeR,
+    canteenLampBar
+  ];
   const edgeLines: THREE.LineSegments[] = [];
 
   for (const m of [...structuralMeshes, ...trimMeshes, blastGlass]) {
