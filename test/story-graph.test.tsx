@@ -60,7 +60,11 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       for (const seg of node.clips ?? []) {
         expect(seg.videoSrc).toBeTruthy();
         expect(seg.fallbackVideoSrc).toBeTruthy();
+        expect(seg.videoSrc.startsWith("https://")).toBe(true);
+        expect(seg.fallbackVideoSrc.startsWith("https://")).toBe(true);
       }
+      expect(node.videoSrc.startsWith("https://")).toBe(true);
+      expect(node.fallbackVideoSrc.startsWith("https://")).toBe(true);
     }
 
     // Episode 0 v2 continuous master (MiniMax-H3 06:26 = 386s): zero mimic spoilers in prologue_01/02, big tape reveal in prologue_03
@@ -231,7 +235,8 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     const p1Preload = getPreloadVideoUrls(getStoryNode("prologue_01")!);
     expect(p1Preload.some((u) => u.endsWith("/ep0_sc00a2_canteen_crew.mp4"))).toBe(true);
     expect(p1Preload.some((u) => u.endsWith("/ep0_lonely_watch.mp4"))).toBe(true);
-    expect(p1Preload).toContain("./videos/story/ep0_lonely_watch.mp4");
+    expect(p1Preload.every((u) => u.startsWith("https://"))).toBe(true);
+    expect(p1Preload.some((u) => u.startsWith("./videos/"))).toBe(false);
 
     const stats = getStoryCompletionStats(["prologue_01", "prologue_02", "unknown_node"]);
     expect(stats).toEqual({ unlockedCount: 2, totalCount: 32, percent: 6 });

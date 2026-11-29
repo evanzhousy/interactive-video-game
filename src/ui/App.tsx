@@ -36,7 +36,7 @@ import { deriveHeartbeatProfile, stepHeartbeat } from "../game/heartbeat.js";
 import { UI_STRINGS, tl } from "../game/i18n.js";
 import { streamInterrogateTurn } from "../game/interrogate-client.js";
 import { DEFAULT_INTERROGATE_MODEL } from "../game/interrogate-prompt.js";
-import type { ClipState, VoiceLineVariant } from "../game/media.js";
+import { BOOTH_MEDIA_BASE_URL, type ClipState, type VoiceLineVariant } from "../game/media.js";
 import {
   NIGHT5_KNOCK_SUFFIX,
   SHIFT_EXCUSES,
@@ -69,6 +69,7 @@ import {
   type SavedShiftState
 } from "../game/storage.js";
 import {
+  N1_MEDIA_BASE_URL,
   PROLOGUE_NODE_IDS,
   STORY_EDGES,
   getStoryNode,
@@ -2393,8 +2394,8 @@ export function App() {
                         return [
                           {
                             id: "n1_leo_outcome_purge",
-                            videoSrc: "./videos/story/n1_elena_outcome_purge.mp4",
-                            fallbackVideoSrc: "./videos/chamber/purge.mp4",
+                            videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_outcome_purge.mp4`,
+                            fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
                             posterSrc: "./portraits/reactions/chamber_purge.jpg",
                             fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
                             hasAudio: true,

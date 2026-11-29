@@ -5,10 +5,14 @@ import { generateMediaManifest } from "../scripts/generate-media-pack.js";
 import { filterVideoSpecs, parseVideoCliArgs } from "../scripts/generate-videos.js";
 import { stripStageDirections } from "../src/game/audio.js";
 import {
+  BOOTH_MEDIA_BASE_URL,
   CLIP_STATES,
+  LOBBY_BG_VIDEO_URL,
   buildVisitorVideoPrompts,
   getNight5FrameSrc,
+  getNight5VideoCandidates,
   getPhotorealFrameSrc,
+  getVideoClipCandidates,
   getVisitorSlug
 } from "../src/game/media.js";
 import { ALL_VISITORS } from "../src/game/visitors/index.js";
@@ -71,29 +75,28 @@ describe("Interactive Video & Radio Intercom Media Pack Pipeline", () => {
       expect(fs.existsSync(path.resolve(process.cwd(), n5Clip.referenceEndFrame))).toBe(true);
     }
 
-    // Verify all 28 rendered AI Studio 720p H.264 live-action MP4 clips on disk (100% full cast & chamber):
-    // - 8/8 survivors x (idle, flinch, lean_in) = 24 actor streams
-    // - Night 5 OP-09 idle stream = 1 doppelgänger stream
-    // - Shared chamber (admit, purge, whiteout) = 3 chamber streams
-    const expectedRenderedVideos = [
-      ...ALL_VISITORS.flatMap((v) => {
-        const s = getVisitorSlug(v.id);
-        return [
-          `public/videos/${s}/idle.mp4`,
-          `public/videos/${s}/flinch.mp4`,
-          `public/videos/${s}/lean_in.mp4`
-        ];
-      }),
-      "public/videos/operator09/idle.mp4",
-      "public/videos/chamber/admit.mp4",
-      "public/videos/chamber/purge.mp4",
-      "public/videos/chamber/whiteout.mp4"
-    ];
-    for (const relVid of expectedRenderedVideos) {
-      const absVid = path.resolve(process.cwd(), relVid);
-      expect(fs.existsSync(absVid)).toBe(true);
-      expect(fs.statSync(absVid).size).toBeGreaterThan(100_000);
+    // Verify all active booth/chamber/lobby videos point to R2 booth-v1/ and zero static MP4/WebM remain under public/videos/
+    expect(LOBBY_BG_VIDEO_URL).toBe(`${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`);
+    for (const v of ALL_VISITORS) {
+      for (const state of CLIP_STATES) {
+        const candidates = getVideoClipCandidates(v.id, state);
+        expect(candidates.length).toBeGreaterThan(0);
+        for (const url of candidates) {
+          expect(url.startsWith(`${BOOTH_MEDIA_BASE_URL}/`)).toBe(true);
+          expect(url.endsWith(".mp4")).toBe(true);
+        }
+      }
     }
+    for (const action of ["NONE", "PURGE", "ADMIT", "STEP_OUT"] as const) {
+      const n5Candidates = getNight5VideoCandidates(action);
+      expect(n5Candidates.length).toBeGreaterThan(0);
+      for (const url of n5Candidates) {
+        expect(url.startsWith(`${BOOTH_MEDIA_BASE_URL}/`)).toBe(true);
+        expect(url.endsWith(".mp4")).toBe(true);
+      }
+    }
+    const publicVideosDir = path.resolve(process.cwd(), "public/videos");
+    expect(fs.existsSync(publicVideosDir)).toBe(false);
   });
 
   it("parses I2V video generator CLI flags and filters clip specs accurately", () => {

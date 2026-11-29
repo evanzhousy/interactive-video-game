@@ -28,6 +28,7 @@ import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react
 import { Toggle } from "@ui-sdk/react/toggle";
 import { useEffect, useRef, useState } from "react";
 import { tl } from "../../game/i18n.js";
+import { LOBBY_BG_VIDEO_URL } from "../../game/media.js";
 import { getStoryCompletionStats } from "../../game/story-graph.js";
 import {
   exportShiftSaveJson,
@@ -257,7 +258,7 @@ export function LobbyScreen({
           onCanPlay={() => setVideoReady(true)}
           onError={() => setVideoReady(false)}
         >
-          <source src="./videos/lobby/bg.mp4" type="video/mp4" />
+          <source src={LOBBY_BG_VIDEO_URL} type="video/mp4" />
         </video>
       </div>
 

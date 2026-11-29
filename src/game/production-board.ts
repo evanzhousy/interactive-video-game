@@ -1,4 +1,5 @@
 import { tl } from "./i18n.js";
+import { BOOTH_MEDIA_BASE_URL, R2_MEDIA_ORIGIN } from "./media.js";
 import type { Locale, LocalizedText } from "./types.js";
 import { ALL_VISITORS } from "./visitors/index.js";
 
@@ -637,8 +638,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/prologue_01.jpg",
-    videoSrc: "./videos/story/prequel_icecore_breach.mp4",
-    fallbackVideoSrc: "./videos/story/prologue_01.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prequel_icecore_breach.mp4`,
+    fallbackVideoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prologue_01_main.mp4`,
     boundAssetTags: ["@set_icecore", "@set_corridor", "@cryo_canister", "@purge_valve"],
     motionPreset: "dolly_in",
     blocking: {
@@ -682,8 +683,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「忘れるな。生身の人間は恐れ、過ちを認める。教科書通りに完璧すぎる奴ほど、人間じゃない。」"
     },
     posterSrc: "./portraits/operator09.jpg",
-    videoSrc: "./videos/story/prequel_op08_warning.mp4",
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prequel_op08_warning.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     boundAssetTags: ["@set_booth", "@op09", "@blackbox", "@intercom", "@ledger"],
     motionPreset: "dolly_in",
     blocking: {
@@ -722,8 +723,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 90,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/prologue_01.jpg",
-    videoSrc: "./videos/story/prologue_01.mp4",
-    fallbackVideoSrc: "./videos/lobby/bg.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prologue_01_main.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
     boundAssetTags: ["@set_corridor", "@op09", "@purge_valve"],
     motionPreset: "dolly_in",
     blocking: {
@@ -760,8 +761,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 90,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/prologue_02.jpg",
-    videoSrc: "./videos/story/prologue_02.mp4",
-    fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prologue_02_main.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`,
     boundAssetTags: ["@set_booth", "@set_vestibule", "@op09", "@intercom"],
     motionPreset: "static",
     blocking: {
@@ -800,8 +801,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 90,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/prologue_03.jpg",
-    videoSrc: "./videos/story/prologue_03.mp4",
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/prologue_03_main.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     boundAssetTags: ["@set_booth", "@op09", "@ledger", "@intercom"],
     motionPreset: "static",
     blocking: {
@@ -839,8 +840,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/reactions/elena_flinch.jpg",
-    videoSrc: "./videos/story/fb_elena_cabin3.mp4",
-    fallbackVideoSrc: "./videos/elena/flinch.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/fb_elena_cabin3.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/flinch.mp4`,
     boundAssetTags: ["@set_corridor", "@elena", "@purge_valve"],
     motionPreset: "handheld",
     blocking: {
@@ -883,8 +884,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「外の暖房管が破裂した！早く開けないとここで凍死する！」"
     },
     posterSrc: "./portraits/story/n1_elena_knock.jpg",
-    videoSrc: "./videos/story/n1_elena_knock.mp4",
-    fallbackVideoSrc: "./videos/elena/idle.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_elena_knock.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/idle.mp4`,
     boundAssetTags: ["@set_vestibule", "@set_booth", "@elena", "@op09", "@intercom"],
     motionPreset: "static",
     blocking: {
@@ -928,8 +929,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「減圧まで10秒しかなかった。唯一の執刀医を守るためのロックよ！」"
     },
     posterSrc: "./portraits/reactions/elena_lean_in.jpg",
-    videoSrc: "./videos/story/n1_elena_react_intercom.mp4",
-    fallbackVideoSrc: "./videos/elena/lean_in.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_elena_react_intercom.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/lean_in.mp4`,
     boundAssetTags: ["@set_vestibule", "@elena", "@op09", "@intercom"],
     motionPreset: "dolly_in",
     blocking: {
@@ -973,8 +974,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「ライトを消して！私は外の化け物じゃない、配給記録を調べなさい！」"
     },
     posterSrc: "./portraits/reactions/elena_flinch.jpg",
-    videoSrc: "./videos/story/n1_elena_react_strobe.mp4",
-    fallbackVideoSrc: "./videos/elena/flinch.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_elena_react_strobe.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/flinch.mp4`,
     boundAssetTags: ["@set_vestibule", "@elena", "@op09", "@intercom"],
     motionPreset: "handheld",
     blocking: {
@@ -1018,8 +1019,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「賢明な判断ね。誰にも邪魔させないで。」"
     },
     posterSrc: "./portraits/reactions/chamber_admit.jpg",
-    videoSrc: "./videos/story/n1_elena_outcome_admit.mp4",
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_elena_outcome_admit.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     boundAssetTags: ["@set_corridor", "@elena", "@purge_valve"],
     motionPreset: "pan",
     blocking: {
@@ -1056,8 +1057,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/reactions/chamber_purge.jpg",
-    videoSrc: "./videos/story/n1_elena_outcome_purge.mp4",
-    fallbackVideoSrc: "./videos/chamber/purge.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_elena_outcome_purge.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
     boundAssetTags: ["@set_vestibule", "@set_booth", "@op09", "@purge_valve", "@intercom"],
     motionPreset: "static",
     blocking: {
@@ -1095,8 +1096,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 90,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/n1_corridor_aftermath.jpg",
-    videoSrc: "./videos/story/n1_corridor_aftermath.mp4",
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_corridor_aftermath_admit.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     boundAssetTags: ["@set_corridor", "@purge_valve"],
     motionPreset: "pan",
     blocking: {
@@ -1133,8 +1134,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/reactions/leo_flinch.jpg",
-    videoSrc: "./videos/story/fb_leo_powerbay.mp4",
-    fallbackVideoSrc: "./videos/leo/flinch.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/fb_leo_powerbay.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/flinch.mp4`,
     boundAssetTags: ["@set_icecore", "@leo", "@tool_chest"],
     motionPreset: "handheld",
     blocking: {
@@ -1177,8 +1178,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「当直官！早く開けてくれ、第2動力室の予備バルブ一式を持ってきたんだ！」"
     },
     posterSrc: "./portraits/story/n1_leo_arrival.jpg",
-    videoSrc: "./videos/story/n1_leo_arrival.mp4",
-    fallbackVideoSrc: "./videos/leo/idle.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_leo_arrival_main.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
     boundAssetTags: ["@set_vestibule", "@set_icecore", "@leo", "@op09", "@tool_chest", "@intercom"],
     motionPreset: "dolly_in",
     blocking: {
@@ -1223,8 +1224,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「護送班は氷の割れ目で散り散りになったんだ！命懸けで部品を持ち帰ったんだ！」"
     },
     posterSrc: "./portraits/reactions/leo_lean_in.jpg",
-    videoSrc: "./videos/story/n1_leo_react_intercom.mp4",
-    fallbackVideoSrc: "./videos/leo/lean_in.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_leo_react_intercom.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/lean_in.mp4`,
     boundAssetTags: ["@set_vestibule", "@leo", "@op09", "@intercom", "@tool_chest"],
     motionPreset: "static",
     blocking: {
@@ -1269,8 +1270,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「助かったよ……隊長には内緒にしてくれ。」"
     },
     posterSrc: "./portraits/leo.jpg",
-    videoSrc: "./videos/story/n1_leo_outcome_admit.mp4",
-    fallbackVideoSrc: "./videos/leo/idle.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_leo_outcome_admit.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
     boundAssetTags: ["@set_corridor", "@leo", "@tool_chest"],
     motionPreset: "pan",
     blocking: {
@@ -1307,8 +1308,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/n1_corridor_aftermath.jpg",
-    videoSrc: "./videos/story/n1_cliffhanger_shadow.mp4",
-    fallbackVideoSrc: "./videos/story/n1_corridor_aftermath.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_cliffhanger_shadow.mp4`,
+    fallbackVideoSrc: `${R2_MEDIA_ORIGIN}/n1-h3-v1/n1_corridor_aftermath_admit.mp4`,
     boundAssetTags: ["@set_corridor", "@purge_valve"],
     motionPreset: "dolly_in",
     blocking: {
@@ -1351,8 +1352,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「検疫官 #09、本社監査官のスターリングだ。緊急付則第4条に基づき、機密保持者の通過を許可したまえ。」"
     },
     posterSrc: "./portraits/arthur.jpg",
-    videoSrc: "./videos/arthur/lean_in.mp4",
-    fallbackVideoSrc: "./videos/arthur/lean_in.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/lean_in.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/lean_in.mp4`,
     boundAssetTags: ["@set_vestibule", "@arthur", "@intercom", "@ledger"],
     motionPreset: "dolly_in",
     blocking: {
@@ -1395,8 +1396,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「#09、俺だ、チェン隊長だ！モタモタするな、外の隔壁はもう保たんぞ！」"
     },
     posterSrc: "./portraits/marcus.jpg",
-    videoSrc: "./videos/marcus/idle.mp4",
-    fallbackVideoSrc: "./videos/marcus/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/marcus/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/marcus/idle.mp4`,
     boundAssetTags: ["@set_vestibule", "@marcus", "@intercom", "@purge_valve"],
     motionPreset: "handheld",
     blocking: {
@@ -1439,8 +1440,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「#09、高圧チャンバーのシールが破れた。アナ・リベイロよ、内扉を開けて。」"
     },
     posterSrc: "./portraits/ana.jpg",
-    videoSrc: "./videos/ana/flinch.mp4",
-    fallbackVideoSrc: "./videos/ana/flinch.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/flinch.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/flinch.mp4`,
     boundAssetTags: ["@set_vestibule", "@ana", "@intercom"],
     motionPreset: "dolly_in",
     blocking: {
@@ -1482,8 +1483,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「こんばんは、#09。息が詰まっているわね——ソルベルグよ。中へ入れてちょうだい、一緒に落ち着きましょう。」"
     },
     posterSrc: "./portraits/ingrid.jpg",
-    videoSrc: "./videos/ingrid/lean_in.mp4",
-    fallbackVideoSrc: "./videos/ingrid/lean_in.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/ingrid/lean_in.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ingrid/lean_in.mp4`,
     boundAssetTags: ["@set_vestibule", "@ingrid", "@intercom"],
     motionPreset: "handheld",
     blocking: {
@@ -1525,8 +1526,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「#09、低温保管庫の封が破れたわ。リン・メイよ、母株を封じるから開けて。」"
     },
     posterSrc: "./portraits/linmei.jpg",
-    videoSrc: "./videos/linmei/lean_in.mp4",
-    fallbackVideoSrc: "./videos/linmei/lean_in.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/linmei/lean_in.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/linmei/lean_in.mp4`,
     boundAssetTags: ["@set_vestibule", "@linmei", "@intercom", "@ledger"],
     motionPreset: "static",
     blocking: {
@@ -1569,8 +1570,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
       ja: "「#09、ハンナ・ヴァイスよ。不正排気のブラックボックスを持っているわ、証拠保全のため開けて！」"
     },
     posterSrc: "./portraits/hannah.jpg",
-    videoSrc: "./videos/hannah/flinch.mp4",
-    fallbackVideoSrc: "./videos/hannah/flinch.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/flinch.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/flinch.mp4`,
     boundAssetTags: ["@set_vestibule", "@hannah", "@blackbox", "@intercom"],
     motionPreset: "handheld",
     blocking: {
@@ -1608,8 +1609,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 124,
     hasNativeAudio: false,
     posterSrc: "./portraits/operator09.jpg",
-    videoSrc: "./videos/operator09/idle.mp4",
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     boundAssetTags: ["@set_vestibule", "@set_booth", "@op09", "@intercom", "@ledger"],
     motionPreset: "dolly_in",
     blocking: {
@@ -1648,8 +1649,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 132,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/ending_a_dawn_icebreak.jpg",
-    videoSrc: "./videos/story/ending_a_dawn_icebreak.mp4",
-    fallbackVideoSrc: "./videos/story/ending_a_sub_escape.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/n5-h3-v1/end_a_polar_sunrise.mp4`,
+    fallbackVideoSrc: `${R2_MEDIA_ORIGIN}/n5-h3-v1/end_a_sub_breach.mp4`,
     boundAssetTags: ["@set_icecore", "@op09"],
     motionPreset: "pull_back",
     blocking: {
@@ -1692,8 +1693,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 576,
     hasNativeAudio: false,
     posterSrc: "./portraits/story/prologue_01_handover.jpg",
-    videoSrc: "./videos/story/prologue_01_handover.mp4",
-    fallbackVideoSrc: "./videos/story/prologue_01_handover.mp4",
+    videoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/ep0_sc00a1_arrival.mp4`,
+    fallbackVideoSrc: `${R2_MEDIA_ORIGIN}/ep0-h3-v2/ep0_sc00a1_arrival.mp4`,
     boundAssetTags: ["@set_corridor", "@set_booth", "@op09", "@intercom", "@blackbox", "@ledger", "@purge_valve"],
     motionPreset: "oner",
     pipelineRoute: "fl2va_keyframes",
@@ -1807,8 +1808,8 @@ export const STUDIO_STORYBOARD_SHOTS: readonly StoryboardShot[] = [
     frames: 504,
     hasNativeAudio: false,
     posterSrc: "./portraits/operator09.jpg",
-    videoSrc: "./videos/operator09/idle.mp4",
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     boundAssetTags: ["@set_vestibule", "@set_booth", "@op09", "@intercom", "@ledger"],
     motionPreset: "oner",
     pipelineRoute: "v2v_whitebox",

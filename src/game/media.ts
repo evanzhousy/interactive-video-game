@@ -22,6 +22,10 @@ export const VISITOR_SLUGS: Record<string, string> = {
   "OP-09": "operator09"
 };
 
+export const R2_MEDIA_ORIGIN = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev";
+export const BOOTH_MEDIA_BASE_URL = `${R2_MEDIA_ORIGIN}/booth-v1`;
+export const LOBBY_BG_VIDEO_URL = `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`;
+
 export function getVisitorSlug(visitorId: string): string {
   return VISITOR_SLUGS[visitorId] ?? visitorId.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
@@ -29,14 +33,9 @@ export function getVisitorSlug(visitorId: string): string {
 export function getVideoClipCandidates(visitorId: string, state: ClipState): string[] {
   const slug = getVisitorSlug(visitorId);
   if (state === "admit" || state === "purge") {
-    return [
-      `./videos/${slug}/${state}.mp4`,
-      `./videos/${slug}/${state}.webm`,
-      `./videos/chamber/${state}.mp4`,
-      `./videos/chamber/${state}.webm`
-    ];
+    return [`${BOOTH_MEDIA_BASE_URL}/chamber/${state}.mp4`];
   }
-  return [`./videos/${slug}/${state}.mp4`, `./videos/${slug}/${state}.webm`];
+  return [`${BOOTH_MEDIA_BASE_URL}/${slug}/${state}.mp4`];
 }
 
 export type Night5VisualAction = "NONE" | "PURGE" | "ADMIT" | "STEP_OUT";
@@ -44,25 +43,13 @@ export type Night5VisualAction = "NONE" | "PURGE" | "ADMIT" | "STEP_OUT";
 export function getNight5VideoCandidates(action: Night5VisualAction): string[] {
   switch (action) {
     case "NONE":
-      return ["./videos/operator09/idle.mp4", "./videos/operator09/idle.webm"];
+      return [`${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`];
     case "PURGE":
-      return [
-        "./videos/operator09/purge.mp4",
-        "./videos/chamber/purge.mp4",
-        "./videos/chamber/purge.webm"
-      ];
+      return [`${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`];
     case "ADMIT":
-      return [
-        "./videos/operator09/admit.mp4",
-        "./videos/chamber/admit.mp4",
-        "./videos/chamber/admit.webm"
-      ];
+      return [`${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`];
     case "STEP_OUT":
-      return [
-        "./videos/operator09/whiteout.mp4",
-        "./videos/chamber/whiteout.mp4",
-        "./videos/chamber/whiteout.webm"
-      ];
+      return [`${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`];
   }
 }
 

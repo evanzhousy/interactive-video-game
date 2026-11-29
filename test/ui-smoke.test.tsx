@@ -2,6 +2,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { BOOTH_MEDIA_BASE_URL, LOBBY_BG_VIDEO_URL } from "../src/game/media.js";
 import { App } from "../src/ui/App.js";
 import { uiAgent } from "../src/ui/agent-bridge.js";
 
@@ -61,7 +62,7 @@ describe("UI End-to-End Flow (Full 8-Survivor Campaign + Autosave + Hotkeys + Fl
     // Cinematic Lobby Screen: enter Operator Name, inspect Field Manual & Load Save dialogs, then start Night 0 Intake
     expect(document.getElementById("lobby-screen")).not.toBeNull();
     expect(document.querySelector("#lobby-screen video source")?.getAttribute("src")).toBe(
-      "./videos/lobby/bg.mp4"
+      LOBBY_BG_VIDEO_URL
     );
     await act(async () => {
       const nameInput = document.getElementById("lobby-operator-name") as HTMLInputElement;
@@ -269,7 +270,7 @@ describe("UI End-to-End Flow (Full 8-Survivor Campaign + Autosave + Hotkeys + Fl
     expect(document.getElementById("night5-viewport")).not.toBeNull();
     expect(document.querySelector('[data-slot="checkbox"][role="checkbox"]')).not.toBeNull();
     expect(document.querySelector("#night5-viewport video source")?.getAttribute("src")).toBe(
-      "./videos/operator09/idle.mp4"
+      `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`
     );
     expect(document.getElementById("night5-panel")?.textContent).toContain("/8");
 

@@ -1,13 +1,14 @@
 import { EP0_SUBTITLE_CUES } from "./ep0-cues.generated.js";
+import { BOOTH_MEDIA_BASE_URL, R2_MEDIA_ORIGIN } from "./media.js";
 import { N1_SUBTITLE_CUES } from "./n1-cues.generated.js";
 import { N2_4_SUBTITLE_CUES } from "./n2-4-cues.generated.js";
 import { N5_SUBTITLE_CUES } from "./n5-cues.generated.js";
 import type { EndingId, LocalizedText } from "./types.js";
 
-export const EP0_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/ep0-h3-v2";
-export const N1_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n1-h3-v1";
-export const N2_4_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n2-4-h3-v1";
-export const N5_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n5-h3-v1";
+export const EP0_MEDIA_BASE_URL = `${R2_MEDIA_ORIGIN}/ep0-h3-v2`;
+export const N1_MEDIA_BASE_URL = `${R2_MEDIA_ORIGIN}/n1-h3-v1`;
+export const N2_4_MEDIA_BASE_URL = `${R2_MEDIA_ORIGIN}/n2-4-h3-v1`;
+export const N5_MEDIA_BASE_URL = `${R2_MEDIA_ORIGIN}/n5-h3-v1`;
 
 export type StoryChapterId =
   | "prologue"
@@ -175,14 +176,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_sc00a1_arrival.mp4`,
-    fallbackVideoSrc: "./videos/story/ep0_heli_arrival.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
     posterSrc: "./portraits/story/ep0/posters/ep0_sc00a1_arrival.jpg",
     fallbackPosterSrc: "./portraits/lobby_bg.jpg",
     clips: [
       {
         id: "ep0_sc00a1_arrival",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_sc00a1_arrival.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_heli_arrival.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/ep0_sc00a1_arrival.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -204,7 +205,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "ep0_sc00a2_canteen_crew",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_sc00a2_canteen_crew.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_crew_dinner.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/ep0_sc00a2_canteen_crew.jpg",
         fallbackPosterSrc: "./portraits/story/ep0_crew_dinner.jpg",
         hasAudio: true,
@@ -226,7 +227,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "ep0_sc00a2_canteen_clash",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_sc00a2_canteen_clash.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_crew_dinner.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/ep0_sc00a2_canteen_clash.jpg",
         fallbackPosterSrc: "./portraits/story/ep0_crew_dinner.jpg",
         hasAudio: true,
@@ -248,7 +249,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "ep0_sc00a2_canteen_corners",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_sc00a2_canteen_corners.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_crew_dinner.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/ep0_sc00a2_canteen_corners.jpg",
         fallbackPosterSrc: "./portraits/story/ep0_crew_dinner.jpg",
         hasAudio: true,
@@ -270,7 +271,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "prequel_icecore_breach",
         videoSrc: `${EP0_MEDIA_BASE_URL}/prequel_icecore_breach.mp4`,
-        fallbackVideoSrc: "./videos/story/prequel_icecore_breach.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/prequel_icecore_breach.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -292,7 +293,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "prologue_01_main",
         videoSrc: `${EP0_MEDIA_BASE_URL}/prologue_01_main.mp4`,
-        fallbackVideoSrc: "./videos/story/prologue_01.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/prologue_01_main.jpg",
         fallbackPosterSrc: "./portraits/story/prologue_01_handover.jpg",
         hasAudio: true,
@@ -370,14 +371,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_lonely_watch.mp4`,
-    fallbackVideoSrc: "./videos/story/ep0_lonely_watch.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
     posterSrc: "./portraits/story/ep0/posters/ep0_lonely_watch.jpg",
     fallbackPosterSrc: "./portraits/lobby_bg.jpg",
     clips: [
       {
         id: "ep0_lonely_watch",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_lonely_watch.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_lonely_watch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/ep0_lonely_watch.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -399,7 +400,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "prologue_02_main",
         videoSrc: `${EP0_MEDIA_BASE_URL}/prologue_02_main.mp4`,
-        fallbackVideoSrc: "./videos/story/prologue_02.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/prologue_02_main.jpg",
         fallbackPosterSrc: "./portraits/story/prologue_02_knock.jpg",
         hasAudio: true,
@@ -477,14 +478,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: false,
     videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_empty_booth.mp4`,
-    fallbackVideoSrc: "./videos/story/ep0_empty_booth.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
     posterSrc: "./portraits/story/ep0/posters/ep0_empty_booth.jpg",
     fallbackPosterSrc: "./portraits/story/ep0_empty_booth.jpg",
     clips: [
       {
         id: "ep0_empty_booth",
         videoSrc: `${EP0_MEDIA_BASE_URL}/ep0_empty_booth.mp4`,
-        fallbackVideoSrc: "./videos/story/ep0_empty_booth.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/ep0_override_cut_seal.jpg",
         fallbackPosterSrc: "./portraits/story/ep0_empty_booth.jpg",
         hasAudio: true,
@@ -506,7 +507,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "prequel_op08_warning",
         videoSrc: `${EP0_MEDIA_BASE_URL}/prequel_op08_warning.mp4`,
-        fallbackVideoSrc: "./videos/story/prequel_op08_warning.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/prequel_op08_warning.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -528,7 +529,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "prologue_03_main",
         videoSrc: `${EP0_MEDIA_BASE_URL}/prologue_03_main.mp4`,
-        fallbackVideoSrc: "./videos/story/prologue_03.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/ep0/posters/prologue_03_main.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -606,14 +607,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_knock.mp4`,
-    fallbackVideoSrc: "./videos/elena/idle.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/idle.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_elena_knock.jpg",
     fallbackPosterSrc: "./portraits/elena.jpg",
     clips: [
       {
         id: "fb_elena_cabin3",
         videoSrc: `${N1_MEDIA_BASE_URL}/fb_elena_cabin3.mp4`,
-        fallbackVideoSrc: "./videos/elena/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/flinch.mp4`,
         posterSrc: "./portraits/story/n1/posters/fb_elena_cabin3.jpg",
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
@@ -635,7 +636,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n1_elena_knock",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_knock.mp4`,
-        fallbackVideoSrc: "./videos/elena/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/idle.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_elena_knock.jpg",
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
@@ -753,14 +754,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_react_intercom.mp4`,
-    fallbackVideoSrc: "./videos/elena/lean_in.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/lean_in.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_elena_react_intercom.jpg",
     fallbackPosterSrc: "./portraits/elena.jpg",
     clips: [
       {
         id: "n1_elena_react_intercom",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_react_intercom.mp4`,
-        fallbackVideoSrc: "./videos/elena/lean_in.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/lean_in.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_elena_react_intercom.jpg",
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
@@ -855,14 +856,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_react_strobe.mp4`,
-    fallbackVideoSrc: "./videos/elena/flinch.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/flinch.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_elena_react_strobe.jpg",
     fallbackPosterSrc: "./portraits/elena.jpg",
     clips: [
       {
         id: "n1_elena_react_strobe",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_react_strobe.mp4`,
-        fallbackVideoSrc: "./videos/elena/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/flinch.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_elena_react_strobe.jpg",
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
@@ -955,8 +956,8 @@ export const STORY_NODES: readonly StoryNode[] = [
     },
     kind: "interrogation",
     visitorId: "V-01",
-    videoSrc: "./videos/elena/idle.mp4",
-    fallbackVideoSrc: "./videos/elena/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/elena/idle.mp4`,
     posterSrc: "./portraits/elena.jpg",
     fallbackPosterSrc: "./portraits/elena.jpg",
     row: 1,
@@ -982,8 +983,8 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "第1夜裁定 // 通過分岐"
     },
     kind: "verdict_branch",
-    videoSrc: "./videos/chamber/admit.mp4",
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     posterSrc: "./portraits/reactions/chamber_admit.jpg",
     fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
     row: 0,
@@ -1016,8 +1017,8 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "第1夜裁定 // 焼却分岐"
     },
     kind: "verdict_branch",
-    videoSrc: "./videos/chamber/purge.mp4",
-    fallbackVideoSrc: "./videos/chamber/purge.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
     posterSrc: "./portraits/reactions/chamber_purge.jpg",
     fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
     row: 2,
@@ -1053,14 +1054,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_outcome_admit.mp4`,
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_elena_outcome_admit.jpg",
     fallbackPosterSrc: "./portraits/elena.jpg",
     clips: [
       {
         id: "n1_elena_outcome_admit",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_outcome_admit.mp4`,
-        fallbackVideoSrc: "./videos/chamber/admit.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_elena_outcome_admit.jpg",
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
@@ -1082,7 +1083,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n1_corridor_aftermath_admit",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_corridor_aftermath_admit.mp4`,
-        fallbackVideoSrc: "./videos/story/n1_corridor_aftermath.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_corridor_aftermath_admit.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
         hasAudio: true,
@@ -1164,14 +1165,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: false,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_outcome_purge.mp4`,
-    fallbackVideoSrc: "./videos/chamber/purge.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_elena_outcome_purge.jpg",
     fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
     clips: [
       {
         id: "n1_elena_outcome_purge",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_elena_outcome_purge.mp4`,
-        fallbackVideoSrc: "./videos/chamber/purge.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_elena_outcome_purge.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
         hasAudio: true,
@@ -1193,7 +1194,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n1_corridor_aftermath_purge",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_corridor_aftermath_purge.mp4`,
-        fallbackVideoSrc: "./videos/story/n1_corridor_aftermath.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_corridor_aftermath_purge.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
         hasAudio: true,
@@ -1275,14 +1276,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_arrival_main.mp4`,
-    fallbackVideoSrc: "./videos/leo/idle.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_leo_arrival_main.jpg",
     fallbackPosterSrc: "./portraits/leo.jpg",
     clips: [
       {
         id: "fb_leo_powerbay",
         videoSrc: `${N1_MEDIA_BASE_URL}/fb_leo_powerbay.mp4`,
-        fallbackVideoSrc: "./videos/leo/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/flinch.mp4`,
         posterSrc: "./portraits/story/n1/posters/fb_leo_powerbay.jpg",
         fallbackPosterSrc: "./portraits/leo.jpg",
         hasAudio: true,
@@ -1304,7 +1305,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n1_leo_arrival_main",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_arrival_main.mp4`,
-        fallbackVideoSrc: "./videos/leo/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_leo_arrival_main.jpg",
         fallbackPosterSrc: "./portraits/leo.jpg",
         hasAudio: true,
@@ -1422,14 +1423,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_react_intercom.mp4`,
-    fallbackVideoSrc: "./videos/leo/lean_in.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/lean_in.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_leo_react_intercom.jpg",
     fallbackPosterSrc: "./portraits/leo.jpg",
     clips: [
       {
         id: "n1_leo_react_intercom",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_react_intercom.mp4`,
-        fallbackVideoSrc: "./videos/leo/lean_in.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/lean_in.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_leo_react_intercom.jpg",
         fallbackPosterSrc: "./portraits/leo.jpg",
         hasAudio: true,
@@ -1525,14 +1526,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     isLipSync: true,
     visitorId: "V-02",
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_react_toolbox.mp4`,
-    fallbackVideoSrc: "./videos/leo/flinch.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/flinch.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_leo_react_toolbox.jpg",
     fallbackPosterSrc: "./portraits/leo.jpg",
     clips: [
       {
         id: "n1_leo_react_toolbox",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_react_toolbox.mp4`,
-        fallbackVideoSrc: "./videos/leo/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/flinch.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_leo_react_toolbox.jpg",
         fallbackPosterSrc: "./portraits/leo.jpg",
         hasAudio: true,
@@ -1625,8 +1626,8 @@ export const STORY_NODES: readonly StoryNode[] = [
     },
     kind: "interrogation",
     visitorId: "V-02",
-    videoSrc: "./videos/leo/idle.mp4",
-    fallbackVideoSrc: "./videos/leo/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
     posterSrc: "./portraits/leo.jpg",
     fallbackPosterSrc: "./portraits/leo.jpg",
     row: 1,
@@ -1652,8 +1653,8 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "第1夜裁定 // リオ通過"
     },
     kind: "verdict_branch",
-    videoSrc: "./videos/chamber/admit.mp4",
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     posterSrc: "./portraits/reactions/chamber_admit.jpg",
     fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
     row: 0,
@@ -1686,8 +1687,8 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "第1夜裁定 // リオ焼却"
     },
     kind: "verdict_branch",
-    videoSrc: "./videos/chamber/purge.mp4",
-    fallbackVideoSrc: "./videos/chamber/purge.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
     posterSrc: "./portraits/reactions/chamber_purge.jpg",
     fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
     row: 2,
@@ -1723,14 +1724,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_outcome_admit.mp4`,
-    fallbackVideoSrc: "./videos/story/n1_corridor_aftermath.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
     posterSrc: "./portraits/story/n1/posters/n1_leo_outcome_admit.jpg",
     fallbackPosterSrc: "./portraits/story/n1_corridor_aftermath.jpg",
     clips: [
       {
         id: "n1_leo_outcome_admit",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_leo_outcome_admit.mp4`,
-        fallbackVideoSrc: "./videos/leo/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/leo/idle.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_leo_outcome_admit.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
         hasAudio: true,
@@ -1752,7 +1753,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n1_cliffhanger_shadow",
         videoSrc: `${N1_MEDIA_BASE_URL}/n1_cliffhanger_shadow.mp4`,
-        fallbackVideoSrc: "./videos/story/n1_corridor_aftermath.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/n1/posters/n1_cliffhanger_shadow.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -1813,14 +1814,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "arthur", file: "opening" },
     visitorId: "V-03",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_arthur_standoff.mp4`,
-    fallbackVideoSrc: "./videos/arthur/lean_in.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/lean_in.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n2_arthur_standoff.jpg",
     fallbackPosterSrc: "./portraits/arthur.jpg",
     clips: [
       {
         id: "fb_n2_arthur_snowcat",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n2_arthur_snowcat.mp4`,
-        fallbackVideoSrc: "./videos/arthur/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n2_arthur_snowcat.jpg",
         fallbackPosterSrc: "./portraits/arthur.jpg",
         hasAudio: true,
@@ -1842,7 +1843,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n2_arthur_standoff",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_arthur_standoff.mp4`,
-        fallbackVideoSrc: "./videos/arthur/lean_in.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/lean_in.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n2_arthur_standoff.jpg",
         fallbackPosterSrc: "./portraits/arthur.jpg",
         hasAudio: true,
@@ -1939,14 +1940,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "marcus", file: "opening" },
     visitorId: "V-04",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_marcus_clash.mp4`,
-    fallbackVideoSrc: "./videos/marcus/idle.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/marcus/idle.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n2_marcus_clash.jpg",
     fallbackPosterSrc: "./portraits/marcus.jpg",
     clips: [
       {
         id: "fb_n2_marcus_rescue",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n2_marcus_rescue.mp4`,
-        fallbackVideoSrc: "./videos/marcus/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/marcus/flinch.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n2_marcus_rescue.jpg",
         fallbackPosterSrc: "./portraits/marcus.jpg",
         hasAudio: true,
@@ -1968,7 +1969,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n2_marcus_clash",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n2_marcus_clash.mp4`,
-        fallbackVideoSrc: "./videos/marcus/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/marcus/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n2_marcus_clash.jpg",
         fallbackPosterSrc: "./portraits/marcus.jpg",
         hasAudio: true,
@@ -2061,8 +2062,8 @@ export const STORY_NODES: readonly StoryNode[] = [
     },
     kind: "interrogation",
     visitorId: "V-03",
-    videoSrc: "./videos/arthur/idle.mp4",
-    fallbackVideoSrc: "./videos/arthur/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/arthur/idle.mp4`,
     posterSrc: "./portraits/arthur.jpg",
     fallbackPosterSrc: "./portraits/arthur.jpg",
     row: 2,
@@ -2094,14 +2095,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "ana", file: "opening" },
     visitorId: "V-05",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_ana_betrayal.mp4`,
-    fallbackVideoSrc: "./videos/ana/flinch.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/flinch.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n3_ana_betrayal.jpg",
     fallbackPosterSrc: "./portraits/ana.jpg",
     clips: [
       {
         id: "fb_n3_ana_subsea",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n3_ana_subsea.mp4`,
-        fallbackVideoSrc: "./videos/ana/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n3_ana_subsea.jpg",
         fallbackPosterSrc: "./portraits/ana.jpg",
         hasAudio: true,
@@ -2123,7 +2124,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n3_ana_betrayal",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_ana_betrayal.mp4`,
-        fallbackVideoSrc: "./videos/ana/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/flinch.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n3_ana_betrayal.jpg",
         fallbackPosterSrc: "./portraits/ana.jpg",
         hasAudio: true,
@@ -2220,14 +2221,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "ingrid", file: "opening" },
     visitorId: "V-06",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_storm_blackout.mp4`,
-    fallbackVideoSrc: "./videos/ingrid/lean_in.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ingrid/lean_in.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n3_storm_blackout.jpg",
     fallbackPosterSrc: "./portraits/ingrid.jpg",
     clips: [
       {
         id: "fb_n3_ingrid_clinic",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n3_ingrid_clinic.mp4`,
-        fallbackVideoSrc: "./videos/ingrid/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ingrid/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n3_ingrid_clinic.jpg",
         fallbackPosterSrc: "./portraits/ingrid.jpg",
         hasAudio: true,
@@ -2249,7 +2250,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n3_storm_blackout",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n3_storm_blackout.mp4`,
-        fallbackVideoSrc: "./videos/ingrid/lean_in.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ingrid/lean_in.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n3_storm_blackout.jpg",
         fallbackPosterSrc: "./portraits/ingrid.jpg",
         hasAudio: true,
@@ -2342,8 +2343,8 @@ export const STORY_NODES: readonly StoryNode[] = [
     },
     kind: "interrogation",
     visitorId: "V-05",
-    videoSrc: "./videos/ana/idle.mp4",
-    fallbackVideoSrc: "./videos/ana/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/ana/idle.mp4`,
     posterSrc: "./portraits/ana.jpg",
     fallbackPosterSrc: "./portraits/ana.jpg",
     row: 2,
@@ -2375,14 +2376,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "linmei", file: "opening" },
     visitorId: "V-07",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_linmei_conspiracy.mp4`,
-    fallbackVideoSrc: "./videos/linmei/lean_in.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/linmei/lean_in.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n4_linmei_conspiracy.jpg",
     fallbackPosterSrc: "./portraits/linmei.jpg",
     clips: [
       {
         id: "fb_n4_linmei_freezer",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n4_linmei_freezer.mp4`,
-        fallbackVideoSrc: "./videos/linmei/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/linmei/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n4_linmei_freezer.jpg",
         fallbackPosterSrc: "./portraits/linmei.jpg",
         hasAudio: true,
@@ -2404,7 +2405,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n4_linmei_conspiracy",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_linmei_conspiracy.mp4`,
-        fallbackVideoSrc: "./videos/linmei/lean_in.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/linmei/lean_in.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n4_linmei_conspiracy.jpg",
         fallbackPosterSrc: "./portraits/linmei.jpg",
         hasAudio: true,
@@ -2501,14 +2502,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     voiceCue: { slug: "hannah", file: "opening" },
     visitorId: "V-08",
     videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_hannah_whistle.mp4`,
-    fallbackVideoSrc: "./videos/hannah/flinch.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/flinch.mp4`,
     posterSrc: "./portraits/story/n2-4/posters/n4_hannah_whistle.jpg",
     fallbackPosterSrc: "./portraits/hannah.jpg",
     clips: [
       {
         id: "fb_n4_hannah_vent",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/fb_n4_hannah_vent.mp4`,
-        fallbackVideoSrc: "./videos/hannah/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/idle.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/fb_n4_hannah_vent.jpg",
         fallbackPosterSrc: "./portraits/hannah.jpg",
         hasAudio: true,
@@ -2530,7 +2531,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n4_hannah_whistle",
         videoSrc: `${N2_4_MEDIA_BASE_URL}/n4_hannah_whistle.mp4`,
-        fallbackVideoSrc: "./videos/hannah/flinch.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/flinch.mp4`,
         posterSrc: "./portraits/story/n2-4/posters/n4_hannah_whistle.jpg",
         fallbackPosterSrc: "./portraits/hannah.jpg",
         hasAudio: true,
@@ -2623,8 +2624,8 @@ export const STORY_NODES: readonly StoryNode[] = [
     },
     kind: "interrogation",
     visitorId: "V-08",
-    videoSrc: "./videos/hannah/idle.mp4",
-    fallbackVideoSrc: "./videos/hannah/idle.mp4",
+    videoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/idle.mp4`,
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/hannah/idle.mp4`,
     posterSrc: "./portraits/hannah.jpg",
     fallbackPosterSrc: "./portraits/hannah.jpg",
     row: 2,
@@ -2655,14 +2656,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     isLipSync: true,
     voiceCue: { slug: "operator09", file: "n5_ex_0" },
     videoSrc: `${N5_MEDIA_BASE_URL}/n5_mirror_interrogation.mp4`,
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     posterSrc: "./portraits/story/n5/posters/n5_mirror_interrogation.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
     clips: [
       {
         id: "n5_blackout_approach",
         videoSrc: `${N5_MEDIA_BASE_URL}/n5_blackout_approach.mp4`,
-        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
         posterSrc: "./portraits/story/n5/posters/n5_blackout_approach.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -2684,7 +2685,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n5_mirror_interrogation",
         videoSrc: `${N5_MEDIA_BASE_URL}/n5_mirror_interrogation.mp4`,
-        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
         posterSrc: "./portraits/story/n5/posters/n5_mirror_interrogation.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -2706,7 +2707,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "n5_four_doors_ultimatum",
         videoSrc: `${N5_MEDIA_BASE_URL}/n5_four_doors_ultimatum.mp4`,
-        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
         posterSrc: "./portraits/story/n5/posters/n5_four_doors_ultimatum.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -2832,14 +2833,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N5_MEDIA_BASE_URL}/end_a_sub_breach.mp4`,
-    fallbackVideoSrc: "./videos/chamber/admit.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
     posterSrc: "./portraits/story/n5/posters/end_a_sub_breach.jpg",
     fallbackPosterSrc: "./portraits/lobby_bg.jpg",
     clips: [
       {
         id: "end_a_sub_breach",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_a_sub_breach.mp4`,
-        fallbackVideoSrc: "./videos/chamber/admit.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/admit.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_a_sub_breach.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
         hasAudio: true,
@@ -2861,7 +2862,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "end_a_polar_sunrise",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_a_polar_sunrise.mp4`,
-        fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_a_polar_sunrise.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -2913,14 +2914,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: false,
     videoSrc: `${N5_MEDIA_BASE_URL}/end_b_purge_blast.mp4`,
-    fallbackVideoSrc: "./videos/chamber/purge.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
     posterSrc: "./portraits/story/n5/posters/end_b_purge_blast.jpg",
     fallbackPosterSrc: "./portraits/story/ending_b_entombed_station.jpg",
     clips: [
       {
         id: "end_b_purge_blast",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_b_purge_blast.mp4`,
-        fallbackVideoSrc: "./videos/chamber/purge.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/purge.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_b_purge_blast.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
         hasAudio: true,
@@ -2938,7 +2939,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "end_b_frozen_station",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_b_frozen_station.mp4`,
-        fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_b_frozen_station.jpg",
         fallbackPosterSrc: "./portraits/story/ending_b_entombed_station.jpg",
         hasAudio: true,
@@ -2986,14 +2987,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: false,
     videoSrc: `${N5_MEDIA_BASE_URL}/end_c_shadow.mp4`,
-    fallbackVideoSrc: "./videos/operator09/idle.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
     posterSrc: "./portraits/story/n5/posters/end_c_shadow.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
     clips: [
       {
         id: "end_c_shadow",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_c_shadow.mp4`,
-        fallbackVideoSrc: "./videos/story/n1_cliffhanger_shadow.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/lobby/bg.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_c_shadow.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -3011,7 +3012,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "end_c_mirror_face",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_c_mirror_face.mp4`,
-        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_c_mirror_face.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -3059,14 +3060,14 @@ export const STORY_NODES: readonly StoryNode[] = [
     hasAudio: true,
     isLipSync: true,
     videoSrc: `${N5_MEDIA_BASE_URL}/end_d_camcorder.mp4`,
-    fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
+    fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`,
     posterSrc: "./portraits/story/n5/posters/end_d_camcorder.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
     clips: [
       {
         id: "end_d_camcorder",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_d_camcorder.mp4`,
-        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/operator09/idle.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_d_camcorder.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
@@ -3084,7 +3085,7 @@ export const STORY_NODES: readonly StoryNode[] = [
       {
         id: "end_d_sunrise",
         videoSrc: `${N5_MEDIA_BASE_URL}/end_d_sunrise.mp4`,
-        fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
+        fallbackVideoSrc: `${BOOTH_MEDIA_BASE_URL}/chamber/whiteout.mp4`,
         posterSrc: "./portraits/story/n5/posters/end_d_sunrise.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
@@ -3207,17 +3208,13 @@ export function getPreloadVideoUrls(node: StoryNode): string[] {
     }
   };
   for (const clip of node.clips ?? []) {
-    if (clip.videoSrc) seen.add(clip.videoSrc);
-    if (clip.fallbackVideoSrc) seen.add(clip.fallbackVideoSrc);
+    add(clip.videoSrc);
   }
   for (const choice of node.choices ?? []) {
     const target = getStoryNode(choice.nextNodeId);
     if (!target) continue;
-    add(target.videoSrc);
-    add(target.fallbackVideoSrc);
-    for (const clip of target.clips ?? []) {
-      add(clip.videoSrc);
-    }
+    const firstTargetClip = target.clips?.[0];
+    add(firstTargetClip ? firstTargetClip.videoSrc : target.videoSrc);
   }
   return [...seen];
 }

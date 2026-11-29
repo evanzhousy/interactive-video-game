@@ -145,12 +145,11 @@ export function InteractiveMoviePlayer({
     ? activeSegment.fallbackPosterSrc
     : activeSegment.posterSrc;
   const nextSegment = !isLastClip ? segments[safeClipIndex + 1] : undefined;
-  const preloadUrls = Array.from(
-    new Set([
-      ...(nextSegment ? [nextSegment.videoSrc, nextSegment.fallbackVideoSrc] : []),
-      ...getPreloadVideoUrls(node)
-    ])
-  ).filter((u) => u && u !== activeVideoSrc);
+  const immediatePreloadUrl =
+    nextSegment && nextSegment.videoSrc !== activeVideoSrc ? nextSegment.videoSrc : undefined;
+  const branchPreloadUrls = Array.from(new Set(getPreloadVideoUrls(node))).filter(
+    (u) => u && u !== activeVideoSrc && u !== immediatePreloadUrl
+  );
   const segmentHasAudio = Boolean(activeSegment.hasAudio);
   const segmentIsLipSync = segmentHasAudio && activeSegment.isLipSync !== false;
   const segmentVoiceCue = !segmentHasAudio ? activeSegment.voiceCue : undefined;
@@ -360,11 +359,14 @@ export function InteractiveMoviePlayer({
         <div className="fmv-cinema-vignette" />
       </div>
 
-      {/* Hidden branch video preloader */}
-      {preloadUrls.length > 0 ? (
+      {/* Hidden next-clip and branch metadata preloader */}
+      {immediatePreloadUrl || branchPreloadUrls.length > 0 ? (
         <div aria-hidden="true" style={{ display: "none" }}>
-          {preloadUrls.map((url) => (
-            <video key={url} src={url} preload="auto" muted playsInline />
+          {immediatePreloadUrl ? (
+            <video key={immediatePreloadUrl} src={immediatePreloadUrl} preload="auto" muted playsInline />
+          ) : null}
+          {branchPreloadUrls.map((url) => (
+            <video key={url} src={url} preload="metadata" muted playsInline />
           ))}
         </div>
       ) : null}

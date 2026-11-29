@@ -29,7 +29,7 @@
   },
   "headers": [
     {
-      "source": "/(portraits|audio|videos)/(.*)",
+      "source": "/(portraits|audio)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
