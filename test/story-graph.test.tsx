@@ -7,6 +7,7 @@ import { loadCompendium, recordStoryProgress } from "../src/game/storage.js";
 import {
   N1_MEDIA_BASE_URL,
   N2_4_MEDIA_BASE_URL,
+  N5_MEDIA_BASE_URL,
   PROLOGUE_NODE_IDS,
   STORY_EDGES,
   STORY_NODES,
@@ -162,6 +163,30 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       expect(seg.hasAudio).toBe(true);
       expect(seg.subtitleCues?.length ?? 0).toBeGreaterThan(0);
     }
+
+    // Stage 3 Night 5 + 4 Endings MiniMax-H3 master (11 reels = 432s): 3-clip n5_final_mirror + 4 x 2-clip endings
+    expect(getStoryNode("n5_final_mirror")!.clips?.length).toBe(3);
+    const n5EndingNodeIds = [
+      "ending_dawn_break",
+      "ending_eternal_seal",
+      "ending_mirror_assimilation",
+      "ending_lone_watch"
+    ] as const;
+    for (const eid of n5EndingNodeIds) {
+      expect(getStoryNode(eid)!.clips?.length).toBe(2);
+    }
+    const n5Clips = ["n5_final_mirror", ...n5EndingNodeIds].flatMap((nid) => getStoryNode(nid)!.clips ?? []);
+    expect(n5Clips.length).toBe(11);
+    expect(n5Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(432);
+    for (const seg of n5Clips) {
+      expect(seg.videoSrc.startsWith(`${N5_MEDIA_BASE_URL}/`)).toBe(true);
+      expect(seg.posterSrc).toBe(`./portraits/story/n5/posters/${seg.id}.jpg`);
+      expect(seg.hasAudio).toBe(true);
+      expect(seg.subtitleCues?.length ?? 0).toBeGreaterThan(0);
+    }
+    expect(
+      getStoryNode("n5_final_mirror")!.clips!.find((c) => c.id === "n5_mirror_interrogation")?.isLipSync
+    ).toBe(true);
 
     // Every native-SFX Hollywood clip must be unmuted with isLipSync: false
     const nativeSfxClipIds = [
@@ -412,12 +437,12 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     // Verify new bespoke reshoot assets and corrected Night 3-5 / Ending D invariants
     const allAssetsJson = JSON.stringify(STORY_NODES);
     for (const expectedVideo of [
-      "./videos/story/ending_a_sub_escape.mp4",
-      "./videos/story/ending_a_dawn_icebreak.mp4",
-      "./videos/story/ending_b_entombed_station.mp4",
-      "./videos/story/ending_c_mirror_door.mp4",
-      "./videos/story/ending_d_op09_tape.mp4",
-      "./videos/story/ending_d_dawn_logbook.mp4",
+      `${N5_MEDIA_BASE_URL}/end_a_sub_breach.mp4`,
+      `${N5_MEDIA_BASE_URL}/end_a_polar_sunrise.mp4`,
+      `${N5_MEDIA_BASE_URL}/end_b_frozen_station.mp4`,
+      `${N5_MEDIA_BASE_URL}/end_c_shadow.mp4`,
+      `${N5_MEDIA_BASE_URL}/end_d_camcorder.mp4`,
+      `${N5_MEDIA_BASE_URL}/end_d_sunrise.mp4`,
       `${N1_MEDIA_BASE_URL}/n1_corridor_aftermath_admit.mp4`,
       `${N1_MEDIA_BASE_URL}/n1_corridor_aftermath_purge.mp4`
     ]) {

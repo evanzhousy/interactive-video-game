@@ -1,11 +1,13 @@
 import { EP0_SUBTITLE_CUES } from "./ep0-cues.generated.js";
 import { N1_SUBTITLE_CUES } from "./n1-cues.generated.js";
 import { N2_4_SUBTITLE_CUES } from "./n2-4-cues.generated.js";
+import { N5_SUBTITLE_CUES } from "./n5-cues.generated.js";
 import type { EndingId, LocalizedText } from "./types.js";
 
 export const EP0_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/ep0-h3-v2";
 export const N1_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n1-h3-v1";
 export const N2_4_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n2-4-h3-v1";
+export const N5_MEDIA_BASE_URL = "https://pub-0ab426eff1a7472199ccc8f2292cac9e.r2.dev/n5-h3-v1";
 
 export type StoryChapterId =
   | "prologue"
@@ -2649,12 +2651,81 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "第5夜最終章 // 鏡像対峙"
     },
     kind: "movie",
-    hasAudio: false,
+    hasAudio: true,
+    isLipSync: true,
     voiceCue: { slug: "operator09", file: "n5_ex_0" },
-    videoSrc: "./videos/operator09/idle.mp4",
+    videoSrc: `${N5_MEDIA_BASE_URL}/n5_mirror_interrogation.mp4`,
     fallbackVideoSrc: "./videos/operator09/idle.mp4",
-    posterSrc: "./portraits/operator09.jpg",
+    posterSrc: "./portraits/story/n5/posters/n5_mirror_interrogation.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
+    clips: [
+      {
+        id: "n5_blackout_approach",
+        videoSrc: `${N5_MEDIA_BASE_URL}/n5_blackout_approach.mp4`,
+        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        posterSrc: "./portraits/story/n5/posters/n5_blackout_approach.jpg",
+        fallbackPosterSrc: "./portraits/operator09.jpg",
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 32,
+        subtitleCues: N5_SUBTITLE_CUES.n5_blackout_approach,
+        badge: { zh: "第 5 夜 · 断电与三声慢叩", en: "NIGHT 05 · RED BLACKOUT", ja: "第5夜 · 停電と三打" },
+        speaker: {
+          zh: "第 5 夜 // 全站断电 · 应急红灯",
+          en: "NIGHT 05 // RED BLACKOUT",
+          ja: "第5夜 // 全駅停電・非常灯"
+        },
+        subtitle: {
+          zh: "第 5 夜极夜最深处，主电网彻底熄灭——防爆窗外走来一个穿着与你一模一样 #09 寒衣的身影。",
+          en: "Deepest Polar Night: the main grid dies as a figure in your exact OP#09 parka walks up to the blast glass.",
+          ja: "第5夜・極夜の底。主電源が落ち、防爆窓の外にあなたと同じ#09防寒服の人影が歩み寄る。"
+        }
+      },
+      {
+        id: "n5_mirror_interrogation",
+        videoSrc: `${N5_MEDIA_BASE_URL}/n5_mirror_interrogation.mp4`,
+        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        posterSrc: "./portraits/story/n5/posters/n5_mirror_interrogation.jpg",
+        fallbackPosterSrc: "./portraits/operator09.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 48,
+        subtitleCues: N5_SUBTITLE_CUES.n5_mirror_interrogation,
+        badge: { zh: "原声口型 · 镜像质询", en: "LIP-SYNC · MIRROR AUDIT", ja: "口型音声 · 鏡像尋問" },
+        speaker: {
+          zh: "窗外替身 #09 // 入职自述复唱",
+          en: "DOUBLE #09 // INTAKE ECHO",
+          ja: "窓外の影 #09 // 入所宣誓の復唱"
+        },
+        subtitle: {
+          zh: "“这是我入职时亲口说的话。这几夜我每一次都是这么做的。你呢？”",
+          en: "\"That's what I said at intake. Every night since, that's what I did. Did you?\"",
+          ja: "「それが入所時に私が言った言葉だ。この数夜、私はその通りに動いた。お前はどうだ？」"
+        }
+      },
+      {
+        id: "n5_four_doors_ultimatum",
+        videoSrc: `${N5_MEDIA_BASE_URL}/n5_four_doors_ultimatum.mp4`,
+        fallbackVideoSrc: "./videos/operator09/idle.mp4",
+        posterSrc: "./portraits/story/n5/posters/n5_four_doors_ultimatum.jpg",
+        fallbackPosterSrc: "./portraits/operator09.jpg",
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 32,
+        subtitleCues: N5_SUBTITLE_CUES.n5_four_doors_ultimatum,
+        badge: { zh: "终局抉择 · 四道铁门", en: "ULTIMATUM · FOUR DOORS", ja: "最終決断 · 4つの扉" },
+        speaker: {
+          zh: "ORD-OS // 四道终局之门",
+          en: "ORD-OS // FOUR FINAL DOORS",
+          ja: "ORD-OS // 4つの終局扉"
+        },
+        subtitle: {
+          zh: "“鹦鹉螺零号六点解缆。离开还是留在这里的，今天只能有一个零九。”",
+          en: "\"Nautilus-0 casts off at 06:00. Only one #09 leaves—or stays—today.\"",
+          ja: "「ノーチラス0号は6時出航。去るにせよ残るにせよ、今日ここにいられる#09は一人だけだ。」"
+        }
+      }
+    ],
     row: 1,
     col: 19,
     choices: [
@@ -2758,19 +2829,23 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "終幕 · 結末 A // 「人間」認証"
     },
     kind: "ending",
-    hasAudio: false,
-    videoSrc: "./videos/story/ending_a_sub_escape.mp4",
+    hasAudio: true,
+    isLipSync: true,
+    videoSrc: `${N5_MEDIA_BASE_URL}/end_a_sub_breach.mp4`,
     fallbackVideoSrc: "./videos/chamber/admit.mp4",
-    posterSrc: "./portraits/story/ending_a_sub_escape.jpg",
+    posterSrc: "./portraits/story/n5/posters/end_a_sub_breach.jpg",
     fallbackPosterSrc: "./portraits/lobby_bg.jpg",
     clips: [
       {
         id: "end_a_sub_breach",
-        videoSrc: "./videos/story/ending_a_sub_escape.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_a_sub_breach.mp4`,
         fallbackVideoSrc: "./videos/chamber/admit.mp4",
-        posterSrc: "./portraits/story/ending_a_sub_escape.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_a_sub_breach.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_admit.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_a_sub_breach,
         badge: { zh: "认账日志 · 登艇撤离", en: "CONFESSED · BOARDING", ja: "告白記録 · 乗艦" },
         speaker: {
           zh: "0 号隔离窗 // 鹦鹉螺号接驳通道",
@@ -2785,11 +2860,14 @@ export const STORY_NODES: readonly StoryNode[] = [
       },
       {
         id: "end_a_polar_sunrise",
-        videoSrc: "./videos/story/ending_a_dawn_icebreak.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_a_polar_sunrise.mp4`,
         fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
-        posterSrc: "./portraits/story/ending_a_dawn_icebreak.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_a_polar_sunrise.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_a_polar_sunrise,
         badge: { zh: "剧终 · 标记「人类」", en: "ENDING A // TAGGED HUMAN", ja: "結末 A // 「人間」記録" },
         speaker: {
           zh: "斯瓦尔巴外海 // 结局 A · 认账",
@@ -2834,19 +2912,21 @@ export const STORY_NODES: readonly StoryNode[] = [
     kind: "ending",
     hasAudio: true,
     isLipSync: false,
-    videoSrc: "./videos/story/n1_elena_outcome_purge.mp4",
+    videoSrc: `${N5_MEDIA_BASE_URL}/end_b_purge_blast.mp4`,
     fallbackVideoSrc: "./videos/chamber/purge.mp4",
-    posterSrc: "./portraits/reactions/chamber_purge.jpg",
+    posterSrc: "./portraits/story/n5/posters/end_b_purge_blast.jpg",
     fallbackPosterSrc: "./portraits/story/ending_b_entombed_station.jpg",
     clips: [
       {
         id: "end_b_purge_blast",
-        videoSrc: "./videos/story/n1_elena_outcome_purge.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_b_purge_blast.mp4`,
         fallbackVideoSrc: "./videos/chamber/purge.mp4",
-        posterSrc: "./portraits/reactions/chamber_purge.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_b_purge_blast.jpg",
         fallbackPosterSrc: "./portraits/reactions/chamber_purge.jpg",
         hasAudio: true,
         isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_b_purge_blast,
         badge: { zh: "让位离岗 · 封站", en: "YIELD · LOCKDOWN", ja: "交代 · 封鎖" },
         speaker: { zh: "0 号岗亭 // 总闸锁死", en: "GATE 0 // SEALED", ja: "第0関門 // 封鎖" },
         subtitle: {
@@ -2857,11 +2937,14 @@ export const STORY_NODES: readonly StoryNode[] = [
       },
       {
         id: "end_b_frozen_station",
-        videoSrc: "./videos/story/ending_b_entombed_station.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_b_frozen_station.mp4`,
         fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
-        posterSrc: "./portraits/story/ending_b_entombed_station.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_b_frozen_station.jpg",
         fallbackPosterSrc: "./portraits/story/ending_b_entombed_station.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_b_frozen_station,
         badge: { zh: "剧终 · 吻合度 100%", en: "ENDING B // REPLACED", ja: "結末 B // 一致率100%" },
         speaker: { zh: "极夜档案归档 // 结局 B · 替身", en: "ARCHIVE CLOSED // ENDING B", ja: "記録閉鎖 // 結末 B" },
         subtitle: {
@@ -2902,19 +2985,21 @@ export const STORY_NODES: readonly StoryNode[] = [
     kind: "ending",
     hasAudio: true,
     isLipSync: false,
-    videoSrc: "./videos/story/ending_c_mirror_door.mp4",
+    videoSrc: `${N5_MEDIA_BASE_URL}/end_c_shadow.mp4`,
     fallbackVideoSrc: "./videos/operator09/idle.mp4",
-    posterSrc: "./portraits/story/ending_c_mirror_door.jpg",
+    posterSrc: "./portraits/story/n5/posters/end_c_shadow.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
     clips: [
       {
         id: "end_c_shadow",
-        videoSrc: "./videos/story/ending_c_mirror_door.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_c_shadow.mp4`,
         fallbackVideoSrc: "./videos/story/n1_cliffhanger_shadow.mp4",
-        posterSrc: "./portraits/story/ending_c_mirror_door.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_c_shadow.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
         isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_c_shadow,
         badge: { zh: "原声音效 · 气闸洞开", en: "SFX · AIRLOCK BREACH", ja: "音声 · 隔壁開放" },
         speaker: { zh: "0 号岗亭 // 门开了", en: "GATE 0 // DOOR UNLOCKED", ja: "第0関門 // 解錠" },
         subtitle: {
@@ -2925,11 +3010,14 @@ export const STORY_NODES: readonly StoryNode[] = [
       },
       {
         id: "end_c_mirror_face",
-        videoSrc: "./videos/operator09/idle.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_c_mirror_face.mp4`,
         fallbackVideoSrc: "./videos/operator09/idle.mp4",
-        posterSrc: "./portraits/operator09.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_c_mirror_face.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_c_mirror_face,
         badge: { zh: "无名结局 · 镜像", en: "UNNAMED // MIRROR", ja: "無題の結末 · 鏡像" },
         speaker: { zh: "值班员 #09 // 无名结局 · 镜像", en: "OP #09 // UNNAMED MIRROR", ja: "当直官 #09 // 鏡像" },
         subtitle: {
@@ -2968,19 +3056,23 @@ export const STORY_NODES: readonly StoryNode[] = [
       ja: "終幕 · 結末 D // 証人"
     },
     kind: "ending",
-    hasAudio: false,
-    videoSrc: "./videos/story/ending_d_op09_tape.mp4",
+    hasAudio: true,
+    isLipSync: true,
+    videoSrc: `${N5_MEDIA_BASE_URL}/end_d_camcorder.mp4`,
     fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
-    posterSrc: "./portraits/story/ending_d_op09_tape.jpg",
+    posterSrc: "./portraits/story/n5/posters/end_d_camcorder.jpg",
     fallbackPosterSrc: "./portraits/operator09.jpg",
     clips: [
       {
         id: "end_d_camcorder",
-        videoSrc: "./videos/story/ending_d_op09_tape.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_d_camcorder.mp4`,
         fallbackVideoSrc: "./videos/operator09/idle.mp4",
-        posterSrc: "./portraits/story/ending_d_op09_tape.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_d_camcorder.jpg",
         fallbackPosterSrc: "./portraits/operator09.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: true,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_d_camcorder,
         badge: { zh: "证人档案 // #09 亲录", en: "WITNESS // #09 REC", ja: "証人 // #09 録画" },
         speaker: { zh: "值班员 #09 // 结局 D 录像", en: "OP #09 // WITNESS TAPE", ja: "当直官 #09 // 証言録画" },
         subtitle: {
@@ -2991,11 +3083,14 @@ export const STORY_NODES: readonly StoryNode[] = [
       },
       {
         id: "end_d_sunrise",
-        videoSrc: "./videos/story/ending_d_dawn_logbook.mp4",
+        videoSrc: `${N5_MEDIA_BASE_URL}/end_d_sunrise.mp4`,
         fallbackVideoSrc: "./videos/chamber/whiteout.mp4",
-        posterSrc: "./portraits/story/ending_d_dawn_logbook.jpg",
+        posterSrc: "./portraits/story/n5/posters/end_d_sunrise.jpg",
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
-        hasAudio: false,
+        hasAudio: true,
+        isLipSync: false,
+        durationSec: 40,
+        subtitleCues: N5_SUBTITLE_CUES.end_d_sunrise,
         badge: { zh: "剧终 · 揭晓弃子电传", en: "ENDING D // WITNESS", ja: "結末 D // 証人" },
         speaker: { zh: "ORD-REDACTED-00 // 结局 D · 证人", en: "ORD-REDACTED-00 // ENDING D", ja: "最高機密解錠 // 結末 D" },
         subtitle: {
