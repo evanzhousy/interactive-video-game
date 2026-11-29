@@ -116,7 +116,7 @@ IMAGES = {
 
 STYLE = (
     "r34l1sm, Facial Realism, unretouched 35mm anamorphic cinema still, ARRI Alexa Mini LF, "
-    "Kodak Vision3 500T film look, natural matte skin texture with fine pores, zero oily shine, "
+    "gritty tungsten cinema grain look, natural matte skin texture with fine pores, zero oily shine, "
     "no harsh specular highlights, grounded Hollywood Arctic sci-fi realism. "
     "Zero burnt-in subtitles, zero Chinese or English captions, clean unobstructed bottom frame, no text overlays anywhere."
 )
@@ -403,8 +403,8 @@ SHOTS: list[dict] = [
         dialogue_window=("00:00.45", "00:09.00"),
     ),
     make_shot(
-        "n2_mc_04", 2, "n2_marcus_clash", "marcus_lean_in.jpg", 192, 0.45, 51404,
-        "Seamless continuation: glancing briefly away with a gruff scowl like in the mess hall, he mutters stubbornly while refusing to sound soft.",
+        "n2_mc_04", 2, "n2_marcus_clash", "marcus_lean_in.jpg", 192, 0.45, 51414,
+        "Seamless continuation across the dark frosted Gate 0 blast window (clean unobstructed bottom frame edge, zero burnt-in subtitles, zero Chinese or English captions anywhere on screen): glancing briefly away with a gruff scowl like in the mess hall, he mutters stubbornly while refusing to sound soft.",
         "Gruff throat clear, cold wind rumble, stubborn older male bark.",
         "V-04 // 马库斯", "V-04 // MARCUS CHEN", "V-04 // マーカス",
         "救那蠢货学徒也是顺手拎回来刷厕所的！手冻没了，老子用牙也把老搭档拖出冷库！",
@@ -820,8 +820,8 @@ SHOTS: list[dict] = [
         chain_prev="n4_lc_03",
     ),
     make_shot(
-        "n4_lc_05", 4, "n4_linmei_conspiracy", "linmei_flinch.jpg", 243, 0.40, 53205,
-        "Startled stillness when confronted with the read-only cloud backup (Boggart trap): Lin Mei freezes for two full seconds, eyes widening slightly before taking the blame onto herself even harder.",
+        "n4_lc_05", 4, "n4_linmei_conspiracy", "linmei_flinch.jpg", 243, 0.40, 53215,
+        "Locked dark Polar Night framing outside the frost-framed Gate 0 steel blast window in cold cyan-blue lighting matching the exact opening frame (preserve dark frosted parka, frost-dusted eyebrows, and dark icy glass frame; NO bright daylight snow, NO sunlit exterior, zero subtitles): when confronted with the read-only cloud backup, Lin Mei freezes for two full seconds, eyes widening slightly before taking the blame onto herself even harder.",
         "Two seconds dead silence save low wind, subtle sharp intake breath, fiercely protective quiet female voice.",
         "V-07 // 林梅（拆退路真话）", "V-07 // LIN MEI (NO ESCAPE)", "V-07 // リン・メイ（退路剥奪）",
         "只读云端早同步给站长了？……那就告诉他阀门是我命令拧的！关禁闭关我，别拿二十岁的孩子祭旗！",
@@ -831,8 +831,8 @@ SHOTS: list[dict] = [
         dialogue_window=("00:00.55", "00:09.10"),
     ),
     make_shot(
-        "n4_lc_06", 4, "n4_linmei_conspiracy", "linmei_flinch.jpg", 192, 0.40, 53206,
-        "Seamless continuation: composing her face instantly back to quiet precision, she holds one frosted sample keycard up to the pane.",
+        "n4_lc_06", 4, "n4_linmei_conspiracy", "linmei_flinch.jpg", 192, 0.40, 53216,
+        "Staying strictly inside the same dark cyan-blue frosted Gate 0 blast-window night lighting (NO bright daylight snow, NO modern credit or bank card, NO printed card logos or text): composing her face back to quiet precision, she holds a plain unlabeled matte-gray industrial security keycard with a simple black magnetic strip up against the frosted glass.",
         "Keycard tap on glass, calm steady female voice.",
         "V-07 // 林梅博士", "V-07 // DR. LIN MEI", "V-07 // リン・メイ博士",
         "母本库主阀再不落锁就全站泄孢了。开不开闸，你自己定。",
@@ -985,8 +985,8 @@ SHOTS: list[dict] = [
         "夜明け前、基地長からの強制査問電文が印字される——「ノーチラス0号出航前に第0ゲートの最終責任署名を出せ。」",
     ),
     make_shot(
-        "n4_hw_08", 4, "n4_hannah_whistle", "n4_lindqvist_telex.jpg", 192, 0.0, 53408,
-        "Seamless continuation on the printed liability sheet under flickering tungsten lamp: as the three signature options appear, the main station grid suddenly trips with a heavy breaker snap, plunging the booth toward Night 5.",
+        "n4_hw_08", 4, "n4_hannah_whistle", "n4_lindqvist_telex.jpg", 192, 0.0, 53418,
+        "Seamless continuation on the dark steel booth console beside the teletype paper (keep paper surface untouched with zero extra brand names, zero added text, and zero stamps): the overhead tungsten lamp flickers violently twice and snaps completely off as the main station breaker trips, plunging the entire watchbooth into deep dark blackout lit only by a faint red emergency indicator LED.",
         "Heavy circuit breaker trip CLACK, overhead lights sputtering out into dark power-down whine.",
         "ORD-OS // 电网跳闸 · 第 5 夜降临", "MAIN GRID TRIP // NIGHT 5 BEGINS", "主電源遮断 // 第5夜へ",
         "推给期望存活率、推给上级规程、还是签在自己名下？电传刚毕，全站主电网轰然跳闸——第 5 夜降临！",
