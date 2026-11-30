@@ -8,15 +8,19 @@ import {
   ScrollAreaViewport
 } from "@ui-sdk/react/scroll-area";
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tl } from "../../game/i18n.js";
 import {
+  buildSceneMasterShot,
   buildShotExportPackage,
   CAST_VISUAL_ASSETS,
+  getSceneForShot,
+  getStoryboardShot,
   LOOK_DEV_SWATCHES,
   PROP_VISUAL_ASSETS,
   resolveAssetByTag,
   SET_VISUAL_ASSETS,
+  STUDIO_SCENES,
   STUDIO_STORYBOARD_SHOTS,
   type CameraBlocking3D,
   type PropAssetSpec,
@@ -194,6 +198,11 @@ export function ProductionStudioView({
   const [storyboardPreviewMode, setStoryboardPreviewMode] = useState<StoryboardPreviewMode>("clay");
   const [whiteboxSnapshots, setWhiteboxSnapshots] = useState<Record<string, SnapshotPair>>({});
   const [pendingScrollShotId, setPendingScrollShotId] = useState<string | null>(null);
+  const [selectedSceneId, setSelectedSceneId] = useState<string>(
+    STUDIO_SCENES[1]?.id ?? STUDIO_SCENES[0]!.id
+  );
+  const [sceneSeek, setSceneSeek] = useState<{ sec: number; nonce: number }>({ sec: 0, nonce: 0 });
+  const [scenePlayheadSec, setScenePlayheadSec] = useState<number>(0);
   const [batchState, setBatchState] = useState<BatchRenderState>({
     running: false,
     completed: 0,
@@ -205,6 +214,7 @@ export function ProductionStudioView({
   const autoBatchTriggeredRef = useRef(false);
   const batchRunIdRef = useRef(0);
   const rafRef = useRef<number | null>(null);
+  const scenePrevizRef = useRef<HTMLElement | null>(null);
 
   const cameraOverridesRef = useRef(cameraOverrides);
   cameraOverridesRef.current = cameraOverrides;
@@ -215,6 +225,9 @@ export function ProductionStudioView({
 
   const selectedShot =
     STUDIO_STORYBOARD_SHOTS.find((s) => s.id === selectedShotId) ?? STUDIO_STORYBOARD_SHOTS[0]!;
+  const selectedScene =
+    STUDIO_SCENES.find((sc) => sc.id === selectedSceneId) ?? STUDIO_SCENES[0]!;
+  const sceneMaster = useMemo(() => buildSceneMasterShot(selectedScene), [selectedScene]);
 
   useEffect(() => {
     return () => {
@@ -269,11 +282,33 @@ export function ProductionStudioView({
 
   const handleOpenShotInStoryboard = useCallback(
     (shotId: string) => {
+      const parentScene = getSceneForShot(shotId);
+      if (parentScene) {
+        setSelectedSceneId(parentScene.id);
+      }
       setPendingScrollShotId(shotId);
       switchTab("storyboard");
     },
     [switchTab]
   );
+
+  const handleSelectScene = useCallback((sceneId: string, seekSec = 0) => {
+    setSelectedSceneId(sceneId);
+    setScenePlayheadSec(seekSec);
+    setSceneSeek((prev) => ({ sec: seekSec, nonce: seekSec > 0 ? prev.nonce + 1 : 0 }));
+  }, []);
+
+  const handleFocusShotInScene = useCallback((shotId: string) => {
+    const parentScene = getSceneForShot(shotId);
+    if (!parentScene) return;
+    const master = buildSceneMasterShot(parentScene);
+    const slice = master.slices.find((sl) => sl.shotId === shotId);
+    const targetSec = slice ? slice.startSec + 0.01 : 0;
+    setSelectedSceneId(parentScene.id);
+    setScenePlayheadSec(targetSec);
+    setSceneSeek((prev) => ({ sec: targetSec, nonce: prev.nonce + 1 }));
+    scenePrevizRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, []);
 
   useEffect(() => {
     if (tab !== "assets" || !highlightedAssetTag) return;
@@ -478,6 +513,255 @@ export function ProductionStudioView({
   const batchProgressPct =
     batchState.total > 0 ? Math.round((batchState.completed / batchState.total) * 100) : 0;
 
+  const renderStoryboardShotCard = (shot: StoryboardShot) => {
+    const effectiveCam = cameraOverrides[shot.id] ?? shot.blocking.camera;
+    const captured = capturedFrames[shot.id];
+    const batchPair = whiteboxSnapshots[shot.id];
+    const clayUrl = captured?.clayDataUrl ?? batchPair?.clay ?? null;
+    const clayEndUrl = captured?.clayEndDataUrl ?? null;
+    const depthUrl = captured?.depthDataUrl ?? batchPair?.depth ?? null;
+    const depthEndUrl = captured?.depthEndDataUrl ?? null;
+    const hasCustomCam = Boolean(cameraOverrides[shot.id]);
+    const isExportCopied = copiedKey === `pkg:${shot.id}`;
+
+    const activeBadgeText =
+      storyboardPreviewMode === "clay"
+        ? "3D WHITEBOX POV"
+        : storyboardPreviewMode === "depth"
+          ? "DEPTH PASS"
+          : storyboardPreviewMode === "ai"
+            ? "AI RENDER"
+            : "3D ↔ AI";
+
+    return (
+      <article
+        key={shot.id}
+        data-storyboard-shot={shot.id}
+        className={`dossier-section storyboard-card ${shot.hasNativeAudio ? "has-lipsync" : ""}`}
+      >
+        <div className="storyboard-media">
+          {storyboardPreviewMode === "clay" ? (
+            clayEndUrl && clayUrl ? (
+              <div className="storyboard-compare-split">
+                <div className="storyboard-compare-pane">
+                  <img
+                    className="storyboard-still-img"
+                    src={clayUrl}
+                    alt={`${tl(shot.title, lang)} (Start)`}
+                    decoding="sync"
+                  />
+                  <span className="compare-pane-tag">START (0s)</span>
+                </div>
+                <div className="storyboard-compare-pane">
+                  <img
+                    className="storyboard-still-img"
+                    src={clayEndUrl}
+                    alt={`${tl(shot.title, lang)} (End)`}
+                    decoding="sync"
+                  />
+                  <span className="compare-pane-tag ai">END ({shot.durationSec.toFixed(0)}s)</span>
+                </div>
+              </div>
+            ) : (
+              <img
+                className="storyboard-still-img"
+                src={clayUrl ?? shot.posterSrc}
+                alt={tl(shot.title, lang)}
+                decoding="sync"
+              />
+            )
+          ) : storyboardPreviewMode === "depth" ? (
+            depthEndUrl && depthUrl ? (
+              <div className="storyboard-compare-split">
+                <div className="storyboard-compare-pane">
+                  <img
+                    className="storyboard-still-img"
+                    src={depthUrl}
+                    alt={`${tl(shot.title, lang)} (Depth Start)`}
+                    decoding="sync"
+                  />
+                  <span className="compare-pane-tag">DEPTH START</span>
+                </div>
+                <div className="storyboard-compare-pane">
+                  <img
+                    className="storyboard-still-img"
+                    src={depthEndUrl}
+                    alt={`${tl(shot.title, lang)} (Depth End)`}
+                    decoding="sync"
+                  />
+                  <span className="compare-pane-tag ai">DEPTH END</span>
+                </div>
+              </div>
+            ) : (
+              <img
+                className={`storyboard-still-img ${depthUrl ? "" : "depth-fallback-filter"}`}
+                src={depthUrl ?? shot.posterSrc}
+                alt={`${tl(shot.title, lang)} (Depth)`}
+                decoding="sync"
+              />
+            )
+          ) : storyboardPreviewMode === "ai" ? (
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={shot.posterSrc}
+              src={shot.videoSrc}
+              onError={(e) => {
+                const vid = e.currentTarget;
+                if (!vid.dataset.fb && shot.fallbackVideoSrc !== shot.videoSrc) {
+                  vid.dataset.fb = "1";
+                  vid.src = shot.fallbackVideoSrc;
+                }
+              }}
+            />
+          ) : (
+            <div className="storyboard-compare-split">
+              <div className="storyboard-compare-pane">
+                <img
+                  className="storyboard-still-img"
+                  src={clayUrl ?? shot.posterSrc}
+                  alt={`${tl(shot.title, lang)} (3D)`}
+                  decoding="sync"
+                />
+                <span className="compare-pane-tag">3D WHITEBOX</span>
+              </div>
+              <div className="storyboard-compare-pane">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={shot.posterSrc}
+                  src={shot.videoSrc}
+                  onError={(e) => {
+                    const vid = e.currentTarget;
+                    if (!vid.dataset.fb && shot.fallbackVideoSrc !== shot.videoSrc) {
+                      vid.dataset.fb = "1";
+                      vid.src = shot.fallbackVideoSrc;
+                    }
+                  }}
+                />
+                <span className="compare-pane-tag ai">AI RENDER</span>
+              </div>
+            </div>
+          )}
+
+          <span className="story-node-code">{shot.shotCode}</span>
+          <span
+            className={`storyboard-render-badge mode-${storyboardPreviewMode} ${
+              (storyboardPreviewMode === "clay" && clayUrl) ||
+              (storyboardPreviewMode === "depth" && depthUrl)
+                ? "is-live"
+                : ""
+            }`}
+          >
+            {activeBadgeText}
+          </span>
+          {hasCustomCam ? <span className="storyboard-custom-cam-pill">CUSTOM CAM</span> : null}
+          {shot.blocking.beats?.length ? (
+            <span className="storyboard-oner-pill">
+              ONER · {shot.blocking.beats.length} BEATS
+              {shot.pipelineRoute === "v2v_whitebox" ? " · V2V" : " · FL2VA"}
+            </span>
+          ) : null}
+          {shot.hasNativeAudio ? (
+            <span className="storyboard-audio-badge live">
+              {tl({ zh: "口型对白原声", en: "LIP-SYNC", ja: "口型音声" }, lang)}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="storyboard-info">
+          <div className="storyboard-kicker">
+            {tl(shot.chapter, lang)} · {shot.framing} · {effectiveCam.lensLabel} · FOV{" "}
+            {effectiveCam.fov}° · {shot.motionPreset} · {shot.durationSec.toFixed(2)}s ({shot.frames}f)
+          </div>
+          <h3 className="storyboard-shot-title">{tl(shot.title, lang)}</h3>
+          <p className="storyboard-move">{tl(shot.cameraMove, lang)}</p>
+
+          {shot.boundAssetTags.length > 0 ? (
+            <div className="storyboard-bound-assets">
+              {shot.boundAssetTags.map((tag) => {
+                const resolved = resolveAssetByTag(tag);
+                return (
+                  <button
+                    key={tag}
+                    type="button"
+                    className="bound-asset-chip"
+                    title={resolved ? tl(resolved.name, lang) : tag}
+                    onClick={() => handleJumpToAsset(tag)}
+                  >
+                    {tag}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {shot.lipSyncLine ? (
+            <div className="storyboard-lipsync-box">
+              <span className="lipsync-speaker">
+                {shot.speakerName ? tl(shot.speakerName, lang) : ""}：
+              </span>
+              <span>{tl(shot.lipSyncLine, lang)}</span>
+            </div>
+          ) : null}
+
+          <div className="storyboard-actions">
+            <Button
+              type="button"
+              className="ctrl-btn"
+              onClick={() => handleFocusShotInScene(shot.id)}
+            >
+              {tl({ zh: "▶ 场景预演定位", en: "▶ Locate in Scene", ja: "▶ シーン位置へ" }, lang)}
+            </Button>
+            <Button
+              type="button"
+              className="ctrl-btn"
+              onClick={() => handleExportShotPng(shot)}
+            >
+              {tl(
+                { zh: "⬇️ 导出白模 PNG", en: "⬇️ Export White-Box PNG", ja: "⬇️ 白模PNG保存" },
+                lang
+              )}
+            </Button>
+            <Button
+              type="button"
+              className={`ctrl-btn ${isExportCopied ? "amber" : ""}`}
+              onClick={() => handleCopyShotExportPackage(shot)}
+            >
+              {isExportCopied
+                ? tl({ zh: "已复制生片包 ✓", en: "Package Copied ✓", ja: "コピー済 ✓" }, lang)
+                : tl({ zh: "📋 复制生片包", en: "📋 Copy Prompt Pack", ja: "📋 指示書コピー" }, lang)}
+            </Button>
+            <Button
+              type="button"
+              className="ctrl-btn amber"
+              onClick={() => handleOpenShotInBlocking(shot.id)}
+            >
+              {tl(
+                { zh: "🎯 在 3D 白模中调机位", en: "🎯 Tune in 3D Stage", ja: "🎯 3D舞台で調整" },
+                lang
+              )}
+            </Button>
+            {onPlayStoryNode ? (
+              <Button
+                type="button"
+                className="ctrl-btn"
+                onClick={() => onPlayStoryNode(shot.storyNodeId)}
+              >
+                {tl(
+                  { zh: "▶ 在剧情中播放", en: "▶ Play in Game", ja: "▶ 本編で再生" },
+                  lang
+                )}
+              </Button>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section
       className={`panel modal-stage studio-shell ${standaloneMode ? "is-standalone" : ""}`}
@@ -499,9 +783,9 @@ export function ProductionStudioView({
             <h2 className="studio-title">
               {tl(
                 {
-                  zh: `公共造型资产库 · Three.js 3D 白模片场 · ${STUDIO_STORYBOARD_SHOTS.length} 镜分镜头工作台`,
-                  en: `Shared Asset Library · Three.js 3D White-Box Stage · ${STUDIO_STORYBOARD_SHOTS.length}-Shot Storyboard`,
-                  ja: `共通造型アセット庫・Three.js 3D舞台・${STUDIO_STORYBOARD_SHOTS.length}カット絵コンテ`
+                  zh: `公共造型资产库 · Three.js 3D 白模片场 · ${STUDIO_SCENES.length} 场/${STUDIO_STORYBOARD_SHOTS.length} 镜场景预演分镜`,
+                  en: `Shared Asset Library · Three.js 3D White-Box Stage · ${STUDIO_SCENES.length}-Scene / ${STUDIO_STORYBOARD_SHOTS.length}-Shot Storyboard`,
+                  ja: `共通造型アセット庫・Three.js 3D舞台・${STUDIO_SCENES.length}シーン/${STUDIO_STORYBOARD_SHOTS.length}カット絵コンテ`
                 },
                 lang
               )}
@@ -558,9 +842,9 @@ export function ProductionStudioView({
             >
               {tl(
                 {
-                  zh: `03 分镜头工作台 (${STUDIO_STORYBOARD_SHOTS.length})`,
-                  en: `03 STORYBOARD (${STUDIO_STORYBOARD_SHOTS.length})`,
-                  ja: `03 絵コンテ (${STUDIO_STORYBOARD_SHOTS.length})`
+                  zh: `03 场景预演分镜 (${STUDIO_SCENES.length} 场 · ${STUDIO_STORYBOARD_SHOTS.length} 镜)`,
+                  en: `03 SCENE STORYBOARD (${STUDIO_SCENES.length} · ${STUDIO_STORYBOARD_SHOTS.length})`,
+                  ja: `03 シーン絵コンテ (${STUDIO_SCENES.length} · ${STUDIO_STORYBOARD_SHOTS.length})`
                 },
                 lang
               )}
@@ -1102,379 +1386,299 @@ export function ProductionStudioView({
           </div>
         </TabsPanel>
 
-        {/* STAGE 03: 3D-DRIVEN STORYBOARD WORKBENCH */}
+        {/* STAGE 03: SCENE-FIRST 3D PREVIZ & STORYBOARD WORKBENCH */}
         <TabsPanel value="storyboard" className="studio-tab-panel">
-          <div className="storyboard-toolbar">
-            <div className="storyboard-toolbar-left">
-              <Button
-                type="button"
-                id="btn-batch-render-whitebox"
-                className="ctrl-btn amber"
-                disabled={batchState.running}
-                onClick={() => runBatchWhiteboxRender(false)}
-              >
-                {batchState.running
-                  ? tl(
-                      {
-                        zh: `正在渲染 3D 白模 (${batchState.completed}/${batchState.total})...`,
-                        en: `Rendering 3D White-Box (${batchState.completed}/${batchState.total})...`,
-                        ja: `3D白模レンダリング中 (${batchState.completed}/${batchState.total})...`
-                      },
-                      lang
-                    )
-                  : tl(
-                      {
-                        zh: `🎬 从 3D 白模批量生成全部 ${STUDIO_STORYBOARD_SHOTS.length} 镜分镜图`,
-                        en: `🎬 Batch Render All ${STUDIO_STORYBOARD_SHOTS.length} 3D White-Box Shots`,
-                        ja: `🎬 3D白模から全${STUDIO_STORYBOARD_SHOTS.length}カットを一括生成`
-                      },
-                      lang
-                    )}
-              </Button>
-
-              {batchState.running ? (
-                <Progress
-                  value={batchProgressPct}
-                  aria-label="3D White-Box Batch Render Progress"
-                  className="studio-batch-progress"
-                >
-                  <ProgressTrack>
-                    <ProgressIndicator />
-                  </ProgressTrack>
-                </Progress>
-              ) : null}
-
-              {batchState.webglUnavailable ? (
-                <span className="storyboard-webgl-note">
-                  {tl(
-                    {
-                      zh: "离线/无 WebGL 环境：已回退至分镜参考帧",
-                      en: "Headless/No-WebGL fallback: showing poster frames",
-                      ja: "WebGL非対応環境：静止画ポスターを表示中"
-                    },
-                    lang
-                  )}
-                </span>
-              ) : null}
-            </div>
-
-            <div
-              className="storyboard-mode-switch"
-              role="group"
-              aria-label="Storyboard Global Preview Mode"
-            >
-              <Button
-                type="button"
-                className={`ctrl-btn ${storyboardPreviewMode === "clay" ? "amber" : ""}`}
-                aria-pressed={storyboardPreviewMode === "clay"}
-                onClick={() => setStoryboardPreviewMode("clay")}
-              >
-                {tl({ zh: "3D 白模分镜", en: "3D White-Box", ja: "3D白模" }, lang)}
-              </Button>
-              <Button
-                type="button"
-                className={`ctrl-btn ${storyboardPreviewMode === "depth" ? "amber" : ""}`}
-                aria-pressed={storyboardPreviewMode === "depth"}
-                onClick={() => setStoryboardPreviewMode("depth")}
-              >
-                {tl({ zh: "深度图", en: "Depth Pass", ja: "深度マップ" }, lang)}
-              </Button>
-              <Button
-                type="button"
-                className={`ctrl-btn ${storyboardPreviewMode === "ai" ? "amber" : ""}`}
-                aria-pressed={storyboardPreviewMode === "ai"}
-                onClick={() => setStoryboardPreviewMode("ai")}
-              >
-                {tl({ zh: "AI 实拍成片", en: "AI Render", ja: "AI映像" }, lang)}
-              </Button>
-              <Button
-                type="button"
-                className={`ctrl-btn ${storyboardPreviewMode === "compare" ? "amber" : ""}`}
-                aria-pressed={storyboardPreviewMode === "compare"}
-                onClick={() => setStoryboardPreviewMode("compare")}
-              >
-                {tl(
-                  { zh: "双画对照 (3D ↔ 成片)", en: "Split Compare (3D ↔ AI)", ja: "比較 (3D ↔ AI)" },
-                  lang
-                )}
-              </Button>
-            </div>
-          </div>
-
           <ScrollArea className="studio-scroll-area" type="auto">
             <ScrollAreaViewport>
               <ScrollAreaContent className="studio-scroll-body">
-                <div className="storyboard-grid">
-                  {STUDIO_STORYBOARD_SHOTS.map((shot) => {
-                    const effectiveCam = cameraOverrides[shot.id] ?? shot.blocking.camera;
-                    const captured = capturedFrames[shot.id];
-                    const batchPair = whiteboxSnapshots[shot.id];
-                    const clayUrl = captured?.clayDataUrl ?? batchPair?.clay ?? null;
-                    const clayEndUrl = captured?.clayEndDataUrl ?? null;
-                    const depthUrl = captured?.depthDataUrl ?? batchPair?.depth ?? null;
-                    const depthEndUrl = captured?.depthEndDataUrl ?? null;
-                    const hasCustomCam = Boolean(cameraOverrides[shot.id]);
-                    const isExportCopied = copiedKey === `pkg:${shot.id}`;
+                <section className="scene-previz-panel" ref={scenePrevizRef}>
+                  <div className="scene-previz-header">
+                    <div>
+                      <div className="section-kicker">
+                        {tl(
+                          {
+                            zh: "SCENE-FIRST 连续 3D 白膜预演 // 整场走位与 180° 轴线锁定 → 下切 6–10s 生片切片",
+                            en: "SCENE-FIRST 3D WHITE-BOX PREVIZ // FULL-SCENE GEOGRAPHY → 6–10S SHOT SLICES",
+                            ja: "SCENE-FIRST 連続3D白模プレビズ // シーン全体空間 → 6〜10秒生成スライス"
+                          },
+                          lang
+                        )}
+                      </div>
+                      <h3 className="scene-previz-title">
+                        <span className="scene-code-tag">{selectedScene.id}</span>{" "}
+                        {tl(selectedScene.title, lang)}
+                      </h3>
+                    </div>
+                    <span className={`scene-mode-pill mode-${selectedScene.mode}`}>
+                      {selectedScene.mode === "template"
+                        ? tl(
+                            {
+                              zh: "共享机位模板",
+                              en: "Shared Camera Template",
+                              ja: "共通カメラテンプレート"
+                            },
+                            lang
+                          )
+                        : tl(
+                            {
+                              zh: "连续白膜预演",
+                              en: "Continuous 3D Previz",
+                              ja: "連続白模プレビズ"
+                            },
+                            lang
+                          )}
+                    </span>
+                  </div>
 
-                    const activeBadgeText =
-                      storyboardPreviewMode === "clay"
-                        ? "3D WHITEBOX POV"
-                        : storyboardPreviewMode === "depth"
-                          ? "DEPTH PASS"
-                          : storyboardPreviewMode === "ai"
-                            ? "AI RENDER"
-                            : "3D ↔ AI";
+                  <div className="scene-selector-strip" role="group" aria-label="Storyboard Scene Selector">
+                    {STUDIO_SCENES.map((scene) => {
+                      const m = buildSceneMasterShot(scene);
+                      const isSel = scene.id === selectedScene.id;
+                      return (
+                        <Button
+                          key={scene.id}
+                          type="button"
+                          data-scene-id={scene.id}
+                          className={`scene-pill-btn ${isSel ? "active" : ""}`}
+                          onClick={() => handleSelectScene(scene.id)}
+                        >
+                          <div className="scene-pill-top">
+                            <span className="scene-pill-code">{scene.id}</span>
+                            <span className={`scene-pill-mode mode-${scene.mode}`}>
+                              {scene.mode === "template"
+                                ? tl({ zh: "模板", en: "Template", ja: "雛形" }, lang)
+                                : tl({ zh: "连续", en: "Continuous", ja: "連続" }, lang)}
+                            </span>
+                          </div>
+                          <div className="scene-pill-title">{tl(scene.title, lang)}</div>
+                          <div className="scene-pill-meta">
+                            {scene.shotIds.length} {tl({ zh: "镜", en: "shots", ja: "カット" }, lang)} ·{" "}
+                            {m.shot.durationSec.toFixed(1)}s
+                          </div>
+                        </Button>
+                      );
+                    })}
+                  </div>
+
+                  <p className="scene-previz-logline">{tl(selectedScene.logline, lang)}</p>
+
+                  {tab === "storyboard" ? (
+                    <ThreeBlockingStage
+                      shot={sceneMaster.shot}
+                      lang={lang}
+                      motionPaused={motionPaused}
+                      hideBeatList
+                      seekToSec={sceneSeek.sec}
+                      seekNonce={sceneSeek.nonce}
+                      onPlayheadChange={setScenePlayheadSec}
+                    />
+                  ) : null}
+
+                  <div className="scene-slice-rail">
+                    <div className="scene-slice-rail-label">
+                      {tl(
+                        {
+                          zh: `SHOT SLICES (${sceneMaster.slices.length} 镜切片 · ${sceneMaster.shot.durationSec.toFixed(1)}s · 点击定位 / 🎯 进独立片场精修)`,
+                          en: `SHOT SLICES (${sceneMaster.slices.length} slices · ${sceneMaster.shot.durationSec.toFixed(1)}s · Click to seek / 🎯 Tune shot)`,
+                          ja: `SHOT SLICES (${sceneMaster.slices.length}カット · ${sceneMaster.shot.durationSec.toFixed(1)}秒 · クリックで移動 / 🎯 調整)`
+                        },
+                        lang
+                      )}
+                    </div>
+                    <div className="scene-slice-track" role="group" aria-label="Scene Shot Slices">
+                      {sceneMaster.slices.map((slice, idx) => {
+                        const isLast = idx === sceneMaster.slices.length - 1;
+                        const isActive = isLast
+                          ? scenePlayheadSec >= slice.startSec && scenePlayheadSec <= slice.endSec + 0.05
+                          : scenePlayheadSec >= slice.startSec && scenePlayheadSec < slice.endSec;
+                        const spanSec = slice.endSec - slice.startSec;
+                        return (
+                          <div
+                            key={slice.shotId}
+                            className={`scene-slice-item ${isActive ? "active" : ""}`}
+                            style={{ flex: `${Math.max(0.8, spanSec)} 1 0` }}
+                          >
+                            <Button
+                              type="button"
+                              data-scene-slice={slice.shotId}
+                              className="scene-slice-main"
+                              onClick={() => {
+                                setScenePlayheadSec(slice.startSec + 0.01);
+                                setSceneSeek((prev) => ({
+                                  sec: slice.startSec + 0.01,
+                                  nonce: prev.nonce + 1
+                                }));
+                              }}
+                            >
+                              <span className="scene-slice-code">{slice.shotCode}</span>
+                              <span className="scene-slice-dur">{spanSec.toFixed(1)}s</span>
+                            </Button>
+                            <button
+                              type="button"
+                              className="scene-slice-tune"
+                              onClick={() => handleOpenShotInBlocking(slice.shotId)}
+                              title={tl(
+                                { zh: "在 3D 白模片场精修此镜", en: "Tune Shot in 3D Stage", ja: "3D舞台で調整" },
+                                lang
+                              )}
+                            >
+                              🎯 {tl({ zh: "精修", en: "Tune", ja: "調整" }, lang)}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+
+                <div className="storyboard-toolbar">
+                  <div className="storyboard-toolbar-left">
+                    <Button
+                      type="button"
+                      id="btn-batch-render-whitebox"
+                      className="ctrl-btn amber"
+                      disabled={batchState.running}
+                      onClick={() => runBatchWhiteboxRender(false)}
+                    >
+                      {batchState.running
+                        ? tl(
+                            {
+                              zh: `正在渲染 3D 白模 (${batchState.completed}/${batchState.total})...`,
+                              en: `Rendering 3D White-Box (${batchState.completed}/${batchState.total})...`,
+                              ja: `3D白模レンダリング中 (${batchState.completed}/${batchState.total})...`
+                            },
+                            lang
+                          )
+                        : tl(
+                            {
+                              zh: `🎬 从 3D 白模批量生成全部 ${STUDIO_STORYBOARD_SHOTS.length} 镜分镜图`,
+                              en: `🎬 Batch Render All ${STUDIO_STORYBOARD_SHOTS.length} 3D White-Box Shots`,
+                              ja: `🎬 3D白模から全${STUDIO_STORYBOARD_SHOTS.length}カットを一括生成`
+                            },
+                            lang
+                          )}
+                    </Button>
+
+                    {batchState.running ? (
+                      <Progress
+                        value={batchProgressPct}
+                        aria-label="3D White-Box Batch Render Progress"
+                        className="studio-batch-progress"
+                      >
+                        <ProgressTrack>
+                          <ProgressIndicator />
+                        </ProgressTrack>
+                      </Progress>
+                    ) : null}
+
+                    {batchState.webglUnavailable ? (
+                      <span className="storyboard-webgl-note">
+                        {tl(
+                          {
+                            zh: "离线/无 WebGL 环境：已回退至分镜参考帧",
+                            en: "Headless/No-WebGL fallback: showing poster frames",
+                            ja: "WebGL非対応環境：静止画ポスターを表示中"
+                          },
+                          lang
+                        )}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <div
+                    className="storyboard-mode-switch"
+                    role="group"
+                    aria-label="Storyboard Global Preview Mode"
+                  >
+                    <Button
+                      type="button"
+                      className={`ctrl-btn ${storyboardPreviewMode === "clay" ? "amber" : ""}`}
+                      aria-pressed={storyboardPreviewMode === "clay"}
+                      onClick={() => setStoryboardPreviewMode("clay")}
+                    >
+                      {tl({ zh: "3D 白模分镜", en: "3D White-Box", ja: "3D白模" }, lang)}
+                    </Button>
+                    <Button
+                      type="button"
+                      className={`ctrl-btn ${storyboardPreviewMode === "depth" ? "amber" : ""}`}
+                      aria-pressed={storyboardPreviewMode === "depth"}
+                      onClick={() => setStoryboardPreviewMode("depth")}
+                    >
+                      {tl({ zh: "深度图", en: "Depth Pass", ja: "深度マップ" }, lang)}
+                    </Button>
+                    <Button
+                      type="button"
+                      className={`ctrl-btn ${storyboardPreviewMode === "ai" ? "amber" : ""}`}
+                      aria-pressed={storyboardPreviewMode === "ai"}
+                      onClick={() => setStoryboardPreviewMode("ai")}
+                    >
+                      {tl({ zh: "AI 实拍成片", en: "AI Render", ja: "AI映像" }, lang)}
+                    </Button>
+                    <Button
+                      type="button"
+                      className={`ctrl-btn ${storyboardPreviewMode === "compare" ? "amber" : ""}`}
+                      aria-pressed={storyboardPreviewMode === "compare"}
+                      onClick={() => setStoryboardPreviewMode("compare")}
+                    >
+                      {tl(
+                        {
+                          zh: "双画对照 (3D ↔ 成片)",
+                          en: "Split Compare (3D ↔ AI)",
+                          ja: "比較 (3D ↔ AI)"
+                        },
+                        lang
+                      )}
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="storyboard-scene-groups">
+                  {STUDIO_SCENES.map((scene) => {
+                    const master = buildSceneMasterShot(scene);
+                    const isSelectedGroup = scene.id === selectedScene.id;
+                    const members = scene.shotIds
+                      .map((id) => getStoryboardShot(id))
+                      .filter((s): s is StoryboardShot => Boolean(s));
 
                     return (
-                      <article
-                        key={shot.id}
-                        data-storyboard-shot={shot.id}
-                        className={`dossier-section storyboard-card ${
-                          shot.hasNativeAudio ? "has-lipsync" : ""
-                        }`}
+                      <section
+                        key={scene.id}
+                        data-scene-group={scene.id}
+                        className={`scene-group-block ${isSelectedGroup ? "selected" : ""}`}
                       >
-                        <div className="storyboard-media">
-                          {storyboardPreviewMode === "clay" ? (
-                            clayEndUrl && clayUrl ? (
-                              <div className="storyboard-compare-split">
-                                <div className="storyboard-compare-pane">
-                                  <img
-                                    className="storyboard-still-img"
-                                    src={clayUrl}
-                                    alt={`${tl(shot.title, lang)} (Start)`}
-                                    decoding="sync"
-                                  />
-                                  <span className="compare-pane-tag">START (0s)</span>
-                                </div>
-                                <div className="storyboard-compare-pane">
-                                  <img
-                                    className="storyboard-still-img"
-                                    src={clayEndUrl}
-                                    alt={`${tl(shot.title, lang)} (End)`}
-                                    decoding="sync"
-                                  />
-                                  <span className="compare-pane-tag ai">END ({shot.durationSec.toFixed(0)}s)</span>
-                                </div>
-                              </div>
-                            ) : (
-                              <img
-                                className="storyboard-still-img"
-                                src={clayUrl ?? shot.posterSrc}
-                                alt={tl(shot.title, lang)}
-                                decoding="sync"
-                              />
-                            )
-                          ) : storyboardPreviewMode === "depth" ? (
-                            depthEndUrl && depthUrl ? (
-                              <div className="storyboard-compare-split">
-                                <div className="storyboard-compare-pane">
-                                  <img
-                                    className="storyboard-still-img"
-                                    src={depthUrl}
-                                    alt={`${tl(shot.title, lang)} (Depth Start)`}
-                                    decoding="sync"
-                                  />
-                                  <span className="compare-pane-tag">DEPTH START</span>
-                                </div>
-                                <div className="storyboard-compare-pane">
-                                  <img
-                                    className="storyboard-still-img"
-                                    src={depthEndUrl}
-                                    alt={`${tl(shot.title, lang)} (Depth End)`}
-                                    decoding="sync"
-                                  />
-                                  <span className="compare-pane-tag ai">DEPTH END</span>
-                                </div>
-                              </div>
-                            ) : (
-                              <img
-                                className={`storyboard-still-img ${
-                                  depthUrl ? "" : "depth-fallback-filter"
-                                }`}
-                                src={depthUrl ?? shot.posterSrc}
-                                alt={`${tl(shot.title, lang)} (Depth)`}
-                                decoding="sync"
-                              />
-                            )
-                          ) : storyboardPreviewMode === "ai" ? (
-                            <video
-                              controls
-                              playsInline
-                              preload="metadata"
-                              poster={shot.posterSrc}
-                              src={shot.videoSrc}
-                              onError={(e) => {
-                                const vid = e.currentTarget;
-                                if (!vid.dataset.fb && shot.fallbackVideoSrc !== shot.videoSrc) {
-                                  vid.dataset.fb = "1";
-                                  vid.src = shot.fallbackVideoSrc;
-                                }
-                              }}
-                            />
-                          ) : (
-                            <div className="storyboard-compare-split">
-                              <div className="storyboard-compare-pane">
-                                <img
-                                  className="storyboard-still-img"
-                                  src={clayUrl ?? shot.posterSrc}
-                                  alt={`${tl(shot.title, lang)} (3D)`}
-                                  decoding="sync"
-                                />
-                                <span className="compare-pane-tag">3D WHITEBOX</span>
-                              </div>
-                              <div className="storyboard-compare-pane">
-                                <video
-                                  controls
-                                  playsInline
-                                  preload="metadata"
-                                  poster={shot.posterSrc}
-                                  src={shot.videoSrc}
-                                  onError={(e) => {
-                                    const vid = e.currentTarget;
-                                    if (!vid.dataset.fb && shot.fallbackVideoSrc !== shot.videoSrc) {
-                                      vid.dataset.fb = "1";
-                                      vid.src = shot.fallbackVideoSrc;
-                                    }
-                                  }}
-                                />
-                                <span className="compare-pane-tag ai">AI RENDER</span>
-                              </div>
-                            </div>
-                          )}
-
-                          <span className="story-node-code">{shot.shotCode}</span>
-                          <span
-                            className={`storyboard-render-badge mode-${storyboardPreviewMode} ${
-                              (storyboardPreviewMode === "clay" && clayUrl) ||
-                              (storyboardPreviewMode === "depth" && depthUrl)
-                                ? "is-live"
-                                : ""
-                            }`}
+                        <header className="scene-group-header">
+                          <div className="scene-group-title-wrap">
+                            <span className="scene-code-tag">{scene.id}</span>
+                            <h3 className="scene-group-title">{tl(scene.title, lang)}</h3>
+                            <span className="scene-group-meta">
+                              {members.length}{" "}
+                              {tl({ zh: "镜", en: "shots", ja: "カット" }, lang)} ·{" "}
+                              {master.shot.durationSec.toFixed(1)}s
+                            </span>
+                            <span className={`scene-mode-pill mode-${scene.mode}`}>
+                              {scene.mode === "template"
+                                ? tl({ zh: "共享机位模板", en: "Shared Template", ja: "共通雛形" }, lang)
+                                : tl({ zh: "连续白膜预演", en: "Continuous Previz", ja: "連続白模" }, lang)}
+                            </span>
+                          </div>
+                          <Button
+                            type="button"
+                            className={`ctrl-btn ${isSelectedGroup ? "amber" : ""}`}
+                            onClick={() => {
+                              handleSelectScene(scene.id);
+                              scenePrevizRef.current?.scrollIntoView?.({
+                                behavior: "smooth",
+                                block: "start"
+                              });
+                            }}
                           >
-                            {activeBadgeText}
-                          </span>
-                          {hasCustomCam ? (
-                            <span className="storyboard-custom-cam-pill">CUSTOM CAM</span>
-                          ) : null}
-                          {shot.blocking.beats?.length ? (
-                            <span className="storyboard-oner-pill">
-                              ONER · {shot.blocking.beats.length} BEATS
-                              {shot.pipelineRoute === "v2v_whitebox" ? " · V2V" : " · FL2VA"}
-                            </span>
-                          ) : null}
-                          {shot.hasNativeAudio ? (
-                            <span className="storyboard-audio-badge live">
-                              {tl(
-                                { zh: "口型对白原声", en: "LIP-SYNC", ja: "口型音声" },
-                                lang
-                              )}
-                            </span>
-                          ) : null}
+                            {tl({ zh: "▶ 整场预演", en: "▶ Preview Scene", ja: "▶ シーン再生" }, lang)}
+                          </Button>
+                        </header>
+                        <div className="storyboard-grid">
+                          {members.map((shot) => renderStoryboardShotCard(shot))}
                         </div>
-
-                        <div className="storyboard-info">
-                          <div className="storyboard-kicker">
-                            {tl(shot.chapter, lang)} · {shot.framing} · {effectiveCam.lensLabel} · FOV{" "}
-                            {effectiveCam.fov}° · {shot.motionPreset} · {shot.durationSec.toFixed(2)}
-                            s ({shot.frames}f)
-                          </div>
-                          <h3 className="storyboard-shot-title">{tl(shot.title, lang)}</h3>
-                          <p className="storyboard-move">{tl(shot.cameraMove, lang)}</p>
-
-                          {shot.boundAssetTags.length > 0 ? (
-                            <div className="storyboard-bound-assets">
-                              {shot.boundAssetTags.map((tag) => {
-                                const resolved = resolveAssetByTag(tag);
-                                return (
-                                  <button
-                                    key={tag}
-                                    type="button"
-                                    className="bound-asset-chip"
-                                    title={resolved ? tl(resolved.name, lang) : tag}
-                                    onClick={() => handleJumpToAsset(tag)}
-                                  >
-                                    {tag}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          ) : null}
-
-                          {shot.lipSyncLine ? (
-                            <div className="storyboard-lipsync-box">
-                              <span className="lipsync-speaker">
-                                {shot.speakerName ? tl(shot.speakerName, lang) : ""}：
-                              </span>
-                              <span>{tl(shot.lipSyncLine, lang)}</span>
-                            </div>
-                          ) : null}
-
-                          <div className="storyboard-actions">
-                            <Button
-                              type="button"
-                              className="ctrl-btn"
-                              onClick={() => handleExportShotPng(shot)}
-                            >
-                              {tl(
-                                {
-                                  zh: "⬇️ 导出白模 PNG",
-                                  en: "⬇️ Export White-Box PNG",
-                                  ja: "⬇️ 白模PNG保存"
-                                },
-                                lang
-                              )}
-                            </Button>
-                            <Button
-                              type="button"
-                              className={`ctrl-btn ${isExportCopied ? "amber" : ""}`}
-                              onClick={() => handleCopyShotExportPackage(shot)}
-                            >
-                              {isExportCopied
-                                ? tl(
-                                    { zh: "已复制生片包 ✓", en: "Package Copied ✓", ja: "コピー済 ✓" },
-                                    lang
-                                  )
-                                : tl(
-                                    { zh: "📋 复制生片包", en: "📋 Copy Prompt Pack", ja: "📋 指示書コピー" },
-                                    lang
-                                  )}
-                            </Button>
-                            <Button
-                              type="button"
-                              className="ctrl-btn amber"
-                              onClick={() => {
-                                setSelectedShotId(shot.id);
-                                switchTab("blocking");
-                              }}
-                            >
-                              {tl(
-                                {
-                                  zh: "🎯 在 3D 白模中调机位",
-                                  en: "🎯 Tune in 3D Stage",
-                                  ja: "🎯 3D舞台で調整"
-                                },
-                                lang
-                              )}
-                            </Button>
-                            {onPlayStoryNode ? (
-                              <Button
-                                type="button"
-                                className="ctrl-btn"
-                                onClick={() => onPlayStoryNode(shot.storyNodeId)}
-                              >
-                                {tl(
-                                  {
-                                    zh: "▶ 在剧情中播放",
-                                    en: "▶ Play in Game",
-                                    ja: "▶ 本編で再生"
-                                  },
-                                  lang
-                                )}
-                              </Button>
-                            ) : null}
-                          </div>
-                        </div>
-                      </article>
+                      </section>
                     );
                   })}
                 </div>

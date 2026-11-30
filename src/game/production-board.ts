@@ -40,6 +40,10 @@ export interface CameraBeat3D {
   rigNote: LocalizedText;
   cheatPoint?: CheatPoint3D;
   actorOverrides?: readonly ActorPathOverride3D[];
+  visibleActorIds?: readonly string[];
+  zone?: BlockingZoneId;
+  alertLight?: "amber" | "red" | "cyan";
+  sourceShotId?: string;
 }
 
 export interface SampledBlockingFrame {
@@ -2219,7 +2223,7 @@ export function sampleShotBlockingAtTime(
       actorOverrides.set(ov.id, ov);
     }
 
-    const actors: ActorBlocking3D[] = shot.blocking.actors.map((a) => {
+    const allActors: ActorBlocking3D[] = shot.blocking.actors.map((a) => {
       const ov = actorOverrides.get(a.id);
       if (!ov) return { ...a, pos: [...a.pos] as [number, number, number] };
       return {
@@ -2228,6 +2232,9 @@ export function sampleShotBlockingAtTime(
         rotY: lerpNum(ov.startRotY, ov.endRotY, s)
       };
     });
+
+    const visibleSet = beat.visibleActorIds ? new Set(beat.visibleActorIds) : null;
+    const actors = visibleSet ? allActors.filter((a) => visibleSet.has(a.id)) : allActors;
 
     return {
       timeSec: clamped,
@@ -2263,6 +2270,338 @@ export function sampleShotBlockingAtTime(
 
 export function getStoryboardShot(id: string): StoryboardShot | undefined {
   return STUDIO_STORYBOARD_SHOTS.find((s) => s.id === id);
+}
+
+export type SceneRehearsalMode = "continuous" | "template";
+
+export interface StoryboardScene {
+  id: string;
+  title: LocalizedText;
+  logline: LocalizedText;
+  mode: SceneRehearsalMode;
+  shotIds: readonly string[];
+}
+
+export interface SceneSlice {
+  shotId: string;
+  shotCode: string;
+  startSec: number;
+  endSec: number;
+  beatStartIndex: number;
+  beatCount: number;
+}
+
+export const STUDIO_SCENES: readonly StoryboardScene[] = [
+  {
+    id: "SCN-01",
+    title: {
+      zh: "EP0 停机坪暴雪降落 → 气闸 → 暖黄食堂",
+      en: "EP0 Helipad Blizzard Arrival → Airlock → Canteen",
+      ja: "EP0 ヘリポート吹雪着陸 → 気閘 → 食堂"
+    },
+    logline: {
+      zh: "S-61N 直升机顶风降雪着陆，随老王穿过内气闸门进入暖黄公共食堂封站前夜。",
+      en: "S-61N touches down in -46C blizzard; follow Old Wang through the airlock into the warm canteen on lockdown eve.",
+      ja: "吹雪のヘリポート着陸から気閘を抜け、閉鎖前夜の暖色食堂へ連続追従。"
+    },
+    mode: "continuous",
+    shotIds: ["shot_oner_ep0_helipad_canteen", "shot_ep0_canteen_crew"]
+  },
+  {
+    id: "SCN-02",
+    title: {
+      zh: "前传 & 接班：冰芯事故 → 红警走廊 → 钢柱入亭",
+      en: "Prequel & Handover: Ice-Core → Corridor → Pillar Wipe",
+      ja: "前日譚＆交代：氷芯事故 → 赤色廊下 → 鋼柱ワイプ"
+    },
+    logline: {
+      zh: "3 号舱钻探泄压与 #08 遗言切入，红警走廊稳定器推进经 8.2s 钢柱擦除锁定 0 号防爆窗。",
+      en: "Cabin 3 rupture & #08 tape log lead into the 24s corridor stabilizer oner wiping past the 8.2s steel pillar into Booth 0.",
+      ja: "3号室事故と#08遺言から赤色廊下へ、8.2秒鋼柱ワイプで当直室0の防爆窓へ定着。"
+    },
+    mode: "continuous",
+    shotIds: [
+      "shot_prequel_icecore",
+      "shot_prequel_op08",
+      "shot_prologue_01",
+      "shot_prologue_02",
+      "shot_prologue_03",
+      "shot_oner_n1_corridor_booth"
+    ]
+  },
+  {
+    id: "SCN-03",
+    title: {
+      zh: "第 1 夜 · V-01 艾琳娜防爆窗审讯",
+      en: "Night 1 · V-01 Elena Blast-Glass Interrogation",
+      ja: "第1夜 · V-01 エレナ防爆窓尋問"
+    },
+    logline: {
+      zh: "3 号舱闪回后切入前廊正反打：对讲压迫、强光测谎与放行/焚烧双分支走位预演。",
+      en: "Cabin 3 flashback into vestibule shot-reverse-shot: intercom pressure, strobe test, and admit/purge branches.",
+      ja: "3号室回想から前廊尋問へ：対講圧迫・強光検査・入室/焼却の分岐導線。"
+    },
+    mode: "continuous",
+    shotIds: [
+      "shot_fb_elena_cabin3",
+      "shot_elena_arrival",
+      "shot_elena_react_intercom",
+      "shot_elena_react_strobe",
+      "shot_elena_outcome_admit",
+      "shot_elena_outcome_purge",
+      "shot_corridor_aftermath"
+    ]
+  },
+  {
+    id: "SCN-04",
+    title: {
+      zh: "第 1 夜 · V-02 里奥 + 片尾悬念",
+      en: "Night 1 · V-02 Leo & Cliffhanger Shadow",
+      ja: "第1夜 · V-02 レオ＆第1夜クリフハンガー"
+    },
+    logline: {
+      zh: "暴雪外廊动力舱闪回起手，里奥贴窗对峙、内廊交接并收于夜班末尾无声黑影。",
+      en: "Blizzard exterior power-bay flashback, blast-glass confrontation, inner corridor admit, ending on silent night-end shadow.",
+      ja: "吹雪の動力室回想からレオ対峙・内廊下合流、最後に無音の影へ。"
+    },
+    mode: "continuous",
+    shotIds: [
+      "shot_fb_leo_powerbay",
+      "shot_leo_arrival",
+      "shot_leo_react_intercom",
+      "shot_leo_outcome_admit",
+      "shot_n1_cliffhanger"
+    ]
+  },
+  {
+    id: "SCN-05",
+    title: {
+      zh: "第 2–4 夜 · 0 号岗亭共享审讯机位模板",
+      en: "Nights 2–4 · Shared Booth Interrogation Template",
+      ja: "第2〜4夜 · 当直室0 共通尋問カメラテンプレート"
+    },
+    logline: {
+      zh: "亚瑟/马库斯/安娜/英格丽/林梅/汉娜共用同一防爆窗正反打空间与 180° 轴线模板，按切点切换角色与警戒灯。",
+      en: "Shared vestibule-booth shot/reverse-shot rig across Nights 2–4 visitors; swap speaker blocking and alert lighting per slice.",
+      ja: "第2〜4夜6名の来訪者を同一防爆窓180度軸線テンプレートで統合、切片毎にライトと人物を切替。"
+    },
+    mode: "template",
+    shotIds: [
+      "shot_n2_arthur_command",
+      "shot_n2_marcus_warning",
+      "shot_n3_ana_truth",
+      "shot_n3_ingrid_sample",
+      "shot_n4_linmei_plea",
+      "shot_n4_hannah_tape"
+    ]
+  },
+  {
+    id: "SCN-06",
+    title: {
+      zh: "第 5 夜 · 暴雪逼近 → 霜框擦除 → 镜面对峙",
+      en: "Night 5 · Blizzard Approach → Frost Wipe → Mirror Reveal",
+      ja: "第5夜 · 吹雪接近 → 霜枠ワイプ → 鏡像対峙"
+    },
+    logline: {
+      zh: "低机位暴雪追随兜帽背影，7.4s 结霜左钢框擦除穿入岗亭，揭晓防爆窗内外同源替身的镜面对峙。",
+      en: "Low blizzard track behind hooded silhouette wiping across the 7.4s frosted mullion into the booth mirror standoff.",
+      ja: "吹雪の背後追尾から7.4秒の霜枠ワイプで室内へ回り込み、鏡像の対峙を明かす。"
+    },
+    mode: "continuous",
+    shotIds: ["shot_oner_n5_mirror_approach", "shot_n5_mirror_confront"]
+  },
+  {
+    id: "SCN-07",
+    title: {
+      zh: "终局 · 破晓结局",
+      en: "Finale · Polar Dawn Ending",
+      ja: "終局 · 極地夜明けエンディング"
+    },
+    logline: {
+      zh: "鹦鹉螺 0 号潜艇破冰显影、极光破晓远景撤出，收束 5 夜隔离值守终章。",
+      en: "Nautilus-0 submarine icebreak silhouette and polar dawn pullback closing the 5-night quarantine shift.",
+      ja: "ノーチラス0号砕氷浮上と極光の夜明けで5夜間の隔離勤務を締めくくる。"
+    },
+    mode: "continuous",
+    shotIds: ["shot_n5_ending_dawn"]
+  }
+];
+
+const SCENE_MASTER_CACHE = new Map<string, { shot: StoryboardShot; slices: SceneSlice[] }>();
+
+const SCENE_SLICE_PALETTE = [
+  "#5bbad5",
+  "#eba834",
+  "#e04634",
+  "#49b882",
+  "#d08770",
+  "#9ec6d4"
+] as const;
+
+export function buildSceneMasterShot(scene: StoryboardScene): {
+  shot: StoryboardShot;
+  slices: SceneSlice[];
+} {
+  const cached = SCENE_MASTER_CACHE.get(scene.id);
+  if (cached) return cached;
+
+  const members: StoryboardShot[] = scene.shotIds.map((shotId) => {
+    const found = getStoryboardShot(shotId);
+    if (!found) {
+      throw new Error(`Missing StoryboardShot "${shotId}" referenced by scene "${scene.id}"`);
+    }
+    return found;
+  });
+
+  if (members.length === 0) {
+    throw new Error(`Scene "${scene.id}" must reference at least one shot`);
+  }
+
+  let cursor = 0;
+  const beats: CameraBeat3D[] = [];
+  const slices: SceneSlice[] = [];
+  const allActors: ActorBlocking3D[] = [];
+  const propMap = new Map<string, PropBlocking3D>();
+  const tagSet = new Set<string>();
+
+  for (let i = 0; i < members.length; i++) {
+    const m = members[i]!;
+    const pid = (actorId: string) => `${m.id}::${actorId}`;
+    const memberActorIds: string[] = [];
+
+    for (const actor of m.blocking.actors) {
+      const prefixedId = pid(actor.id);
+      memberActorIds.push(prefixedId);
+      allActors.push({
+        ...actor,
+        id: prefixedId,
+        pos: [...actor.pos] as [number, number, number]
+      });
+    }
+
+    for (const prop of m.blocking.props ?? []) {
+      if (!propMap.has(prop.assetTag)) {
+        propMap.set(prop.assetTag, {
+          ...prop,
+          pos: [...prop.pos] as [number, number, number]
+        });
+      }
+    }
+
+    for (const tag of m.boundAssetTags) {
+      tagSet.add(tag);
+    }
+
+    const beatStartIndex = beats.length;
+    if (m.blocking.beats && m.blocking.beats.length > 0) {
+      for (const b of m.blocking.beats) {
+        beats.push({
+          ...b,
+          id: `${m.id}::${b.id}`,
+          startSec: b.startSec + cursor,
+          endSec: b.endSec + cursor,
+          ...(b.cheatPoint
+            ? {
+                cheatPoint: {
+                  ...b.cheatPoint,
+                  atSec: b.cheatPoint.atSec + cursor
+                }
+              }
+            : {}),
+          ...(b.actorOverrides
+            ? {
+                actorOverrides: b.actorOverrides.map((ov) => ({
+                  ...ov,
+                  id: pid(ov.id)
+                }))
+              }
+            : {}),
+          visibleActorIds: memberActorIds,
+          zone: m.blocking.zone,
+          alertLight: m.blocking.alertLight,
+          sourceShotId: m.id
+        });
+      }
+    } else {
+      const startCam: CameraKeyframe3D = {
+        pos: [...m.blocking.camera.pos] as [number, number, number],
+        target: [...m.blocking.camera.target] as [number, number, number],
+        fov: m.blocking.camera.fov,
+        lensLabel: m.blocking.camera.lensLabel
+      };
+      const endCam: CameraKeyframe3D =
+        m.blocking.endCamera ?? synthesizeLegacyEndCamera(m, m.blocking.camera);
+
+      beats.push({
+        id: `${m.id}::main`,
+        label: {
+          zh: `${m.shotCode} ${m.title.zh}`,
+          en: `${m.shotCode} ${m.title.en}`,
+          ja: `${m.shotCode} ${m.title.ja}`
+        },
+        startSec: cursor,
+        endSec: cursor + m.durationSec,
+        color: SCENE_SLICE_PALETTE[i % SCENE_SLICE_PALETTE.length]!,
+        camera: startCam,
+        endCamera: endCam,
+        rigNote: m.cameraMove,
+        visibleActorIds: memberActorIds,
+        zone: m.blocking.zone,
+        alertLight: m.blocking.alertLight,
+        sourceShotId: m.id
+      });
+    }
+
+    slices.push({
+      shotId: m.id,
+      shotCode: m.shotCode,
+      startSec: cursor,
+      endSec: cursor + m.durationSec,
+      beatStartIndex,
+      beatCount: beats.length - beatStartIndex
+    });
+    cursor += m.durationSec;
+  }
+
+  const first = members[0]!;
+  const total = cursor;
+  const masterShot: StoryboardShot = {
+    id: `scene_master_${scene.id}`,
+    storyNodeId: first.storyNodeId,
+    shotCode: scene.id,
+    chapter: scene.title,
+    title: scene.title,
+    framing: `Scene Previz · ${members.length} shots · ${total.toFixed(1)}s`,
+    cameraMove: scene.logline,
+    durationSec: total,
+    frames: Math.round(total * 24),
+    hasNativeAudio: false,
+    posterSrc: first.posterSrc,
+    videoSrc: first.videoSrc,
+    fallbackVideoSrc: first.fallbackVideoSrc,
+    boundAssetTags: Array.from(tagSet),
+    motionPreset: "oner",
+    blocking: {
+      zone: first.blocking.zone,
+      alertLight: first.blocking.alertLight,
+      camera: {
+        ...first.blocking.camera,
+        pos: [...first.blocking.camera.pos] as [number, number, number],
+        target: [...first.blocking.camera.target] as [number, number, number]
+      },
+      beats,
+      actors: allActors,
+      props: Array.from(propMap.values())
+    }
+  };
+
+  const result = { shot: masterShot, slices };
+  SCENE_MASTER_CACHE.set(scene.id, result);
+  return result;
+}
+
+export function getSceneForShot(shotId: string): StoryboardScene | undefined {
+  return STUDIO_SCENES.find((s) => s.shotIds.includes(shotId));
 }
 
 export function resolveAssetByTag(

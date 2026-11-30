@@ -3,14 +3,17 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
+  buildSceneMasterShot,
   buildShotExportPackage,
   CAST_VISUAL_ASSETS,
+  getSceneForShot,
   getStoryboardShot,
   LOOK_DEV_SWATCHES,
   PROP_VISUAL_ASSETS,
   resolveAssetByTag,
   sampleShotBlockingAtTime,
   SET_VISUAL_ASSETS,
+  STUDIO_SCENES,
   STUDIO_STORYBOARD_SHOTS
 } from "../src/game/production-board.js";
 import {
@@ -547,5 +550,67 @@ describe("Production Studio (Visual Asset Board + Storyboard + Three.js 3D Block
     expect(postBody.decisions.find((d) => d.id === "DEC-01")?.status).toBe("decided");
     expect(postBody.decisions.find((d) => d.id === "DEC-01")?.directorNote).toBe("Locked in Neon");
     expect(postBody.issues.find((i) => i.id === "G0-07")?.status).toBe("keyframes");
+  });
+
+  it("groups 29 shots into 7 scene-first previz units with continuous master timelines", async () => {
+    expect(STUDIO_SCENES.length).toBe(7);
+
+    const flatIds = STUDIO_SCENES.flatMap((s) => s.shotIds);
+    expect(new Set(flatIds).size).toBe(flatIds.length);
+    const expectedIds = STUDIO_STORYBOARD_SHOTS.map((s) => s.id).sort();
+    expect([...flatIds].sort()).toEqual(expectedIds);
+
+    const scn02 = STUDIO_SCENES.find((s) => s.id === "SCN-02")!;
+    const scn02Master = buildSceneMasterShot(scn02);
+    const scn02Sum = scn02.shotIds.reduce((acc, id) => acc + getStoryboardShot(id)!.durationSec, 0);
+    expect(scn02Master.shot.durationSec).toBeCloseTo(scn02Sum, 3);
+    expect(scn02Master.slices.length).toBe(6);
+
+    const scn03 = STUDIO_SCENES.find((s) => s.id === "SCN-03")!;
+    const scn03Master = buildSceneMasterShot(scn03);
+    const elenaSlice = scn03Master.slices.find((sl) => sl.shotId === "shot_elena_arrival")!;
+    const sampled = sampleShotBlockingAtTime(
+      scn03Master.shot,
+      (elenaSlice.startSec + elenaSlice.endSec) / 2
+    );
+    expect(sampled.activeBeat?.sourceShotId).toBe("shot_elena_arrival");
+    expect(sampled.actors.length).toBeGreaterThan(0);
+    for (const actor of sampled.actors) {
+      expect(actor.id.startsWith("shot_elena_arrival::")).toBe(true);
+    }
+
+    expect(getSceneForShot("shot_n4_hannah_tape")?.id).toBe("SCN-05");
+
+    const container = document.getElementById("root")!;
+    const root = createRoot(container);
+
+    await act(async () => {
+      root.render(<App />);
+    });
+
+    await act(async () => {
+      (document.getElementById("btn-lobby-studio") as HTMLButtonElement).click();
+    });
+
+    await act(async () => {
+      (document.getElementById("tab-studio-storyboard") as HTMLButtonElement).click();
+    });
+
+    expect(document.querySelectorAll("[data-scene-id]").length).toBe(7);
+    expect(document.querySelectorAll("[data-storyboard-shot]").length).toBe(29);
+    expect(document.querySelectorAll("[data-scene-group]").length).toBe(7);
+
+    await act(async () => {
+      (document.querySelector('[data-scene-id="SCN-03"]') as HTMLButtonElement).click();
+    });
+    expect(document.querySelectorAll("[data-scene-slice]").length).toBe(7);
+
+    await act(async () => {
+      (document.querySelector('[data-scene-slice="shot_elena_react_strobe"]') as HTMLButtonElement).click();
+    });
+
+    await act(async () => {
+      root.unmount();
+    });
   });
 });

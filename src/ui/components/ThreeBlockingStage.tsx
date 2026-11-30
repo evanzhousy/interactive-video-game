@@ -35,6 +35,10 @@ interface Props {
   cameraOverride?: CameraBlocking3D;
   onChangeCameraOverride?: (shotId: string, nextCam: CameraBlocking3D) => void;
   onCaptureToStoryboard?: (shotId: string, frame: CapturedShotFrame) => void;
+  hideBeatList?: boolean;
+  seekToSec?: number;
+  seekNonce?: number;
+  onPlayheadChange?: (sec: number) => void;
 }
 
 type ViewMode = "orbit" | "top" | "follow" | "pov" | "tour";
@@ -98,7 +102,11 @@ export function ThreeBlockingStage({
   motionPaused,
   cameraOverride,
   onChangeCameraOverride,
-  onCaptureToStoryboard
+  onCaptureToStoryboard,
+  hideBeatList = false,
+  seekToSec,
+  seekNonce,
+  onPlayheadChange
 }: Props) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
@@ -350,6 +358,9 @@ export function ThreeBlockingStage({
       }
 
       const sampled = sampleShotBlockingAtTime(curShot, playheadRef.current, curCam);
+      outpostHandles.alertLight.color.setHex(
+        ALERT_COLORS[sampled.activeBeat?.alertLight ?? curShot.blocking.alertLight]
+      );
       const [cx, cy, cz] = sampled.camera.pos;
       const [tx, ty, tz] = sampled.camera.target;
       const snapAlpha = motionPausedRef.current || isPlayingRef.current ? 1 : 0.18;
@@ -367,7 +378,7 @@ export function ThreeBlockingStage({
         camera.lookAt(lookTarget);
       } else if (viewModeRef.current === "top") {
         camRigGroup.visible = true;
-        const zone = curShot.blocking.zone;
+        const zone = sampled.activeBeat?.zone ?? curShot.blocking.zone;
         const centerX =
           zone === "inner_corridor"
             ? 3.1
@@ -438,7 +449,7 @@ export function ThreeBlockingStage({
       } else {
         camRigGroup.visible = true;
         const { yaw, pitch, distance } = orbitRef.current;
-        const zone = curShot.blocking.zone;
+        const zone = sampled.activeBeat?.zone ?? curShot.blocking.zone;
         if (zone === "inner_corridor") {
           desiredTarget.set(3.4, 1.2, 0.2);
         } else if (zone === "helipad") {
@@ -531,7 +542,10 @@ export function ThreeBlockingStage({
     if (!dynamicGroup || !camRigGroup || !outpostHandles) return;
 
     playheadRef.current = playheadSec;
-    outpostHandles.alertLight.color.setHex(ALERT_COLORS[shot.blocking.alertLight]);
+    const sampledForAlert = sampleShotBlockingAtTime(shot, playheadSec, effectiveCam);
+    outpostHandles.alertLight.color.setHex(
+      ALERT_COLORS[sampledForAlert.activeBeat?.alertLight ?? shot.blocking.alertLight]
+    );
     rebuildShotBlockingRig(dynamicGroup, camRigGroup, shot, renderMode, effectiveCam, {
       timeSec: playheadSec,
       showCamPath,
@@ -541,6 +555,13 @@ export function ThreeBlockingStage({
     outpostHandles.applyRenderMode(renderMode);
   }, [shot, renderMode, effectiveCam, playheadSec, showCamPath, showFovCone, showActors]);
 
+  const onPlayheadChangeRef = useRef(onPlayheadChange);
+  onPlayheadChangeRef.current = onPlayheadChange;
+
+  useEffect(() => {
+    onPlayheadChangeRef.current?.(playheadSec);
+  }, [playheadSec]);
+
   const handleScrubTime = (nextSec: number) => {
     const clamped = Math.max(0, Math.min(shot.durationSec, nextSec));
     setIsPlaying(false);
@@ -548,6 +569,12 @@ export function ThreeBlockingStage({
     playheadRef.current = clamped;
     setPlayheadSec(clamped);
   };
+
+  useEffect(() => {
+    if (seekNonce === undefined || seekToSec === undefined || seekNonce <= 0) return;
+    handleScrubTime(seekToSec);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seekNonce, seekToSec]);
 
   const handleTogglePlay = () => {
     if (isPlaying) {
@@ -914,27 +941,29 @@ export function ThreeBlockingStage({
 
         {shot.blocking.beats && shot.blocking.beats.length > 0 ? (
           <div className="three-beat-strip">
-            <div className="three-beat-pills">
-              {shot.blocking.beats.map((beat, idx) => {
-                const isActive = sampledFrame.activeBeatIndex === idx;
-                return (
-                  <button
-                    key={beat.id}
-                    type="button"
-                    data-beat-id={beat.id}
-                    className={`three-beat-pill ${isActive ? "active" : ""}`}
-                    style={{ borderColor: beat.color }}
-                    onClick={() => handleScrubTime(beat.startSec)}
-                  >
-                    <span className="three-beat-dot" style={{ backgroundColor: beat.color }} />
-                    <span>{tl(beat.label, lang)}</span>
-                    <span className="three-beat-span">
-                      {(beat.endSec - beat.startSec).toFixed(0)}s
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            {!hideBeatList ? (
+              <div className="three-beat-pills">
+                {shot.blocking.beats.map((beat, idx) => {
+                  const isActive = sampledFrame.activeBeatIndex === idx;
+                  return (
+                    <button
+                      key={beat.id}
+                      type="button"
+                      data-beat-id={beat.id}
+                      className={`three-beat-pill ${isActive ? "active" : ""}`}
+                      style={{ borderColor: beat.color }}
+                      onClick={() => handleScrubTime(beat.startSec)}
+                    >
+                      <span className="three-beat-dot" style={{ backgroundColor: beat.color }} />
+                      <span>{tl(beat.label, lang)}</span>
+                      <span className="three-beat-span">
+                        {(beat.endSec - beat.startSec).toFixed(0)}s
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
             {sampledFrame.activeBeat ? (
               <div className="three-beat-note">
                 <span>
