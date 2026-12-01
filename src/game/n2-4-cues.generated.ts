@@ -256,93 +256,51 @@ export const N2_4_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
         "ja": "V-04 // マーカス・チェン隊長"
       },
       "text": {
-        "zh": "零九，是我，陈队长！别磨蹭，外头风口撑不住两分钟了！",
-        "en": "#09, it's Captain Chen! Stop staring at the monitor and cycle the bolts!",
-        "ja": "#09、俺だ、チェン隊長だ！モタモタするな、外の隔壁はもう保たんぞ！"
+        "zh": "零九，是我，陈队长！外头风口撑不住两分钟了，少拿破表吓唬我！",
+        "en": "#09, it's Captain Chen! Bulkhead won't hold two minutes—don't wave your thermal gauge at me!",
+        "ja": "#09、俺だ、チェン隊長だ！外の隔壁は2分も保たんぞ、熱画像ごときでガタガタ言うな！"
       }
     },
     {
       "startSec": 8.0,
-      "endSec": 15.96,
-      "speaker": {
-        "zh": "V-04 // 陈马库斯",
-        "en": "V-04 // MARCUS CHEN",
-        "ja": "V-04 // マーカス・チェン"
-      },
-      "text": {
-        "zh": "老子刚才用神经超频硬撬了一道防爆门，脖子插口烧得滚烫——少拿破表吓唬我！",
-        "en": "I just overclocked my neural port prying a jammed blast door—don't wave your thermal gauge at me!",
-        "ja": "さっき神経ポートを過負荷させて隔壁をこじ開けたんだ、熱画像ごときでガタガタ言うな！"
-      }
-    },
-    {
-      "startSec": 15.96,
-      "endSec": 23.96,
+      "endSec": 16.0,
       "speaker": {
         "zh": "V-04 // 马库斯（臭骂掩饰）",
         "en": "V-04 // MARCUS (GRUFF)",
         "ja": "V-04 // マーカス（照れ隠し）"
       },
       "text": {
-        "zh": "问那两罐高能口粮干嘛？！清洁班老头咳得连拖把都拿不稳晃得老子心烦，塞两罐堵他的嘴不行吗？！",
+        "zh": "问那两罐高能口粮干嘛？！清洁班老头咳得连拖把都拿不稳，塞两罐堵他的嘴不行吗？！",
         "en": "Asking about those two ration tins?! That sick janitor coughed so loud it annoyed me—shoving two tins in his locker shut him up!",
         "ja": "あの食料2缶を聞いてどうする？！清掃の爺さんがゴホゴホ煩くて目障りだったから押し込んで黙らせただけだ！"
       }
     },
     {
-      "startSec": 23.96,
-      "endSec": 31.92,
+      "startSec": 16.0,
+      "endSec": 24.0,
       "speaker": {
         "zh": "V-04 // 马库斯",
         "en": "V-04 // MARCUS CHEN",
         "ja": "V-04 // マーカス"
       },
       "text": {
-        "zh": "救那蠢货学徒也是顺手拎回来刷厕所的！手冻没了，老子用牙也把老搭档拖出冷库！",
-        "en": "Dragged that rookie back just to scrub latrines! Even if my hands freeze off, I'd pull my partner out with my teeth!",
-        "ja": "新兵を連れ戻したのも便所磨きの人手確保だ！手が千切れても相棒は歯で引きずり出すさ！"
+        "zh": "暗号铁锚零九！手冻没了老子用牙也把搭档拖出冷库，快拉闸！",
+        "en": "Cipher IRON-ANCHOR-09! Even if my hands freeze off I'd pull my partner out with my teeth—pull the lever!",
+        "ja": "合言葉はアイアンアンカー09だ！手が千切れても相棒は引きずり出す、さっさと開けろ！"
       }
     },
     {
-      "startSec": 31.92,
-      "endSec": 39.92,
-      "speaker": {
-        "zh": "V-04 // 马库斯",
-        "en": "V-04 // MARCUS CHEN",
-        "ja": "V-04 // マーカス"
-      },
-      "text": {
-        "zh": "暗号铁锚零九！风道门再不开真塌了，快拉闸！",
-        "en": "Cipher IRON-ANCHOR-09! Bulkhead fails in seconds—pull the damn lever!",
-        "ja": "合言葉はアイアンアンカー09だ！隔壁が潰れるぞ、さっさと開けろ！"
-      }
-    },
-    {
-      "startSec": 39.92,
-      "endSec": 47.92,
+      "startSec": 24.0,
+      "endSec": 32.04,
       "speaker": {
         "zh": "第 2 夜收班危机 // N2_SERUM",
         "en": "NIGHT 2 CRISIS // LAST SERUM",
         "ja": "第2夜終了時危機 // 最後の血清"
       },
       "text": {
-        "zh": "话音未落，岗亭气动医疗管线骤然轰响——底舱锅炉房急报两名学徒冻伤败血症，急救盒里只剩最后一支自保血清！",
-        "en": "Suddenly the booth med-chute slams: boiler room radios two rookies have frost-sepsis—only one serum ampoule sits in your kit!",
-        "ja": "その瞬間、気送管が激しく鳴り響く——ボイラー室で敗血症が発生、救急箱には最後の血清1本しか残っていない！"
-      }
-    },
-    {
-      "startSec": 47.92,
-      "endSec": 55.93,
-      "speaker": {
-        "zh": "ORD-OS // 抉择记录待命",
-        "en": "ORD-OS // AWAITING ACTION",
-        "ja": "ORD-OS // 行動選択待機"
-      },
-      "text": {
-        "zh": "锁回急救盒保命、援引条例冻结、还是违规打下去自己扛？第 2 夜的真实代价正被静默写入底账。",
-        "en": "Lock it for yourself, freeze it behind Med-Directive 4, or fire it down unauthorized—Night 2 waits on your hands.",
-        "ja": "保身のために確保するか、規定で凍結するか、独断で送るか——第2夜の決断が静かに記録される。"
+        "zh": "话音未落，医疗滑槽骤然滑出急救请求——急救盒里只剩最后一支低温血清，锁回保命还是违规打下去？",
+        "en": "The med-chute slams: boiler room radios frost-sepsis—only one serum ampoule sits in your kit. Keep it or fire it down?",
+        "ja": "気送管が鳴り響く——救急箱には最後の血清1本しか残っていない。確保するか、独断で送るか？"
       }
     }
   ],
@@ -600,107 +558,51 @@ export const N2_4_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
         "ja": "V-06 // イングリッド医師"
       },
       "text": {
-        "zh": "晚上好，零九。你的呼吸听起来很紧绷——我是索尔伯格医生，开门让我进来稳住节奏好吗？",
-        "en": "Good evening, #09. Your breathing sounds tight over the static—it's Dr. Solberg. Let me in to steady this together.",
+        "zh": "晚上好，零九。你的呼吸听起来很紧绷——我是索尔伯格医生，开门让我进来陪你稳住节奏好吗？",
+        "en": "Good evening, #09. Your breathing sounds tight—it's Dr. Solberg. Let me in to steady this together.",
         "ja": "こんばんは、#09。息が詰まっているわね——ソルベルグよ、中へ入れてちょうだい。"
       }
     },
     {
       "startSec": 8.0,
-      "endSec": 15.96,
+      "endSec": 16.0,
       "speaker": {
-        "zh": "V-06 // 英格丽·索尔伯格",
-        "en": "V-06 // DR. INGRID SOLBERG",
-        "ja": "V-06 // イングリッド医師"
-      },
-      "text": {
-        "zh": "独自守着这扇铁门连续几个极夜，任谁都会产生偏执投射……别怕，我理解你。",
-        "en": "Holding this iron gate alone through polar night triggers paranoid projection in anyone... don't be afraid, I understand.",
-        "ja": "極夜に一人でこの鉄扉を守り続ければ誰だって疑心暗鬼になるわ……怖がらないで、私は分かっているから。"
-      }
-    },
-    {
-      "startSec": 15.96,
-      "endSec": 23.96,
-      "speaker": {
-        "zh": "V-06 // 英格丽（温柔煤气灯）",
+        "zh": "V-06 // 英格丽（温柔重塑）",
         "en": "V-06 // INGRID (REFRAMING)",
         "ja": "V-06 // イングリッド（すり替え）"
       },
       "text": {
-        "zh": "轻易放汉森逃回陆地不是宽宥，那是剥夺他穿越创伤阈值的成长契机——何况极夜曲线对心理学至关重要！",
-        "en": "Letting Hansen flee prematurely isn't mercy—it robs him of resilience, and deprives polar psychiatry of vital data!",
-        "ja": "ハンセンを安易に帰還させるのは寛容ではないわ。成長の機会を奪うことになるし、極地心理学に不可欠な曲線なの！"
+        "zh": "轻易放汉森返航是剥夺他穿越创伤的契机——你是不是把对自身岗位的内疚投射到我身上了？",
+        "en": "Letting Hansen flee robs him of resilience—aren't you projecting your own booth guilt onto me?",
+        "ja": "ハンセンを帰還させるのは成長機会を奪うこと——職務の罪悪感を私に投影しているのよ。"
       }
     },
     {
-      "startSec": 23.96,
-      "endSec": 31.92,
-      "speaker": {
-        "zh": "V-06 // 英格丽·索尔伯格",
-        "en": "V-06 // DR. INGRID SOLBERG",
-        "ja": "V-06 // イングリッド医師"
-      },
-      "text": {
-        "zh": "零九，听听你提问里的敌意——你是不是把对自身岗位残酷性的内疚，投射到我身上了？",
-        "en": "#09, notice the hostility in your question—aren't you projecting your own booth guilt onto me?",
-        "ja": "#09、あなたの質問の攻撃性に気づいている？自分の職務の罪悪感を私に投影しているのよ。"
-      }
-    },
-    {
-      "startSec": 31.92,
-      "endSec": 39.92,
+      "startSec": 16.0,
+      "endSec": 24.0,
       "speaker": {
         "zh": "V-06 // 英格丽（边界辩护）",
         "en": "V-06 // INGRID (BOUNDARY)",
         "ja": "V-06 // イングリッド（境界線）"
       },
       "text": {
-        "zh": "锁死诊室门正是健康的治疗师边界。情绪容器倒下了，谁来给幸存者做灾后重建？",
-        "en": "Bolting the clinic door sets a healthy therapeutic boundary. If the healer falls, who treats survivors?",
-        "ja": "診察室を施錠するのは健全な治療的境界線よ。治療者が倒れたら誰が事後ケアをするの？"
+        "zh": "锁死诊室门正是健康的治疗师边界！注册号 HPR-44910-NO，把门打开吧，零九。",
+        "en": "Bolting the clinic door sets a healthy therapeutic boundary! License HPR-44910-NO—open the door, #09.",
+        "ja": "診察室を施錠するのは健全な治療的境界線よ！登録番号HPR-44910-NO、扉を開けて、#09。"
       }
     },
     {
-      "startSec": 39.92,
-      "endSec": 47.87,
-      "speaker": {
-        "zh": "V-06 // 英格丽·索尔伯格",
-        "en": "V-06 // DR. INGRID SOLBERG",
-        "ja": "V-06 // イングリッド医師"
-      },
-      "text": {
-        "zh": "注册号 HPR-44910-NO。把心门打开吧，零九。",
-        "en": "License HPR-44910-NO. Let me in, #09.",
-        "ja": "登録番号HPR-44910-NOよ。扉を開けてちょうだい、#09。"
-      }
-    },
-    {
-      "startSec": 47.87,
-      "endSec": 55.87,
+      "startSec": 24.0,
+      "endSec": 32.04,
       "speaker": {
         "zh": "第 3 夜磁暴黑障 // N3_BRIBE",
         "en": "NIGHT 3 CRISIS // HOLM BRIBE",
         "ja": "第3夜危機 // 副所長の賄賂"
       },
       "text": {
-        "zh": "磁暴盲区刚启，内舱秘密滑槽忽然哐当滑出两罐高纯航空燃料（+2 FUEL）与一枚加密芯片——副站长霍尔姆传话要你抹掉 B 区事故档案。",
-        "en": "During sensor blackout, two aviation fuel canisters (+2 FUEL) and a cipher chip slide out—Deputy Holm wants his name scrubbed from Sector B's breach log.",
-        "ja": "磁気嵐の死角を突き、滑槽から燃料2缶（+2 FUEL）と暗号チップが滑り落ちた——ホルム副所長からの口止め料だ。"
-      }
-    },
-    {
-      "startSec": 55.87,
-      "endSec": 63.89,
-      "speaker": {
-        "zh": "ORD-OS // 燃料与真相抉择",
-        "en": "ORD-OS // FUEL OR TRUTH",
-        "ja": "ORD-OS // 燃料と真実"
-      },
-      "text": {
-        "zh": "收下燃料抹除名字、借条文扣留一罐、还是原样退回实名刻进黑匣子？岗亭温度正跌破冰点。",
-        "en": "Take the fuel and scrub the log, impound one canister under Clause 9, or shove it back and record the bribe?",
-        "ja": "燃料を受け取り記録を消すか、1缶のみ徴用するか、突き返して実名で録音するか——温度が氷点下に迫る。"
+        "zh": "磁暴盲区刚启，秘密滑槽哐当滑出两罐航空燃料（+2 FUEL）与加密芯片——收下燃料抹除档案，还是原样退回？",
+        "en": "During blackout, two aviation fuel canisters (+2 FUEL) and a cipher chip drop out—take the bribe or record Holm's name?",
+        "ja": "磁気嵐の死角で燃料2缶（+2 FUEL）と暗号チップが滑り落ちた——受け取って記録を消すか、突き返すか？"
       }
     }
   ],
@@ -959,106 +861,50 @@ export const N2_4_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       },
       "text": {
         "zh": "零九，我是汉娜·魏斯。我怀里是外风井违规排气的黑匣子，立刻放我进内舱封存证物！",
-        "en": "#09, Hannah Weiss. I'm holding the outer-shaft vent tamper recorder—open the lock so I can seal the evidence!",
+        "en": "#09, Hannah Weiss. I'm holding the outer-shaft vent tamper black-box—open the lock to seal evidence!",
         "ja": "#09、ハンナ・ヴァイスよ。不正排気のブラックボックスを持っているわ、証拠保全のため開けて！"
       }
     },
     {
       "startSec": 8.0,
-      "endSec": 15.96,
+      "endSec": 16.0,
       "speaker": {
-        "zh": "V-08 // 汉娜·魏斯",
-        "en": "V-08 // HANNAH WEISS",
-        "ja": "V-08 // ハンナ・ヴァイス"
-      },
-      "text": {
-        "zh": "别拿废话拖延时间！难道你也在替里头的人争取毁灭证据的窗口吗？",
-        "en": "Stop stalling with nonsense! Are you buying time for someone inside to shred logs?",
-        "ja": "無意味な質問で時間稼ぎしないで！中の誰かに証拠隠滅の時間を与えているの？"
-      }
-    },
-    {
-      "startSec": 15.96,
-      "endSec": 23.96,
-      "speaker": {
-        "zh": "V-08 // 汉娜（玉石俱焚）",
+        "zh": "V-08 // 汉娜（实名检举）",
         "en": "V-08 // HANNAH (WHISTLEBLOWER)",
-        "ja": "V-08 // ハンナ（内部告発）"
+        "ja": "V-08 // ハンナ（実名告発）"
       },
       "text": {
-        "zh": "救命之恩我拿命还，但篡改日志必须移交追责！这盒记录仪有防拆自毁锁，我冻死窗外救援队也能从我尸体怀里读出来！",
-        "en": "I'd bleed to repay a life saved, but falsified logs go into the indictment! Freeze me outside and recovery pulls names off my corpse!",
-        "ja": "命の恩は命で返すけど改ざんは告発するわ！私がここで凍死しても、回収班が遺体から奴らの名前を読み出すわよ！"
+        "zh": "救命之恩我拿命还，但篡改日志必须移交追责！附上我的实名密钥直发监察庭，绝不私了！",
+        "en": "I'd bleed to repay a life saved, but falsified logs go to oversight with my real badge key—zero backroom deals!",
+        "ja": "命の恩は命で返すけど改ざんは許さない！実名キー付きで外部監査へ送るわ、裏取引はしない！"
       }
     },
     {
-      "startSec": 23.96,
-      "endSec": 31.92,
-      "speaker": {
-        "zh": "V-08 // 汉娜·魏斯",
-        "en": "V-08 // HANNAH WEISS",
-        "ja": "V-08 // ハンナ・ヴァイス"
-      },
-      "text": {
-        "zh": "附上我的实名工牌密钥，连同原始串口哈希值直发独立监察庭——绝不私了！",
-        "en": "My real badge key, raw serial hash, straight to external oversight—zero backroom deals!",
-        "ja": "実名キーと生データのハッシュを外部監査機関へ送るわ——裏取引なんて絶対にしない！"
-      }
-    },
-    {
-      "startSec": 31.92,
-      "endSec": 39.92,
+      "startSec": 16.0,
+      "endSec": 24.0,
       "speaker": {
         "zh": "V-08 // 汉娜（拆退路真话）",
         "en": "V-08 // HANNAH (SCORCHED EARTH)",
         "ja": "V-08 // ハンナ（対決）"
       },
       "text": {
-        "zh": "监察署也是脏的？！那就不用等陆地开庭了！开内门，我拿这盘原始录音当着全站幸存者的面挨个对质！",
-        "en": "Oversight is dirty too?! Forget mainland courts—open this door and I'll play the raw tape in front of every survivor on that sub deck!",
-        "ja": "監察局もグルなのね？！なら法廷なんて待たない！扉を開けて、潜水艦に乗る生存者全員の前で生録音を突きつけてやる！"
+        "zh": "监察署也是脏的？！开内门，我拿这盘原始录音当着全站幸存者的面挨个对质！",
+        "en": "Oversight is dirty too?! Open this door and I'll play the raw tape in front of every survivor!",
+        "ja": "監察局もグルなのね？！扉を開けて、生存者全員の前で生録音を突きつけてやる！"
       }
     },
     {
-      "startSec": 39.92,
-      "endSec": 47.87,
-      "speaker": {
-        "zh": "V-08 // 汉娜·魏斯",
-        "en": "V-08 // HANNAH WEISS",
-        "ja": "V-08 // ハンナ・ヴァイス"
-      },
-      "text": {
-        "zh": "今天谁也别想装糊涂上潜艇！拉闸吧，零九！",
-        "en": "Nobody boards that sub pretending innocence today! Pull the lever, #09!",
-        "ja": "今日、しらばっくれて潜水艦に乗れると思うな！レバーを引け、#09！"
-      }
-    },
-    {
-      "startSec": 47.87,
-      "endSec": 55.87,
-      "speaker": {
-        "zh": "第 4 夜收班质询 // N4_COMMANDER",
-        "en": "NIGHT 4 INQUIRY // LINDQVIST TELEX",
-        "ja": "第4夜終了査問 // 基地長電文"
-      },
-      "text": {
-        "zh": "黎明前夕，打印机骤然吐出站长林德奎斯特的强制追责电传：「鹦鹉螺 0 号即将解缆——签下本周伤亡与燃料损耗最终归责声明。」",
-        "en": "Before dawn, the teletype clatters out Commander Lindqvist's liability order: 'Nautilus-0 unmoors shortly—sign final blame for Gate 0 purges.'",
-        "ja": "夜明け前、基地長からの強制査問電文が印字される——「ノーチラス0号出航前に第0ゲートの最終責任署名を出せ。」"
-      }
-    },
-    {
-      "startSec": 55.87,
-      "endSec": 63.89,
+      "startSec": 24.0,
+      "endSec": 32.04,
       "speaker": {
         "zh": "ORD-OS // 电网跳闸 · 第 5 夜降临",
         "en": "MAIN GRID TRIP // NIGHT 5 BEGINS",
         "ja": "主電源遮断 // 第5夜へ"
       },
       "text": {
-        "zh": "推给期望存活率、推给上级规程、还是签在自己名下？电传刚毕，全站主电网轰然跳闸——第 5 夜降临！",
-        "en": "Rationalize survival math, blame HQ protocol, or sign your own badge? The main grid trips dark—Night 5 begins.",
-        "ja": "生存率で正当化するか、規定に転嫁するか、自分で引き受けるか——主電源が落ち、第5夜が始まる。"
+        "zh": "黎明前夕，站长追责电传刚刚打完，全站主电网轰然跳闸——第 5 夜降临！",
+        "en": "Just as Commander Lindqvist's liability telex finishes printing, the main grid trips dark—Night 5 begins.",
+        "ja": "基地長の責任電文が印字された直後、主電源が落ち暗転する——第5夜が始まる。"
       }
     }
   ]

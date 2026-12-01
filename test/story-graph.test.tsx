@@ -67,7 +67,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       expect(node.fallbackVideoSrc.startsWith("https://")).toBe(true);
     }
 
-    // Episode 0 v2 continuous master (MiniMax-H3 06:26 = 386s): zero mimic spoilers in prologue_01/02, big tape reveal in prologue_03
+    // Episode 0 v2 + C-tier Oner master (372s): zero mimic spoilers in prologue_01/02, big tape reveal in prologue_03
     expect(getStoryNode("prologue_01")!.clips?.length).toBe(6);
     expect(getStoryNode("prologue_02")!.clips?.length).toBe(2);
     expect(getStoryNode("prologue_03")!.clips?.length).toBe(3);
@@ -78,7 +78,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
         (getStoryNode(pid)!.clips ?? []).reduce((clipSum, c) => clipSum + (c.durationSec ?? 0), 0),
       0
     );
-    expect(ep0TotalSec).toBe(386);
+    expect(ep0TotalSec).toBe(372);
     const a2cCues = JSON.stringify(
       getStoryNode("prologue_01")!.clips?.find((c) => c.id === "ep0_sc00a2_canteen_crew")?.subtitleCues ?? []
     );
@@ -116,7 +116,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     expect(getStoryNode("ending_dawn_break")!.clips?.length).toBe(2);
     expect(getStoryNode("n1_leo_react_toolbox")).toBeDefined();
 
-    // Stage 1 Night 1 MiniMax-H3 master (14 reels = 412s): R2 URLs, local posters, subtitleCues, and speaking vs SFX flags
+    // Stage 1 Night 1 MiniMax-H3 master (14 reels = 388s): R2 URLs, local posters, subtitleCues, and speaking vs SFX flags
     const n1MovieNodeIds = [
       "n1_elena_arrival",
       "n1_elena_react_intercom",
@@ -130,7 +130,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     ] as const;
     const n1Clips = n1MovieNodeIds.flatMap((nid) => getStoryNode(nid)!.clips ?? []);
     expect(n1Clips.length).toBe(14);
-    expect(n1Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(412);
+    expect(n1Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(388);
     for (const seg of n1Clips) {
       expect(seg.videoSrc.startsWith(`${N1_MEDIA_BASE_URL}/`)).toBe(true);
       expect(seg.posterSrc).toBe(`./portraits/story/n1/posters/${seg.id}.jpg`);
@@ -143,7 +143,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     expect(n1LeoArrivalCues).toContain("姜茶");
     expect(n1LeoArrivalCues).toContain("转正");
 
-    // Stage 2 Nights 2-4 MiniMax-H3 master (12 reels = 592s): 6 nodes x 2-clip (flashback isLipSync:false + gate speech isLipSync:true)
+    // Stage 2 Nights 2-4 MiniMax-H3 master (12 reels = 504s): 6 nodes x 2-clip (flashback isLipSync:false + gate speech isLipSync:true)
     const n24MovieNodeIds = [
       "n2_arthur_standoff",
       "n2_marcus_clash",
@@ -160,7 +160,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       return node.clips!;
     });
     expect(n24Clips.length).toBe(12);
-    expect(n24Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(592);
+    expect(n24Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(504);
     for (const seg of n24Clips) {
       expect(seg.videoSrc.startsWith(`${N2_4_MEDIA_BASE_URL}/`)).toBe(true);
       expect(seg.posterSrc).toBe(`./portraits/story/n2-4/posters/${seg.id}.jpg`);
@@ -168,7 +168,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
       expect(seg.subtitleCues?.length ?? 0).toBeGreaterThan(0);
     }
 
-    // Stage 3 Night 5 + 4 Endings MiniMax-H3 master (11 reels = 432s): 3-clip n5_final_mirror + 4 x 2-clip endings
+    // Stage 3 Night 5 + 4 Endings MiniMax-H3 master (11 reels = 424s): 3-clip n5_final_mirror + 4 x 2-clip endings
     expect(getStoryNode("n5_final_mirror")!.clips?.length).toBe(3);
     const n5EndingNodeIds = [
       "ending_dawn_break",
@@ -181,7 +181,7 @@ describe("Interactive Movie Story Graph & Flowchart Persistence", () => {
     }
     const n5Clips = ["n5_final_mirror", ...n5EndingNodeIds].flatMap((nid) => getStoryNode(nid)!.clips ?? []);
     expect(n5Clips.length).toBe(11);
-    expect(n5Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(432);
+    expect(n5Clips.reduce((sum, c) => sum + (c.durationSec ?? 0), 0)).toBe(424);
     for (const seg of n5Clips) {
       expect(seg.videoSrc.startsWith(`${N5_MEDIA_BASE_URL}/`)).toBe(true);
       expect(seg.posterSrc).toBe(`./portraits/story/n5/posters/${seg.id}.jpg`);

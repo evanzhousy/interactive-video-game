@@ -177,30 +177,16 @@ export const N5_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
     },
     {
       "startSec": 16.0,
-      "endSec": 23.96,
-      "speaker": {
-        "zh": "窗外替身 #09",
-        "en": "DOUBLE #09",
-        "ja": "窓外の影 #09"
-      },
-      "text": {
-        "zh": "「烧掉我、把席位让给我、还是打开门迎我进去？伸手拉闸吧。」",
-        "en": "\"Burn me, yield your seat to me, or unlatch the hydraulic door? Reach for the lever.\"",
-        "ja": "「私を焼くか、席を譲るか、それとも扉を開けて迎え入れるか？レバーに手を伸ばせ。」"
-      }
-    },
-    {
-      "startSec": 23.96,
-      "endSec": 32.02,
+      "endSec": 24.06,
       "speaker": {
         "zh": "抉择时刻 // 拉响最终闸门",
         "en": "FINAL CHOICE // PULL THE LEVER",
         "ja": "最後の決断 // レバーを引け"
       },
       "text": {
-        "zh": "你的手指悬在冰冷的钢制总闸上方——最后一夜的裁决，将决定谁被标为「人类」。",
-        "en": "Your hand hovers over cold steel—this final lever decides who ORD-OS marks HUMAN.",
-        "ja": "冷たい鋼のレバーに手が伸びる——最後の裁定が、誰を「人間」とするかを決める。"
+        "zh": "「烧掉我、把席位让给我，还是打开门迎我进去？伸手拉闸吧。」",
+        "en": "\"Burn me, yield your seat to me, or unlatch the hydraulic door? Reach for the lever.\"",
+        "ja": "「私を焼くか、席を譲るか、それとも扉を開けて迎え入れるか？レバーに手を伸ばせ。」"
       }
     }
   ],

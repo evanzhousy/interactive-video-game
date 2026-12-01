@@ -65,20 +65,6 @@ export const N1_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       "startSec": 0.0,
       "endSec": 8.0,
       "speaker": {
-        "zh": "第 1 夜 00:12 // 0号闸外防爆窗",
-        "en": "NIGHT 01 · 00:12 // GATE 0 GLASS",
-        "ja": "第1夜 00:12 // 第0関門防爆窓"
-      },
-      "text": {
-        "zh": "第 1 夜凌晨，暴雪扯裂外环供暖管线。防爆窗外骤然响起三记急促拍窗声——",
-        "en": "Night 1, 00:12: heating lines rupture in the Outer Ring. Three desperate knocks slam against Gate 0's blast glass—",
-        "ja": "第1夜00:12、外環の暖房管が破裂。吹雪の中から防爆窓を激しく叩く音が響く——"
-      }
-    },
-    {
-      "startSec": 8.0,
-      "endSec": 15.96,
-      "speaker": {
         "zh": "V-01 // 艾琳娜·万斯医生",
         "en": "V-01 // DR. ELENA VANCE",
         "ja": "V-01 // エレナ・ヴァンス医師"
@@ -90,59 +76,31 @@ export const N1_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       }
     },
     {
+      "startSec": 8.0,
+      "endSec": 15.96,
+      "speaker": {
+        "zh": "V-01 // 艾琳娜·万斯医生",
+        "en": "V-01 // DR. ELENA VANCE",
+        "ja": "V-01 // エレナ・ヴァンス医師"
+      },
+      "text": {
+        "zh": "外头已经跌破零下三十度！B区走廊全疯了，再不开门我就冻死在这儿了！",
+        "en": "It's past minus thirty out here! Sector B went insane—open the door or I'll freeze at your glass!",
+        "ja": "外はもう氷点下三十度よ！B区画は壊滅したわ、開けないとここで凍死する！"
+      }
+    },
+    {
       "startSec": 15.96,
-      "endSec": 23.92,
+      "endSec": 24.04,
       "speaker": {
         "zh": "V-01 // 艾琳娜·万斯医生",
         "en": "V-01 // DR. ELENA VANCE",
         "ja": "V-01 // エレナ・ヴァンス医師"
       },
       "text": {
-        "zh": "外头已经跌破零下三十度！再不开门放我进去，我就冻死在这儿了！",
-        "en": "It's dropping past minus thirty out here! Open the door or I'll freeze to death at your glass!",
-        "ja": "外はもう氷点下三十度よ！早く開けないとこの扉の前で凍死するわ！"
-      }
-    },
-    {
-      "startSec": 23.92,
-      "endSec": 31.87,
-      "speaker": {
-        "zh": "V-01 // 艾琳娜·万斯医生",
-        "en": "V-01 // DR. ELENA VANCE",
-        "ja": "V-01 // エレナ・ヴァンス医師"
-      },
-      "text": {
-        "zh": "B区走廊全疯了，背后通风口有东西在靠近！",
-        "en": "Sector B went insane—there's something moving near the vents right behind me!",
-        "ja": "B区画の通路は壊滅したの、後ろの換気口から何かが近づいてるわ！"
-      }
-    },
-    {
-      "startSec": 31.87,
-      "endSec": 39.83,
-      "speaker": {
-        "zh": "V-01 // 艾琳娜·万斯医生",
-        "en": "V-01 // DR. ELENA VANCE",
-        "ja": "V-01 // エレナ・ヴァンス医師"
-      },
-      "text": {
-        "zh": "工号 MED-0419！站里三十个伤员只有我能主刀，别在那儿发愣！",
-        "en": "Badge MED-0419! Thirty patients inside only have me to operate—stop staring!",
-        "ja": "職員番号 MED-0419！基地の負傷者三十人を執刀できるのは私だけよ、突っ立ってないで！"
-      }
-    },
-    {
-      "startSec": 39.83,
-      "endSec": 47.91,
-      "speaker": {
-        "zh": "V-01 // 艾琳娜·万斯医生",
-        "en": "V-01 // DR. ELENA VANCE",
-        "ja": "V-01 // エレナ・ヴァンス医師"
-      },
-      "text": {
-        "zh": "值班员，别让我再说一遍——立刻把零号气密闸打开！",
-        "en": "Officer, don't make me repeat myself—cycle Gate Zero's airlock NOW!",
-        "ja": "検疫官、二度言わせないで——今すぐ第0エアロックを開けなさい！"
+        "zh": "工号 MED-0419！站里三十个伤员只有我能主刀，立刻把零号气密闸打开！",
+        "en": "Badge MED-0419! Thirty patients inside only have me to operate—cycle Gate Zero's airlock NOW!",
+        "ja": "職員番号 MED-0419！三十人を執刀できるのは私だけよ、今すぐ第0エアロックを開けなさい！"
       }
     }
   ],
@@ -384,8 +342,8 @@ export const N1_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       "endSec": 8.0,
       "speaker": {
         "zh": "第 1 夜裁决 // 启动 1,100°C 高温净化",
-        "en": "VERDICT // THERMAL PURGE",
-        "ja": "裁定 // 高温焼却起動"
+        "en": "VERDICT // 1,100C THERMAL PURGE",
+        "ja": "裁定 // 1,100°C 高温焼却起動"
       },
       "text": {
         "zh": "你拉下净化总闸。隔离舱双门锁死，头顶高压燃料喷嘴骤然点火！",
@@ -417,8 +375,8 @@ export const N1_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       },
       "text": {
         "zh": "喷嘴切断，余烬在焦黑钢壁上噼啪作响，排烟扇嗡鸣启动。",
-        "en": "Jets cut out; embers tick against blackened steel as exhaust fans spin up.",
-        "ja": "炎が収まり、焦げた鋼壁が熱で軋む中、排煙ファンが唸りを上げる。"
+        "en": "Jets cut out; embers tick against heat-darkened steel as exhaust fans spin up.",
+        "ja": "炎が収まり、黒ずんだ鋼壁が熱で軋む中、排煙ファンが唸りを上げる。"
       }
     }
   ],

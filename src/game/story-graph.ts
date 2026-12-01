@@ -188,9 +188,9 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 46,
+        durationSec: 24,
         subtitleCues: EP0_SUBTITLE_CUES.ep0_sc00a1_arrival,
-        badge: { zh: "SC-00A-1 · 末班降落 (00:46)", en: "SC-00A-1 · ARRIVAL (00:46)", ja: "SC-00A-1 · 到着 (00:46)" },
+        badge: { zh: "SC-00A-1 · 末班降落 (00:24)", en: "SC-00A-1 · ARRIVAL (00:24)", ja: "SC-00A-1 · 到着 (00:24)" },
         speaker: {
           zh: "字幕卡 // 2036.10.14",
           en: "TITLE CARD // OCT 14, 2036",
@@ -492,7 +492,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         isLipSync: false,
         durationSec: 18,
         subtitleCues: EP0_SUBTITLE_CUES.ep0_empty_booth,
-        badge: { zh: "SC-00C-1 · 断铅越权面板 (00:16)", en: "SC-00C-1 · SNIPPED SEAL (00:16)", ja: "SC-00C-1 · 鉛封切断 (00:16)" },
+        badge: { zh: "SC-00C-1 · 断铅越权面板 (00:24)", en: "SC-00C-1 · SNIPPED SEAL (00:24)", ja: "SC-00C-1 · 鉛封切断 (00:24)" },
         speaker: {
           zh: "第 17 天 07:00 // 手动越权面板特写",
           en: "DAY 17 · 07:00 // OVERRIDE PANEL",
@@ -534,9 +534,9 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/lobby_bg.jpg",
         hasAudio: true,
         isLipSync: false,
-        durationSec: 16,
+        durationSec: 24,
         subtitleCues: EP0_SUBTITLE_CUES.prologue_03_main,
-        badge: { zh: "SC-00C-3 · 断联与鹦鹉螺 0 号 (00:16)", en: "SC-00C-3 · NAUTILUS-0 (00:16)", ja: "SC-00C-3 · 全線孤立 (00:16)" },
+        badge: { zh: "SC-00C-3 · 断联与鹦鹉螺 0 号 (00:24)", en: "SC-00C-3 · NAUTILUS-0 (00:24)", ja: "SC-00C-3 · 全線孤立 (00:24)" },
         speaker: {
           zh: "第 17 天 23:55 // 暴雪扯断主天线",
           en: "DAY 17 · 23:55 // ANTENNA SNAPPED",
@@ -641,7 +641,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/elena.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 48,
+        durationSec: 24,
         subtitleCues: N1_SUBTITLE_CUES.n1_elena_knock,
         badge: { zh: "原声口型 · 门外求助", en: "LIP-SYNC · KNOCK", ja: "口型音声 · 現在" },
         speaker: {
@@ -1974,7 +1974,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/marcus.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 56,
+        durationSec: 32,
         subtitleCues: N2_4_SUBTITLE_CUES.n2_marcus_clash,
         badge: { zh: "原声口型 · 外风口危机", en: "LIP-SYNC · BULKHEAD", ja: "口型音声 · 隔壁危機" },
         speaker: {
@@ -2255,7 +2255,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/ingrid.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 64,
+        durationSec: 32,
         subtitleCues: N2_4_SUBTITLE_CUES.n3_storm_blackout,
         badge: { zh: "原声口型 · 磁暴安抚", en: "LIP-SYNC · BLACKOUT", ja: "口型音声 · 磁気嵐" },
         speaker: {
@@ -2536,7 +2536,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/hannah.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 64,
+        durationSec: 32,
         subtitleCues: N2_4_SUBTITLE_CUES.n4_hannah_whistle,
         badge: { zh: "原声口型 · 黑匣子证物", en: "LIP-SYNC · BLACK-BOX", ja: "口型音声 · ブラックボックス" },
         speaker: {
@@ -2712,7 +2712,7 @@ export const STORY_NODES: readonly StoryNode[] = [
         fallbackPosterSrc: "./portraits/operator09.jpg",
         hasAudio: true,
         isLipSync: true,
-        durationSec: 32,
+        durationSec: 24,
         subtitleCues: N5_SUBTITLE_CUES.n5_four_doors_ultimatum,
         badge: { zh: "终局抉择 · 四道铁门", en: "ULTIMATUM · FOUR DOORS", ja: "最終決断 · 4つの扉" },
         speaker: {

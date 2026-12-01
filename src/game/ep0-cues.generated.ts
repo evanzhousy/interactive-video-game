@@ -7,84 +7,42 @@ export const EP0_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       "startSec": 0.0,
       "endSec": 8.0,
       "speaker": {
-        "zh": "字幕卡 // 2036.10.14",
-        "en": "TITLE CARD // OCT 14, 2036",
-        "ja": "字幕 // 2036.10.14"
+        "zh": "V-04 // 安保队长 马库斯",
+        "en": "V-04 // CAPT. MARCUS CHEN",
+        "ja": "V-04 // 警備隊長 マーカス"
       },
       "text": {
-        "zh": "2036.10.14 · 斯瓦尔巴零号站（78°13'N）· 室外 -46°C · 距离极夜还有 12 天（最后一班补给船鸣笛远去）",
-        "en": "OCT 14, 2036 · SVALBARD OUTPOST 0 (78°13'N) · -46°C · 12 DAYS TO POLAR NIGHT",
-        "ja": "2036.10.14 · スヴァールバル第0基地（北緯78°13'）· 屋外 -46°C · 極夜まで12日"
+        "zh": "特罗姆瑟那帮文职没教过你下冰坡先锁紧左膝碳纤护带？暖风外闸两分钟后泄压！",
+        "en": "Didn't those Tromsø desk jockeys teach you to lock your left carbon knee brace on ice? Outer airlock depressurizes in two minutes!",
+        "ja": "トロムソの事務屋は氷坂で左膝のカーボン装具を締めろと教えなかったのか？暖房外門は2分で減圧するぞ！"
       }
     },
     {
       "startSec": 8.0,
-      "endSec": 16.0,
+      "endSec": 15.96,
       "speaker": {
         "zh": "V-04 // 安保队长 马库斯",
-        "en": "CAPTAIN MARCUS CHEN",
-        "ja": "警備隊長 マーカス"
+        "en": "V-04 // CAPT. MARCUS CHEN",
+        "ja": "V-04 // 警備隊長 マーカス"
       },
       "text": {
-        "zh": "特罗姆瑟那帮文职没教过你下冰坡先锁紧左膝碳纤护带？往里滚——",
-        "en": "Didn't those Tromsø desk jockeys teach you to lock your left carbon knee brace on ice? Get inside—",
-        "ja": "トロムソの事務屋は氷坂で左膝のカーボン装具を締めろと教えなかったのか？中へ入れ——"
+        "zh": "想回家就现在顺着尾桨爬回去！赶紧去食堂找莱奥领块热饼干把身子暖过来！",
+        "en": "Want to go home? Climb onto the tail rotor now! Go find Leo in the mess hall for a hot biscuit!",
+        "ja": "帰りたければ今すぐ尾翼にしがみつけ！食堂へ行ってレオから温かいビスケットを貰って温まれ！"
       }
     },
     {
-      "startSec": 16.0,
-      "endSec": 21.85,
+      "startSec": 15.96,
+      "endSec": 24.04,
       "speaker": {
         "zh": "V-04 // 安保队长 马库斯",
-        "en": "CAPTAIN MARCUS CHEN",
-        "ja": "警備隊長 マーカス"
-      },
-      "text": {
-        "zh": "暖风外闸两分钟后泄压！",
-        "en": "The heated outer airlock depressurizes in two minutes!",
-        "ja": "暖房外門はあと2分で減圧するぞ！"
-      }
-    },
-    {
-      "startSec": 21.85,
-      "endSec": 29.85,
-      "speaker": {
-        "zh": "新任值班员 // 主角 #09",
-        "en": "INCOMING OPERATOR #09",
-        "ja": "新任当直官 // #09"
-      },
-      "text": {
-        "zh": "刚才那班船……四个月内不会再回来了吧？",
-        "en": "That supply ship... won't be back for four months, will it?",
-        "ja": "さっきの補給船……4ヶ月は戻ってこないんですよね？"
-      }
-    },
-    {
-      "startSec": 29.85,
-      "endSec": 37.85,
-      "speaker": {
-        "zh": "V-04 // 安保队长 马库斯",
-        "en": "CAPTAIN MARCUS CHEN",
-        "ja": "警備隊長 マーカス"
-      },
-      "text": {
-        "zh": "想回家就现在顺着尾桨爬回去。赶紧去食堂找莱奥领块热饼干把身子暖过来——",
-        "en": "Want to go home? Climb onto the tail rotor now. Go find Leo in the mess hall for a hot biscuit—",
-        "ja": "帰りたければ今すぐ尾翼にしがみつけ。食堂へ行ってレオから温かいビスケットを貰って温まれ——"
-      }
-    },
-    {
-      "startSec": 37.85,
-      "endSec": 45.87,
-      "speaker": {
-        "zh": "V-04 // 安保队长 马库斯",
-        "en": "CAPTAIN MARCUS CHEN",
-        "ja": "警備隊長 マーカス"
+        "en": "V-04 // CAPT. MARCUS CHEN",
+        "ja": "V-04 // 警備隊長 マーカス"
       },
       "text": {
         "zh": "记住，站里暖气全靠主泵硬顶着，今天顶缺口就剩你一个，外头零下四十六度可不等人！",
         "en": "Station heat runs on one main pump alone—you're our only relief man left, and minus forty-six waits for nobody!",
-        "ja": "基地の暖房は主ポンプ一本頼みだ。今日の穴埋めはお前一人。零下46度は待ってくれんぞ！"
+        "ja": "基地の暖房は主ポンプ一本頼みだ。今日の穴埋めはお前一人、零下46度は待ってくれんぞ！"
       }
     }
   ],
@@ -643,28 +601,42 @@ export const EP0_SUBTITLE_CUES: Record<string, readonly StorySubtitleCue[]> = {
       "startSec": 0.0,
       "endSec": 8.0,
       "speaker": {
-        "zh": "第 17 天 23:55 // 主天线扯断 · 鹦鹉螺 0 号",
-        "en": "DAY 17 · 23:55 // ANTENNA SNAPPED",
-        "ja": "17日目 23:55 // アンテナ破断"
+        "zh": "接班长镜头 // 红警走廊",
+        "en": "NIGHT 01 ONER // CORRIDOR TRACK",
+        "ja": "第1夜長回し // 赤色廊下"
       },
       "text": {
-        "zh": "屋外 -46°C 暴雪扯断主天线，全站对外彻底断联——唯余屏幕底行绿字：「码头铠装硬线联通：鹦鹉螺 0 号（06:00 待命）」。",
-        "en": "The -46C blizzard snaps the main antenna. Only one armored dock hardwire survives: 'NAUTILUS-0 (06:00 STANDBY)'.",
-        "ja": "吹雪が主アンテナを引きちぎり全線孤立。画面最下段にだけ緑の文字『ノーチラス0号（06:00 待機）』。"
+        "zh": "穿过红警闪烁的冰冷走廊，你提着密钥迈向 0 号隔离岗亭钢制门柱。",
+        "en": "Down the pulsing crimson corridor, you carry the steel master key toward Gate 0's threshold pillar.",
+        "ja": "赤い非常灯が明滅する廊下を抜け、鍵を手にして第0隔離室へと向かう。"
       }
     },
     {
       "startSec": 8.0,
-      "endSec": 16.08,
+      "endSec": 15.96,
       "speaker": {
-        "zh": "抉择点 03 // 最后艇席独白",
-        "en": "DECISION 03 // LAST SUBMARINE SEAT",
-        "ja": "決断 03 // 最後の潜水艦席"
+        "zh": "第 17 天 23:55 // 钢柱擦除入亭 · 天线扯断",
+        "en": "8.2S PILLAR WIPE // ANTENNA SNAPPED",
+        "ja": "8.2秒鋼柱ワイプ // アンテナ破断"
       },
       "text": {
-        "zh": "冰冷的钢制密钥压在你掌心。想起往昔只剩最后一个艇位却留给自己的那一夜，你对自己低声说：",
-        "en": "The cold steel gate key presses into your palm. Remembering that night when only one submarine seat remained and you kept it for yourself, you whisper:",
-        "ja": "冷たい鋼の鍵が掌に食い込む。ただ一席残された脱出枠を自分に選んだあの夜を思い出し、呟く——"
+        "zh": "擦过 8.2 秒钢柱入亭瞬间，暴雪扯断主天线，唯余底行绿字：「码头铠装硬线联通：鹦鹉螺 0 号（06:00 待命）」。",
+        "en": "Passing the 8.2s pillar into Booth 0, the blizzard snaps the main mast—leaving only green hardwire: 'NAUTILUS-0 (06:00 STANDBY)'.",
+        "ja": "8.2秒の鋼柱ワイプで当直室へ入った瞬間、吹雪が主アンテナを切断。緑の直通表示『ノーチラス0号（06:00 待機）』だけが残る。"
+      }
+    },
+    {
+      "startSec": 15.96,
+      "endSec": 24.04,
+      "speaker": {
+        "zh": "抉择点 03 // 密钥落桌 · 锁定防爆窗",
+        "en": "DECISION 03 // CONSOLE LOCK",
+        "ja": "決断 03 // 鍵を置き防爆窓へ"
+      },
+      "text": {
+        "zh": "冰冷的钢制密钥压上值班台，防爆窗锁定静候第 1 夜第一声敲门。想起曾只剩最后一个艇位却留给自己的那一夜，你对自己低声说：",
+        "en": "The cold steel key settles beside the ledger as the lens locks onto the blast glass. Remembering keeping the final sub seat for yourself, you whisper:",
+        "ja": "冷たい鍵が台に置かれ、カメラは防爆窓正面に定着する。最後の脱出枠を自分に選んだ夜を思い出し、呟く——"
       }
     }
   ]
